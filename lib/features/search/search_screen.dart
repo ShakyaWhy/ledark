@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
 import '../../core/models.dart';
+import '../../core/misses.dart';
 import '../../core/query.dart';
 import '../../core/theme.dart';
 import '../../widgets/bits.dart';
@@ -17,9 +20,12 @@ class SearchScreen extends StatefulWidget {
 
 class _SearchScreenState extends State<SearchScreen> {
   final _q = TextEditingController();
+  final _misses = MissReporter();
+  Timer? _missTimer;
 
   @override
   void dispose() {
+    _missTimer?.cancel();
     _q.dispose();
     super.dispose();
   }
@@ -32,6 +38,15 @@ class _SearchScreenState extends State<SearchScreen> {
       s.catalog.works.where(s.visible),
       gemsFirst: s.gemsFirst,
     );
+    // Nothing found and you've stopped typing: tell us what to add (words only).
+    _missTimer?.cancel();
+    if (results.isEmpty && s.shareMisses && _q.text.trim().length >= 3) {
+      final text = _q.text;
+      _missTimer = Timer(
+        const Duration(seconds: 2),
+        () => _misses.report(text),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(title: const Text('Search')),

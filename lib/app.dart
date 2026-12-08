@@ -145,7 +145,7 @@ class _ShellState extends State<Shell> {
           const NavigationDestination(
             icon: Icon(Icons.grid_view_outlined),
             selectedIcon: Icon(Icons.grid_view_rounded),
-            label: 'Worlds',
+            label: 'Discover',
           ),
           const NavigationDestination(
             icon: Icon(Icons.search_rounded),

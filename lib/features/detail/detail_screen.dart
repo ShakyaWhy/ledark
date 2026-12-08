@@ -6,6 +6,8 @@ import '../../core/models.dart';
 import '../../core/theme.dart';
 import '../../widgets/bits.dart';
 import '../../widgets/poster.dart';
+import '../../widgets/reactions.dart';
+import '../../widgets/trailer.dart';
 import '../home/home_screen.dart' show ChainLink;
 
 void openWork(BuildContext context, Work w) {
@@ -120,6 +122,8 @@ class DetailScreen extends StatelessWidget {
                       RatingBadge(w),
                     ],
                   ),
+                  const SizedBox(height: 12),
+                  WhyLine(s.why(w)),
                   if (w.officialRatings.isNotEmpty) ...[
                     const SizedBox(height: 10),
                     Text(
@@ -151,33 +155,15 @@ class DetailScreen extends StatelessWidget {
                       ],
                     ),
                   ],
-                  const SizedBox(height: 16),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final m in w.moods)
-                        MoodChip(m, dense: true, selected: s.moods.contains(m)),
-                    ],
-                  ),
-                  const SizedBox(height: 22),
-                  _VibeCard(w),
-                  const SizedBox(height: 16),
-                  _ListButton(w),
-                  if (w.details?.trailer case final trailer?) ...[
-                    const SizedBox(height: 10),
-                    OutlinedButton.icon(
-                      onPressed: () => openUrl(trailer),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
-                      ),
-                      icon: const Icon(Icons.play_circle_outline_rounded),
-                      label: const Text(
-                        'Watch the trailer',
-                        style: TextStyle(fontWeight: FontWeight.w700),
-                      ),
-                    ),
+                  // v2 order: trailer, then where to get it, then the vibe.
+                  if (Trailer.of(w) case final t?) ...[
+                    const SizedBox(height: 18),
+                    _InlineTrailer(t),
                   ],
+                  const SizedBox(height: 12),
+                  _ListButton(w),
+                  const SizedBox(height: 10),
+                  ReactionBar(w),
                 ],
               ),
             ),
@@ -192,6 +178,26 @@ class DetailScreen extends StatelessWidget {
             ),
           ),
           SliverToBoxAdapter(child: _WhereToGet(w)),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _VibeCard(w),
+                  const SizedBox(height: 14),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final m in w.moods)
+                        MoodChip(m, dense: true, selected: s.moods.contains(m)),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
           if (w.details case final d?) ...[
             const SliverToBoxAdapter(child: SectionLabel('About')),
             SliverToBoxAdapter(child: _About(w, d)),
@@ -526,13 +532,28 @@ class _OfferTile extends StatelessWidget {
           ],
         ],
       ),
-      trailing: const Icon(
-        Icons.open_in_new_rounded,
-        size: 20,
-        color: Palette.muted,
-      ),
+      trailing: switch (trialLink(
+        s.catalog.config,
+        offer.provider,
+        s.country,
+      )) {
+        final trial? => TextButton(
+          onPressed: () => openUrl(trial),
+          child: const Text('Free trial'),
+        ),
+        null => const Icon(
+          Icons.open_in_new_rounded,
+          size: 20,
+          color: Palette.muted,
+        ),
+      },
       onTap: () async {
-        final ok = await openOffer(offer, work, s.country);
+        final ok = await openOffer(
+          offer,
+          work,
+          s.country,
+          config: s.catalog.config,
+        );
         if (!ok && context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text('Couldn’t open ${offer.provider}.')),
@@ -627,7 +648,6 @@ String _credits(Work w) {
   };
 }
 
-
 /// Facts from the source API, plus the official synopsis behind a spoiler tap.
 class _About extends StatefulWidget {
   const _About(this.work, this.details);
@@ -649,7 +669,6 @@ class _AboutState extends State<_About> {
       World.tv => 'Creators & cast',
       World.manga => 'Made by',
       World.book => 'Author',
-      World.game => 'Developer',
     };
     final rows = <(String, String)>[
       if (d.status != null) ('Status', _status(d.status!)),
@@ -723,3 +742,60 @@ class _AboutState extends State<_About> {
 
 String _compact(int n) =>
     n >= 1000 ? '${(n / 1000).toStringAsFixed(n >= 10000 ? 0 : 1)}k' : '$n';
+
+/// HD thumbnail that turns into the YouTube player when tapped.
+class _InlineTrailer extends StatefulWidget {
+  const _InlineTrailer(this.trailer);
+  final Trailer trailer;
+
+  @override
+  State<_InlineTrailer> createState() => _InlineTrailerState();
+}
+
+class _InlineTrailerState extends State<_InlineTrailer> {
+  bool _playing = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.trailer;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (_playing)
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: AspectRatio(aspectRatio: 16 / 9, child: YouTubePlayer(t)),
+          )
+        else
+          Semantics(
+            button: true,
+            label: 'Play trailer',
+            child: GestureDetector(
+              onTap: () => setState(() => _playing = true),
+              child: TrailerThumb(t),
+            ),
+          ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                [
+                  t.name ?? 'Trailer',
+                  if (t.quality.isNotEmpty) t.quality,
+                ].join(' · '),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: Palette.muted, fontSize: 12.5),
+              ),
+            ),
+            TextButton.icon(
+              onPressed: () => openUrl(t.watchUrl),
+              icon: const Icon(Icons.open_in_new_rounded, size: 16),
+              label: const Text('YouTube'),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

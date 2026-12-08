@@ -7,13 +7,16 @@ import 'models.dart';
 
 /// The bundled, hand-curated catalogue (V1: app-only, no backend).
 class Catalog {
-  Catalog._(this.works, this.version)
+  Catalog._(this.works, this.version, [this.config = const {}])
     : _byId = {for (final w in works) w.id: w};
 
   final List<Work> works;
 
   /// Bundled catalogue: 1. Remote: seconds since epoch of its last change.
   final int version;
+
+  /// Public app settings from the backend (affiliate tags, trial links).
+  final Map<String, dynamic> config;
   final Map<String, Work> _byId;
 
   static Future<Catalog> load() async {
@@ -29,11 +32,14 @@ class Catalog {
     final works = <Work>[];
     for (final t in json['titles'] as List) {
       final m = t as Map<String, dynamic>;
+      // Skip worlds this version doesn't show (e.g. games in an old cache).
+      final world = World.tryId(m['w'] as String);
+      if (world == null) continue;
       final where = m['where'];
       works.add(
         Work(
           id: m['id'] as String,
-          world: World.fromId(m['w'] as String),
+          world: world,
           title: m['title'] as String,
           year: m['year'] as int,
           by: m['by'] as String,
@@ -63,7 +69,11 @@ class Catalog {
       );
     }
     if (works.isEmpty) throw const FormatException('Catalogue has no titles');
-    return Catalog._(works, (json['version'] as num? ?? 0).toInt());
+    return Catalog._(
+      works,
+      (json['version'] as num? ?? 0).toInt(),
+      (json['config'] as Map?)?.cast<String, dynamic>() ?? const {},
+    );
   }
 
   static Map<String, List<Offer>> _parseWhere(Map<String, dynamic> m) => m.map(

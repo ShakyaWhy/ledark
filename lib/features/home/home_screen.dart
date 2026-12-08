@@ -7,6 +7,13 @@ import '../../widgets/bits.dart';
 import '../../widgets/poster.dart';
 import '../detail/detail_screen.dart';
 import '../settings/settings_screen.dart';
+import 'trailer_bouquet.dart';
+import '../tonight/check_in.dart';
+import '../deck/gem_deck.dart';
+
+import 'dart:math';
+
+import '../tonight/reveal_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -16,6 +23,11 @@ class HomeScreen extends StatelessWidget {
     final s = AppScope.of(context);
     final t = Theme.of(context).textTheme;
     final picks = s.tonight;
+    // One read per night: a book or a manga, alternating as you shuffle.
+    final readOrder = s.shuffleSeed.isEven
+        ? [World.book, World.manga]
+        : [World.manga, World.book];
+    final readPick = picks[readOrder[0]] ?? picks[readOrder[1]];
     final moodLine = s.moods.isEmpty
         ? 'anything dark'
         : s.moods.map((m) => m.label).join(' + ');
@@ -56,14 +68,15 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       s.gemsFirst
-                          ? 'One watch, two reads and one play for $moodLine. Hidden gems first.'
-                          : 'One watch, two reads and one play for $moodLine.',
+                          ? 'One to watch, one to read, for $moodLine. Hidden gems first.'
+                          : 'One to watch, one to read, for $moodLine.',
                       style: t.bodyLarge?.copyWith(color: Palette.muted),
                     ),
                   ],
                 ),
               ),
             ),
+            const SliverToBoxAdapter(child: _CheckInCard()),
             SliverToBoxAdapter(
               child: SizedBox(
                 height: 64,
@@ -109,25 +122,24 @@ class HomeScreen extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
                 sliver: SliverList.list(
                   children: [
-                    for (final pair in [
-                      [World.tv, World.manga],
-                      [World.book, World.game],
-                    ]) ...[
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          for (final (i, w) in pair.indexed) ...[
-                            if (i > 0) const SizedBox(width: 14),
-                            Expanded(
-                              child: picks[w] != null
-                                  ? _PickCard(picks[w]!)
-                                  : _MissingPick(w),
-                            ),
-                          ],
-                        ],
-                      ),
-                      const SizedBox(height: 18),
-                    ],
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: picks[World.tv] != null
+                              ? _PickCard(picks[World.tv]!)
+                              : const _MissingPick(World.tv),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: switch (readPick) {
+                            final w? => _PickCard(w),
+                            null => const _MissingPick(World.book),
+                          },
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 18),
                   ],
                 ),
               ),
@@ -147,6 +159,8 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              const SliverToBoxAdapter(child: TrailerBouquet()),
+              const SliverToBoxAdapter(child: _WeeklyDrop()),
               const SliverToBoxAdapter(child: _GemsRow()),
               if (picks[World.tv] case final anchor?)
                 SliverToBoxAdapter(child: _Chain(anchor)),
@@ -274,6 +288,8 @@ class _PickCard extends StatelessWidget {
             ),
           ],
         ),
+        const SizedBox(height: 8),
+        WhyLine(s.why(work), maxLines: 2),
       ],
     );
   }
@@ -461,7 +477,14 @@ class _GemsRow extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionLabel('◆  Hidden gems — rated high, seen by few'),
+        SectionLabel(
+          '◆  Hidden gems — rated high, seen by few',
+          trailing: TextButton.icon(
+            onPressed: () => GemDeckScreen.open(context),
+            icon: const Icon(Icons.swipe_rounded, size: 16),
+            label: const Text('Swipe the deck'),
+          ),
+        ),
         SizedBox(
           height: 190,
           child: ListView.separated(
@@ -473,6 +496,176 @@ class _GemsRow extends StatelessWidget {
               gems[i],
               width: 126,
               onTap: () => openWork(context, gems[i]),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The way into tonight: check in, or see tonight's reveal again.
+class _CheckInCard extends StatelessWidget {
+  const _CheckInCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final done = s.checkedInTonight;
+    final mood = s.checkInMood;
+    final (line, c1, c2) = moodFeel[done ? mood! : Mood.darkAddictive]!;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: () => done
+              ? Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const RevealScreen()),
+                )
+              : CheckInFlow.open(context),
+          child: Ink(
+            padding: const EdgeInsets.fromLTRB(20, 18, 16, 18),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(22),
+              gradient: LinearGradient(colors: [c1, c2]),
+              border: Border.all(color: Palette.blood.withValues(alpha: 0.35)),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        done
+                            ? '${mood!.emoji}  TONIGHT: ${mood.label.toUpperCase()}'
+                            : 'CHECK IN',
+                        style: Theme.of(context).textTheme.labelSmall
+                            ?.copyWith(color: Palette.blood),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        done ? 'Your reveal is ready' : "How's your night?",
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -0.4,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        done ? line : 'Two taps, one answer: what to watch, and what to read after.',
+                        style: const TextStyle(
+                          color: Palette.muted,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Column(
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: const BoxDecoration(
+                        color: Palette.blood,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        done
+                            ? Icons.play_arrow_rounded
+                            : Icons.arrow_forward_rounded,
+                        color: Colors.white,
+                      ),
+                    ),
+                    if (done)
+                      TextButton(
+                        onPressed: () => CheckInFlow.open(context),
+                        style: TextButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                        ),
+                        child: const Text(
+                          'Change',
+                          style: TextStyle(fontSize: 12),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Monday-to-Sunday set of gems: 2 to watch, 2 to read. Same all week.
+({DateTime monday, List<Work> works}) weeklyDrop(AppState s, {DateTime? now}) {
+  final today = now ?? DateTime.now();
+  final monday = DateTime(
+    today.year,
+    today.month,
+    today.day,
+  ).subtract(Duration(days: today.weekday - 1));
+  final week = monday.difference(DateTime(2026)).inDays ~/ 7;
+  List<Work> pick(Realm r) {
+    final pool =
+        s.catalog.works
+            .where((w) => w.isGem && w.world.realm == r && s.visible(w))
+            .toList()
+          ..sort((a, b) => a.id.compareTo(b.id)); // stable before shuffling
+    pool.shuffle(Random(week * 31 + r.index));
+    return pool.take(2).toList();
+  }
+
+  return (monday: monday, works: [...pick(Realm.screen), ...pick(Realm.read)]);
+}
+
+class _WeeklyDrop extends StatelessWidget {
+  const _WeeklyDrop();
+
+  static const _months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final drop = weeklyDrop(AppScope.of(context));
+    if (drop.works.isEmpty) return const SizedBox.shrink();
+    final m = drop.monday;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionLabel(
+          '🌑  This week in the dark · from ${m.day} ${_months[m.month - 1]}',
+        ),
+        SizedBox(
+          height: 190,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            itemCount: drop.works.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 12),
+            itemBuilder: (_, i) => PosterTile(
+              drop.works[i],
+              width: 126,
+              onTap: () => openWork(context, drop.works[i]),
             ),
           ),
         ),

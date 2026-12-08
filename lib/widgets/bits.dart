@@ -334,3 +334,41 @@ class CertBadge extends StatelessWidget {
     );
   }
 }
+
+/// "Why this" — one line on why a title was picked for you.
+class WhyLine extends StatelessWidget {
+  const WhyLine(this.text, {super.key, this.maxLines = 3});
+  final String text;
+  final int maxLines;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.only(top: 1),
+          child: Icon(
+            Icons.auto_awesome_rounded,
+            size: 15,
+            color: Palette.blood,
+          ),
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            text,
+            maxLines: maxLines,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: Palette.text,
+              fontSize: 13,
+              height: 1.35,
+              fontStyle: FontStyle.italic,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

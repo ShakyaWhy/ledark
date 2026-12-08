@@ -329,7 +329,7 @@ class ComfortSliders extends StatelessWidget {
   static const _hints = {
     Bar.violence: 'Fights, shootings, war',
     Bar.gore: 'Blood, injury, body horror',
-    Bar.spice: 'Sex and romance on the page or screen',
+    Bar.sex: 'Sex scenes and explicit content',
   };
 
   @override

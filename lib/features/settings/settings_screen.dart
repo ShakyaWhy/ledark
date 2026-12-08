@@ -78,6 +78,54 @@ class SettingsScreen extends StatelessWidget {
               ),
             ],
           ),
+          const SectionLabel('Relevance'),
+          _Group(
+            children: [
+              SwitchListTile(
+                secondary: const Icon(Icons.visibility_off_outlined),
+                title: const Text("Hide what I've seen"),
+                subtitle: const Text(
+                  'Titles you marked Seen or Loved stay out of picks',
+                ),
+                value: s.hideSeen,
+                onChanged: s.setHideSeen,
+              ),
+              const Divider(indent: 16),
+              SwitchListTile(
+                secondary: const Icon(Icons.subscriptions_outlined),
+                title: const Text('My services first'),
+                subtitle: const Text(
+                  'Rank what you can watch right now higher',
+                ),
+                value: s.servicesFirst,
+                onChanged: s.setServicesFirst,
+              ),
+              const Divider(indent: 16),
+              SwitchListTile(
+                secondary: const Icon(Icons.public_rounded),
+                title: Text("Only what's on in ${s.country.label}"),
+                subtitle: const Text(
+                  'Hide TV & movies with nowhere to watch in your country',
+                ),
+                value: s.onlyAvailable,
+                onChanged: s.setOnlyAvailable,
+              ),
+            ],
+          ),
+          const SectionLabel('Help the catalogue grow'),
+          _Group(
+            children: [
+              SwitchListTile(
+                secondary: const Icon(Icons.search_off_rounded),
+                title: const Text('Share searches that find nothing'),
+                subtitle: const Text(
+                  'Only the words you typed, with no account or device ID, so we know what to add next',
+                ),
+                value: s.shareMisses,
+                onChanged: s.setShareMisses,
+              ),
+            ],
+          ),
           const SectionLabel('Comfort limits'),
           const ComfortSliders(),
           const SectionLabel('Safety'),
@@ -155,8 +203,8 @@ class SettingsScreen extends StatelessWidget {
                 leading: Icon(Icons.privacy_tip_outlined),
                 title: Text('Your data stays on this phone'),
                 subtitle: Text(
-                  'No account. Country, moods, limits, PIN (hashed) and My List are stored only on this device. '
-                  'We never store your birth date.',
+                  'No account. Country, moods, limits, PIN (hashed), My List and your reactions are stored only on this device. '
+                  'We never store your birth date. The one exception is below.',
                 ),
               ),
               const Divider(indent: 16),

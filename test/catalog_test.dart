@@ -31,7 +31,6 @@ void main() {
       expect(count[World.tv], 108);
       expect(count[World.manga], 57);
       expect(count[World.book], 60);
-      expect(count[World.game], 54);
     });
 
     test('ids are unique and every related id exists', () {
@@ -117,9 +116,9 @@ void main() {
 
     test('comfort limits filter by the chosen bar', () async {
       final s = await freshState();
-      await s.setComfort(Bar.spice, 5);
+      await s.setComfort(Bar.sex, 5);
       expect(s.visible(catalog.byId('haunting-adeline')!), isFalse);
-      expect(s.visible(catalog.byId('elden-ring')!), isTrue);
+      expect(s.visible(catalog.byId('pluto')!), isTrue);
     });
 
     test('tonight gives one pick per world, matching the mood', () async {
@@ -134,10 +133,15 @@ void main() {
 
     test('a fourth mood replaces the oldest', () async {
       final s = await freshState();
-      for (final m in [Mood.gore, Mood.psych, Mood.bold, Mood.twists]) {
+      for (final m in [
+        Mood.horror,
+        Mood.mindBending,
+        Mood.darkRomance,
+        Mood.slowCrime,
+      ]) {
         await s.toggleMood(m);
       }
-      expect(s.moods, {Mood.psych, Mood.bold, Mood.twists});
+      expect(s.moods, {Mood.mindBending, Mood.darkRomance, Mood.slowCrime});
     });
 
     test('cross-media chain leaves the starting world', () async {
@@ -275,9 +279,7 @@ void main() {
         final top = r.take(5);
         expect(
           top.every(
-            (w) =>
-                w.moods.contains(Mood.raunchy) &&
-                w.moods.contains(Mood.darkComedy),
+            (w) => w.tags.contains('raunchy') && w.tags.contains('dark-comedy'),
           ),
           isTrue,
         );
@@ -296,6 +298,49 @@ void main() {
       );
       expect((await search('raunchy movies')).every((w) => w.isMovie), isTrue);
       expect(Query.parse('show me horror').filters.format, isNull);
+    });
+  });
+
+  group('v2 simplification', () {
+    test('7 moods, 3 bars, no games', () {
+      expect(Mood.values.length, 7);
+      expect(Bar.values.length, 3);
+      expect(catalog.works.map((w) => w.world).toSet(), World.values.toSet());
+    });
+
+    test('v1 mood ids saved on a phone map to v2 moods', () {
+      expect(Mood.tryId('twists'), Mood.mindBending);
+      expect(Mood.tryId('raunchy'), Mood.wickedComedy);
+      expect(Mood.tryId('gore'), Mood.horror);
+      expect(Mood.tryId('bold'), isNull);
+    });
+
+    test(
+      'an old cached catalogue with games still loads, without the games',
+      () {
+        final c = Catalog.parse(
+          '{"version": 1, "titles": ['
+          '{"id": "g", "w": "game", "title": "G", "year": 2020, "by": "x", "fmt": "Game", "rating": 8, "vibe": "v", "moods": [], "m": {}},'
+          '{"id": "t", "w": "tv", "title": "T", "year": 2020, "by": "x", "fmt": "Series", "rating": 8, "vibe": "v", "moods": ["twists"], "m": {}}'
+          ']}',
+        );
+        expect(c.works.map((w) => w.id), ['t']);
+        expect(c.byId('t')!.moods, [Mood.mindBending]);
+      },
+    );
+
+    test('every v2 mood has at least 10 titles in every world', () {
+      for (final m in Mood.values) {
+        for (final w in World.values) {
+          expect(
+            catalog.works
+                .where((x) => x.world == w && x.moods.contains(m))
+                .length,
+            greaterThanOrEqualTo(10),
+            reason: '${m.id} in ${w.id}',
+          );
+        }
+      }
     });
   });
 }

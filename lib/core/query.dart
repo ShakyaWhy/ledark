@@ -218,15 +218,15 @@ class _Phrase {
 Concept _mood(String label, Mood m, Set<String> tags, {double weight = 2}) =>
     Concept(label, moods: {m}, tags: tags, weight: weight);
 
-final _darkComedy = _mood('Dark comedy', Mood.darkComedy, {
-  'dark-comedy',
-  'satire',
-});
-final _raunchy = _mood('Raunchy', Mood.raunchy, {'raunchy'});
+// v2: raunchy and dark comedy share the Wicked Comedy mood, gore lives in
+// Horror & Gore, twists and psychological in Mind-Bending. The old
+// distinctions survive as tags, so searches stay precise.
+final _darkComedy = Concept('Dark comedy', tags: {'dark-comedy', 'satire'});
+final _raunchy = Concept('Raunchy', tags: {'raunchy'});
 final _horror = _mood('Horror', Mood.horror, {'horror'});
 final _comedy = Concept(
   'Comedy',
-  moods: {Mood.darkComedy, Mood.raunchy},
+  moods: {Mood.wickedComedy},
   tags: {'comedy', 'dark-comedy', 'raunchy', 'satire'},
 );
 Concept _tag(String label, String tag, {double weight = 2.5}) =>
@@ -259,10 +259,13 @@ final _phrases = <_Phrase>[
     apply: (f) => f.worlds.add(World.manga),
   ),
   _Phrase(
-    r'books?|novels?|reads?|audiobooks?',
+    r'something to read|to read|reads?|reading',
+    apply: (f) => f.worlds.addAll({World.book, World.manga}),
+  ),
+  _Phrase(
+    r'books?|novels?|audiobooks?',
     apply: (f) => f.worlds.add(World.book),
   ),
-  _Phrase(r'video ?games?|games?|play', apply: (f) => f.worlds.add(World.game)),
   // filters: where from
   _Phrase(
     r'indian|bollywood|hindi|tamil|telugu|desi',
@@ -373,7 +376,11 @@ final _phrases = <_Phrase>[
   // moods
   _Phrase(
     r'mind[- ]?bending|twists?|twisty|mind ?f\w*|puzzle|mystery|mysteries|whodunn?it',
-    concept: _mood('Mind-bending twists', Mood.twists, {'time-travel'}),
+    concept: Concept(
+      'Mind-bending',
+      moods: {Mood.mindBending},
+      tags: {'twists', 'time-travel'},
+    ),
   ),
   _Phrase(
     r'slow[- ]?burn|crime|noir|thrillers?',
@@ -381,11 +388,11 @@ final _phrases = <_Phrase>[
   ),
   _Phrase(
     r'psychological|psycho|disturbing|unsettling|mind games',
-    concept: _mood('Psychological', Mood.psych, {}),
+    concept: Concept('Psychological', tags: {'psychological'}),
   ),
   _Phrase(
     r'gore|gory|bloody|brutal|splatter|violent|extreme',
-    concept: _mood('Gore', Mood.gore, {'gore'}),
+    concept: Concept('Gore', tags: {'gore'}, weight: 2.5),
   ),
   _Phrase(
     r'dark romance|romance|romantic|love stor(y|ies)|spicy|steamy|smut|enemies to lovers',
@@ -397,7 +404,7 @@ final _phrases = <_Phrase>[
   ),
   _Phrase(
     r'bold|uncensored|explicit|edgy|unfiltered',
-    concept: _mood('Bold & uncensored', Mood.bold, {}),
+    concept: Concept('Bold & uncensored', tags: {'bold'}),
   ),
   _Phrase(
     r'binge(able|worthy)?|addictive|gritty|intense|dark',

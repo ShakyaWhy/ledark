@@ -3,9 +3,14 @@
     python tool/supabase_deploy.py migrate   # run supabase/migrations/*.sql   (needs SUPABASE_ACCESS_TOKEN)
     python tool/supabase_deploy.py deploy    # deploy supabase/functions/sync  (needs SUPABASE_ACCESS_TOKEN)
     python tool/supabase_deploy.py seed      # upsert assets/data/catalog.json into the titles table
-    python tool/supabase_deploy.py sync [world]   # run the sync function now
+    python tool/supabase_deploy.py sync [full] [tmdb|anilist|openlibrary]  # crawl what's due (full = everything)
+    python tool/supabase_deploy.py queue     # crawler queue health
     python tool/supabase_deploy.py status    # row counts and the last sync runs
-    python tool/supabase_deploy.py schedule  # nightly sync at 03:00 UTC with pg_cron (needs SUPABASE_ACCESS_TOKEN)
+    python tool/supabase_deploy.py unpublish game   # hide a world (kept, not deleted)
+    python tool/supabase_deploy.py misses [days]  # searches that found nothing
+    python tool/supabase_deploy.py config [key json]  # public app config (affiliate tags...)
+    python tool/supabase_deploy.py candidates     # gem shortlist -> catalogue/candidates.md
+    python tool/supabase_deploy.py schedule  # crawl every 30 min with pg_cron (needs SUPABASE_ACCESS_TOKEN)
 
 Reads keys from lib/ledark.ini (git-ignored). Never prints them.
 """
@@ -136,10 +141,40 @@ def seed():
     print(f"seeded {len(rows)} titles")
 
 
-def sync(world=None):
-    q = f"?world={world}" if world else ""
-    s, r = call("POST", f"{URL}/functions/v1/sync{q}", {}, rest_headers())
-    print(s, json.dumps(r, indent=1) if isinstance(r, dict) else r)
+def sync(*args):
+    """Crawl: enqueue new titles, pick up TMDB changes, then work through due
+    jobs in time-boxed runs until nothing is due. `sync full` refreshes all."""
+    full = "full" in args
+    source = next((a for a in args if a in ("tmdb", "anilist", "openlibrary")), None)
+    extra = (f"&source={source}" if source else "") + ("&full=1" if full else "")
+    rounds = 0
+    while True:
+        mode = "all" if rounds == 0 else "work"
+        s, r = call("POST", f"{URL}/functions/v1/sync?mode={mode}{extra if rounds == 0 else ('&source=' + source if source else '')}",
+                    {}, rest_headers())
+        rounds += 1
+        if s >= 300 or not isinstance(r, dict):
+            sys.exit(f"Sync failed ({s}): {r}")
+        due = sum(q["due"] for q in r.get("queue") or [])
+        http = ", ".join(f"{k} {v['calls']} calls/{v['throttled']} throttled/{v['avg_ms']}ms" for k, v in (r.get("http") or {}).items())
+        print(f"run {rounds} ({mode}): ok {r['ok']}, failed {r['failed']}, {r['seconds']}s"
+              + (f", enqueued {r['enqueued']}" if r.get("enqueued") is not None else "")
+              + (f", tmdb changed {r['tmdb_changed']}" if r.get("tmdb_changed") is not None else "")
+              + f" | {http or 'no calls'} | still due {due}")
+        for e in r.get("errors", [])[:5]:
+            print("   ", e)
+        if due == 0 or rounds >= 20 or (r["ok"] == 0 and r["failed"] == 0):
+            break
+
+
+def queue():
+    """Crawler queue health per source."""
+    s, r = call("POST", f"{URL}/rest/v1/rpc/queue_stats", {}, rest_headers())
+    if s >= 300:
+        sys.exit(f"Failed ({s}): {r}")
+    print(f"{'source':12} {'jobs':>5} {'due':>5} {'failing':>8}  oldest refresh            next due")
+    for q in r:
+        print(f"{q['source']:12} {q['total']:>5} {q['due']:>5} {q['failing']:>8}  {str(q['oldest_ok'])[:19]:25} {str(q['next_due'])[:19]}")
 
 
 def status():
@@ -155,6 +190,106 @@ def status():
             print("   ", e)
 
 
+def unpublish(world):
+    """Hide a whole world from the app (kept in the database, not deleted)."""
+    s, r = call("PATCH", f"{URL}/rest/v1/titles?world=eq.{world}", {"published": False, "updated_at": "now()"},
+                rest_headers({"Prefer": "return=representation"}))
+    if s >= 300:
+        sys.exit(f"Unpublish failed ({s}): {r}")
+    print(f"unpublished {len(r)} {world} titles")
+
+
+def misses(days="30"):
+    """Searches that found nothing, most frequent first: what to add next."""
+    s, r = call("GET", f"{URL}/rest/v1/search_misses?select=query,created_at"
+                f"&created_at=gte.{_days_ago(int(days))}&order=created_at.desc&limit=5000", headers=rest_headers())
+    if s >= 300:
+        sys.exit(f"Failed ({s}): {r}")
+    from collections import Counter
+    counts = Counter(row["query"].strip().lower() for row in r)
+    print(f"{len(r)} empty searches in {days} days, {len(counts)} different:")
+    for q, n in counts.most_common(40):
+        print(f"  {n:>4}  {q}")
+
+
+def _days_ago(n):
+    import datetime
+    return (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=n)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def config(key=None, value=None):
+    """Show public app config, or set one key to a JSON value.
+    e.g. config amazon_tags '{"IN": "ledark-21", "US": "ledark-20"}'"""
+    if key is None:
+        s, r = call("GET", f"{URL}/rest/v1/app_config?select=key,value", headers=rest_headers())
+        for row in r if isinstance(r, list) else []:
+            print(f"{row['key']}: {json.dumps(row['value'])}")
+        return
+    val = json.loads(value)
+    s, r = call("POST", f"{URL}/rest/v1/app_config?on_conflict=key", {"key": key, "value": val, "updated_at": "now()"},
+                rest_headers({"Prefer": "resolution=merge-duplicates,return=minimal"}))
+    if s >= 300:
+        sys.exit(f"Failed ({s}): {r}")
+    # bump titles so phones fetch the new config with the next catalogue
+    call("PATCH", f"{URL}/rest/v1/titles?id=eq.{_any_title()}", {"updated_at": "now()"}, rest_headers({"Prefer": "return=minimal"}))
+    print(f"set {key}")
+
+
+def _any_title():
+    s, r = call("GET", f"{URL}/rest/v1/titles?select=id&limit=1", headers=rest_headers())
+    return r[0]["id"]
+
+
+def candidates():
+    """Hidden-gem candidates not yet in the catalogue, for manual review.
+    Writes catalogue/candidates.md. Curation (moods, vibe, triggers) stays by hand."""
+    import urllib.parse
+    have = json.loads((ROOT / "assets" / "data" / "catalog.json").read_text(encoding="utf-8"))["titles"]
+    tmdb_have = {t["ids"].get("tmdb_id") for t in have}
+    ani_have = {t["ids"].get("anilist_id") for t in have}
+    H = {"Authorization": "Bearer " + ENV["TMDB_READ_ACCESS_TOKEN"]}
+    rows = []
+    def tmdb(kind, params):
+        out = []
+        for page in (1, 2, 3):
+            q = urllib.parse.urlencode({**params, "page": page})
+            s, r = call("GET", f"https://api.themoviedb.org/3/discover/{kind}?{q}", headers=H)
+            out += r.get("results", []) if isinstance(r, dict) else []
+        return out
+    movie = dict(sort_by="vote_average.desc", certification_country="US", certification="R|NC-17",
+                 without_genres="16,10751,99,10402", **{"vote_average.gte": 7.2, "vote_count.gte": 200, "vote_count.lte": 5000})
+    for g in ("27", "53", "80", "9648", "35", "10749", "14"):
+        for m in tmdb("movie", {**movie, "with_genres": g}):
+            if m["id"] not in tmdb_have:
+                rows.append(("movie", m["id"], m["title"], (m.get("release_date") or "")[:4], m["original_language"], m["vote_average"], m["vote_count"]))
+    tv = dict(sort_by="vote_average.desc", without_genres="16,10751,99,10762,10763,10764,10766,10767",
+              **{"vote_average.gte": 7.6, "vote_count.gte": 80, "vote_count.lte": 2500, "first_air_date.gte": "2000-01-01"})
+    for g in ("80", "9648", "10765", "35", "18"):
+        for m in tmdb("tv", {**tv, "with_genres": g}):
+            if m["id"] not in tmdb_have:
+                rows.append(("tv", m["id"], m["name"], (m.get("first_air_date") or "")[:4], m["original_language"], m["vote_average"], m["vote_count"]))
+    q = """query($g:String){Page(perPage:50){media(type:MANGA,isAdult:false,genre:$g,sort:SCORE_DESC,popularity_lesser:60000,averageScore_greater:74){
+      id title{english romaji} startDate{year} countryOfOrigin averageScore popularity}}}"""
+    for g in ("Horror", "Psychological", "Thriller", "Mystery", "Romance", "Comedy"):
+        s, r = call("POST", "https://graphql.anilist.co", {"query": q, "variables": {"g": g}})
+        for m in (r.get("data", {}).get("Page", {}).get("media", []) if isinstance(r, dict) else []):
+            if m["id"] not in ani_have:
+                rows.append(("manga", m["id"], m["title"]["english"] or m["title"]["romaji"], m["startDate"]["year"] or "",
+                             m["countryOfOrigin"], m["averageScore"] / 10, m["popularity"]))
+    seen, out = set(), []
+    for r in rows:
+        if (r[0], r[1]) not in seen:
+            seen.add((r[0], r[1]))
+            out.append(r)
+    (ROOT / "catalogue").mkdir(exist_ok=True)
+    lines = ["# Gem candidates (not yet in the catalogue)", "",
+             "Real data from TMDB and AniList. Review, then curate moods / vibe / triggers / bars by hand.", "",
+             "| world | id | title | year | lang/country | score | votes / members |", "|---|---|---|---|---|---|---|"]
+    lines += [f"| {w} | {i} | {t} | {y} | {l} | {sc:.1f} | {n} |" for (w, i, t, y, l, sc, n) in out]
+    (ROOT / "catalogue" / "candidates.md").write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
+    print(f"{len(out)} candidates -> catalogue/candidates.md")
+
+
 def schedule():
     sql("create extension if not exists pg_cron; create extension if not exists pg_net;")
     sql(f"""
@@ -162,10 +297,10 @@ def schedule():
       where not exists (select 1 from vault.secrets where name = 'ledark_sync_key');
     """)
     sql(f"""
-      select cron.unschedule('ledark-nightly-sync') where exists (select 1 from cron.job where jobname = 'ledark-nightly-sync');
-      select cron.schedule('ledark-nightly-sync', '0 3 * * *', $$
+      select cron.unschedule('ledark-crawl') where exists (select 1 from cron.job where jobname = 'ledark-crawl');
+      select cron.schedule('ledark-crawl', '*/30 * * * *', $$
         select net.http_post(
-          url := '{URL}/functions/v1/sync',
+          url := '{URL}/functions/v1/sync?mode=all',
           headers := jsonb_build_object(
             'Content-Type', 'application/json',
             'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'ledark_sync_key')),
@@ -173,13 +308,13 @@ def schedule():
           timeout_milliseconds := 150000);
       $$);
     """)
-    print("nightly sync scheduled at 03:00 UTC (08:30 IST)")
+    print("crawler scheduled every 30 minutes (only due or changed titles are fetched)")
 
 
 if __name__ == "__main__":
     cmd, *args = sys.argv[1:] or ["help"]
     fn = {"migrate": migrate, "deploy": deploy, "seed": seed, "sync": sync,
-          "status": status, "schedule": schedule}.get(cmd)
+          "status": status, "schedule": schedule, "unpublish": unpublish, "misses": misses, "queue": queue, "config": config, "candidates": candidates}.get(cmd)
     if not fn:
         sys.exit(__doc__)
     fn(*args)

@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'catalog.dart';
 import 'models.dart';
+import 'taste.dart';
 
 /// Everything the user chooses, kept on the device only.
 class AppState extends ChangeNotifier {
@@ -39,12 +40,33 @@ class AppState extends ChangeNotifier {
   // My List: work id -> status, in the order added.
   Map<String, ListStatus> list = {};
 
+  // Taste: work id -> reaction. Phone only, no login.
+  Map<String, Reaction> reactions = {};
+
+  // Relevance
+  /// Leave out titles you've seen or turned down.
+  bool hideSeen = true;
+
+  /// Rank titles on your services higher.
+  bool servicesFirst = true;
+
+  /// Only show TV & movies you can watch in your country.
+  bool onlyAvailable = false;
+
+  /// Send searches that find nothing (words only) so the catalogue grows.
+  bool shareMisses = true;
+
+  // Tonight's check-in (cleared each new day).
+  Mood? checkInMood;
+  String? checkInTime; // episode | movie | binge | read
+  DateTime? checkInAt;
+
   int shuffleSeed = DateTime.now().day;
 
   bool get pinEnabled => _pinHash != null;
 
   /// Bars the user sets limits on in onboarding; the rest follow hide-mature.
-  static const comfortBars = [Bar.violence, Bar.gore, Bar.spice];
+  static const comfortBars = Bar.values;
 
   /// Any bar at or above this counts as mature when "Hide mature" is on.
   static const matureThreshold = 8;
@@ -69,6 +91,23 @@ class AppState extends ChangeNotifier {
     _pinHash = p.getString('pinHash');
     _pinSalt = p.getString('pinSalt');
     locked = pinEnabled;
+    hideSeen = p.getBool('hideSeen') ?? true;
+    servicesFirst = p.getBool('servicesFirst') ?? true;
+    onlyAvailable = p.getBool('onlyAvailable') ?? false;
+    shareMisses = p.getBool('shareMisses') ?? true;
+    final rawReactions = p.getString('reactions');
+    reactions = rawReactions == null
+        ? {}
+        : {
+            for (final e
+                in (jsonDecode(rawReactions) as Map<String, dynamic>).entries)
+              e.key: ?Reaction.tryId(e.value as String?),
+          };
+    final at = p.getInt('checkInAt');
+    checkInAt = at == null ? null : DateTime.fromMillisecondsSinceEpoch(at);
+    checkInMood = Mood.tryId(p.getString('checkInMood') ?? '');
+    checkInTime = p.getString('checkInTime');
+    _taste = null;
     final rawList = p.getString('myList');
     if (rawList != null) {
       final m = jsonDecode(rawList) as Map<String, dynamic>;
@@ -85,33 +124,145 @@ class AppState extends ChangeNotifier {
   /// Whether a work passes the user's comfort limits and the mature toggle.
   bool visible(Work w) {
     if (hideMature && w.peak >= matureThreshold) return false;
+    if (onlyAvailable && w.world == World.tv && w.offersIn(country).isEmpty) {
+      return false;
+    }
     for (final b in Bar.values) {
       if (w.level(b) > (comfort[b] ?? 10)) return false;
     }
     return true;
   }
 
-  /// [format]: 'Series' or 'Movie' to narrow TV & Movies; null for all.
-  List<Work> worksIn(World world, {Mood? mood, String? format}) =>
-      catalog.works
-          .where(
-            (w) =>
-                w.world == world &&
-                visible(w) &&
-                (mood == null || w.moods.contains(mood)) &&
-                (format == null ||
-                    (format == 'Movie' ? w.isMovie : !w.isMovie)),
-          )
-          .toList()
-        ..sort((a, b) {
-          if (gemsFirst && a.isGem != b.isGem) return a.isGem ? -1 : 1;
-          return (b.details?.score ?? b.score10).compareTo(
-            a.details?.score ?? a.score10,
-          );
-        });
+  /// Not yet reacted to (or loved, when seen titles are shown): what a
+  /// recommendation may suggest.
+  bool fresh(Work w) {
+    final r = reactions[w.id];
+    if (r == Reaction.nope) return false;
+    if (hideSeen && (r == Reaction.seen || r == Reaction.loved)) return false;
+    return true;
+  }
 
-  Map<World, Work> get tonight =>
-      catalog.picks(moods, visible, shuffleSeed, gemsFirst: gemsFirst);
+  // ---- Ranking ------------------------------------------------------------
+
+  TasteProfile? _taste;
+  TasteProfile get taste =>
+      _taste ??= TasteProfile.from(reactions, catalog.byId);
+
+  /// Ranks for the current moods, or [moodsOverride] (the check-in mood).
+  Recommender recommender({Set<Mood>? moodsOverride}) => Recommender(
+    RankContext(
+      moods: moodsOverride ?? moods,
+      taste: taste,
+      country: country,
+      services: services,
+      gemsFirst: gemsFirst,
+      servicesFirst: servicesFirst,
+      reactions: reactions,
+      byId: catalog.byId,
+    ),
+  );
+
+  String why(Work w, {Set<Mood>? moodsOverride}) =>
+      recommender(moodsOverride: moodsOverride).why(w, comfort: comfort);
+
+  /// [format]: 'Series' or 'Movie' to narrow TV & Movies; null for all.
+  /// Browsing shows everything you're allowed to see, ranked for you.
+  List<Work> worksIn(World world, {Mood? mood, String? format}) =>
+      worksInAll([world], mood: mood, format: format);
+
+  /// Several worlds at once (Read = books + manga), ranked the same way.
+  List<Work> worksInAll(List<World> worlds, {Mood? mood, String? format}) =>
+      recommender(moodsOverride: mood == null ? null : {mood}).rank(
+        catalog.works.where(
+          (w) =>
+              worlds.contains(w.world) &&
+              visible(w) &&
+              reactions[w.id] != Reaction.nope &&
+              (mood == null || w.moods.contains(mood)) &&
+              (format == null || (format == 'Movie' ? w.isMovie : !w.isMovie)),
+        ),
+      );
+
+  /// Tonight's pair: one to watch, one to read (book or manga).
+  Map<World, Work> get tonight {
+    final r = recommender();
+    final out = <World, Work>{};
+    for (final world in World.values) {
+      final pick = r.pick(
+        catalog.works.where((w) => w.world == world && visible(w) && fresh(w)),
+        shuffleSeed + world.index,
+      );
+      if (pick != null) out[world] = pick;
+    }
+    return out;
+  }
+
+  // ---- Taste ----------------------------------------------------------------
+
+  Reaction? reactionTo(Work w) => reactions[w.id];
+
+  Future<void> react(Work w, Reaction? r) async {
+    if (r == null) {
+      reactions.remove(w.id);
+    } else {
+      reactions[w.id] = r;
+    }
+    _taste = null;
+    await _prefs.setString(
+      'reactions',
+      jsonEncode({for (final e in reactions.entries) e.key: e.value.id}),
+    );
+    notifyListeners();
+  }
+
+  Future<void> setHideSeen(bool v) async {
+    hideSeen = v;
+    await _prefs.setBool('hideSeen', v);
+    notifyListeners();
+  }
+
+  Future<void> setServicesFirst(bool v) async {
+    servicesFirst = v;
+    await _prefs.setBool('servicesFirst', v);
+    notifyListeners();
+  }
+
+  Future<void> setShareMisses(bool v) async {
+    shareMisses = v;
+    await _prefs.setBool('shareMisses', v);
+    notifyListeners();
+  }
+
+  Future<void> setOnlyAvailable(bool v) async {
+    onlyAvailable = v;
+    await _prefs.setBool('onlyAvailable', v);
+    notifyListeners();
+  }
+
+  // ---- Check-in -------------------------------------------------------------
+
+  /// Tonight's check-in, if there was one today (after 5am counts as a new night).
+  bool get checkedInTonight {
+    final at = checkInAt;
+    if (at == null || checkInMood == null) return false;
+    DateTime night(DateTime t) => DateTime(
+      t.year,
+      t.month,
+      t.day,
+    ).add(Duration(days: t.hour < 5 ? -1 : 0));
+    return night(at) == night(DateTime.now());
+  }
+
+  Future<void> checkIn(Mood mood, String time) async {
+    checkInMood = mood;
+    checkInTime = time;
+    checkInAt = DateTime.now();
+    shuffleSeed = Random().nextInt(1 << 30);
+    await _prefs.setString('checkInMood', mood.id);
+    await _prefs.setString('checkInTime', time);
+    await _prefs.setInt('checkInAt', checkInAt!.millisecondsSinceEpoch);
+    notifyListeners();
+  }
 
   Future<void> setGemsFirst(bool v) async {
     gemsFirst = v;
@@ -254,6 +405,7 @@ class AppState extends ChangeNotifier {
   /// Swaps in a newer catalogue downloaded in the background.
   void replaceCatalog(Catalog fresh) {
     catalog = fresh;
+    _taste = null;
     // Drop list entries for titles that were unpublished.
     list.removeWhere((id, _) => fresh.byId(id) == null);
     notifyListeners();

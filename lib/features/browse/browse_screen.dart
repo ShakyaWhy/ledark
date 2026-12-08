@@ -13,26 +13,34 @@ class BrowseScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: World.values.length,
+      length: Realm.values.length,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Four worlds'),
+          title: const Text('Discover'),
           bottom: TabBar(
-            isScrollable: true,
-            tabAlignment: TabAlignment.start,
             indicatorColor: Palette.blood,
             labelColor: Palette.text,
             unselectedLabelColor: Palette.muted,
             dividerColor: Palette.line,
             labelStyle: const TextStyle(fontWeight: FontWeight.w800),
             tabs: [
-              for (final w in World.values)
+              for (final r in Realm.values)
                 Tab(
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(w.icon, size: 18, color: w.color),
+                      Icon(r.icon, size: 18, color: r.color),
                       const SizedBox(width: 8),
-                      Text(w.label),
+                      Text(r.label),
+                      const SizedBox(width: 6),
+                      Text(
+                        r.subtitle,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: Palette.faint,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -40,27 +48,31 @@ class BrowseScreen extends StatelessWidget {
           ),
         ),
         body: TabBarView(
-          children: [for (final w in World.values) _WorldTab(w)],
+          children: [for (final r in Realm.values) _RealmTab(r)],
         ),
       ),
     );
   }
 }
 
-class _WorldTab extends StatefulWidget {
-  const _WorldTab(this.world);
-  final World world;
+class _RealmTab extends StatefulWidget {
+  const _RealmTab(this.realm);
+  final Realm realm;
 
   @override
-  State<_WorldTab> createState() => _WorldTabState();
+  State<_RealmTab> createState() => _RealmTabState();
 }
 
-class _WorldTabState extends State<_WorldTab>
+class _RealmTabState extends State<_RealmTab>
     with AutomaticKeepAliveClientMixin {
   Mood? _mood;
 
-  /// TV & Movies only: null = all, 'Series' or 'Movie'.
+  /// Screen: 'Series' or 'Movie'. Read: 'book' or 'manga'. Null = all.
   String? _format;
+
+  List<(String, String)> get _segments => widget.realm == Realm.screen
+      ? const [('all', 'All'), ('Series', 'Series'), ('Movie', 'Movies')]
+      : const [('all', 'All'), ('book', 'Books'), ('manga', 'Manga')];
 
   @override
   bool get wantKeepAlive => true;
@@ -69,36 +81,46 @@ class _WorldTabState extends State<_WorldTab>
   Widget build(BuildContext context) {
     super.build(context);
     final s = AppScope.of(context);
-    final works = s.worksIn(widget.world, mood: _mood, format: _format);
+    final screen = widget.realm == Realm.screen;
+    final worlds = screen
+        ? const [World.tv]
+        : [
+            for (final w in widget.realm.worlds)
+              if (_format == null || _format == w.id) w,
+          ];
+    final works = s.worksInAll(
+      worlds,
+      mood: _mood,
+      format: screen ? _format : null,
+    );
     final hidden = s.catalog.works
-        .where((w) => w.world == widget.world && !s.visible(w))
+        .where((w) => w.world.realm == widget.realm && !s.visible(w))
         .length;
+    final noun = screen ? 'title' : 'read';
 
     return CustomScrollView(
       slivers: [
-        if (widget.world == World.tv)
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: SegmentedButton<String>(
-                segments: const [
-                  ButtonSegment(value: 'all', label: Text('All')),
-                  ButtonSegment(value: 'Series', label: Text('Series')),
-                  ButtonSegment(value: 'Movie', label: Text('Movies')),
-                ],
-                selected: {_format ?? 'all'},
-                showSelectedIcon: false,
-                style: SegmentedButton.styleFrom(
-                  selectedBackgroundColor: Palette.blood.withValues(alpha: 0.2),
-                  selectedForegroundColor: Palette.text,
-                  side: const BorderSide(color: Palette.line),
-                  textStyle: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-                onSelectionChanged: (v) =>
-                    setState(() => _format = v.first == 'all' ? null : v.first),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: SegmentedButton<String>(
+              segments: [
+                for (final (v, l) in _segments)
+                  ButtonSegment(value: v, label: Text(l)),
+              ],
+              selected: {_format ?? 'all'},
+              showSelectedIcon: false,
+              style: SegmentedButton.styleFrom(
+                selectedBackgroundColor: Palette.blood.withValues(alpha: 0.2),
+                selectedForegroundColor: Palette.text,
+                side: const BorderSide(color: Palette.line),
+                textStyle: const TextStyle(fontWeight: FontWeight.w700),
               ),
+              onSelectionChanged: (v) =>
+                  setState(() => _format = v.first == 'all' ? null : v.first),
             ),
           ),
+        ),
         SliverToBoxAdapter(
           child: SizedBox(
             height: 60,
@@ -126,8 +148,8 @@ class _WorldTabState extends State<_WorldTab>
               icon: Icons.filter_alt_off_outlined,
               title: 'Nothing here',
               body: _mood == null
-                  ? 'Your comfort limits hide every ${widget.world.label.toLowerCase()} title.'
-                  : 'No ${widget.world.label.toLowerCase()} matches ${_mood!.label} within your limits.',
+                  ? 'Your comfort limits hide every $noun here.'
+                  : 'No $noun matches ${_mood!.label} within your limits.',
             ),
           )
         else

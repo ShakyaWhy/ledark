@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// The four worlds LeDark covers.
+/// What a title is. Games were dropped in v2; the data stays unpublished.
 enum World {
   tv('tv', 'TV & Movies', 'Watch', Icons.live_tv_rounded, Color(0xFFE5383B)),
   manga(
@@ -10,14 +10,7 @@ enum World {
     Icons.auto_stories_rounded,
     Color(0xFFF4A259),
   ),
-  book('book', 'Books', 'Read', Icons.menu_book_rounded, Color(0xFFA77BF3)),
-  game(
-    'game',
-    'Games',
-    'Play',
-    Icons.sports_esports_rounded,
-    Color(0xFF2EC4B6),
-  );
+  book('book', 'Books', 'Read', Icons.menu_book_rounded, Color(0xFFA77BF3));
 
   const World(this.id, this.label, this.verb, this.icon, this.color);
   final String id;
@@ -26,30 +19,71 @@ enum World {
   final IconData icon;
   final Color color;
 
-  static World fromId(String id) => World.values.firstWhere((w) => w.id == id);
+  Realm get realm => this == World.tv ? Realm.screen : Realm.read;
+
+  static World? tryId(String id) {
+    for (final w in World.values) {
+      if (w.id == id) return w;
+    }
+    return null;
+  }
+}
+
+/// The two places in the app: something to watch, something to read.
+enum Realm {
+  screen(
+    'Screen',
+    'Watch',
+    'TV & Movies',
+    Icons.live_tv_rounded,
+    Color(0xFFE5383B),
+  ),
+  read(
+    'Read',
+    'Read',
+    'Books & Manga',
+    Icons.menu_book_rounded,
+    Color(0xFFA77BF3),
+  );
+
+  const Realm(this.label, this.verb, this.subtitle, this.icon, this.color);
+  final String label;
+  final String verb;
+  final String subtitle;
+  final IconData icon;
+  final Color color;
+
+  List<World> get worlds =>
+      this == Realm.screen ? const [World.tv] : const [World.book, World.manga];
 }
 
 enum Mood {
   darkAddictive('dark_addictive', 'Dark & Addictive', '🖤'),
-  bold('bold', 'Bold & Uncensored', '🔥'),
-  twists('twists', 'Mind-Bending Twists', '🌀'),
-  slowCrime('slow_crime', 'Slow Burn Crime', '🚬'),
-  psych('psych', 'Psychological', '🧠'),
-  gore('gore', 'Gore', '🩸'),
+  mindBending('mind_bending', 'Mind-Bending', '🌀'),
+  slowCrime('slow_crime', 'Slow-Burn Crime', '🚬'),
+  horror('horror', 'Horror & Gore', '🔪'),
   darkRomance('dark_romance', 'Dark Romance', '🥀'),
   darkFantasy('dark_fantasy', 'Dark Fantasy', '🗡️'),
-  darkComedy('dark_comedy', 'Dark Comedy', '🃏'),
-  raunchy('raunchy', 'Raunchy', '😈'),
-  horror('horror', 'Horror', '🔪');
+  wickedComedy('wicked_comedy', 'Wicked Comedy', '😈');
 
   const Mood(this.id, this.label, this.emoji);
   final String id;
   final String label;
   final String emoji;
 
+  /// v1 moods, folded into the v2 seven. 'bold' became an intensity limit.
+  static const _legacy = {
+    'twists': 'mind_bending',
+    'psych': 'mind_bending',
+    'gore': 'horror',
+    'dark_comedy': 'wicked_comedy',
+    'raunchy': 'wicked_comedy',
+  };
+
   static Mood? tryId(String id) {
+    final v2 = _legacy[id] ?? id;
     for (final m in Mood.values) {
-      if (m.id == id) return m;
+      if (m.id == v2) return m;
     }
     return null;
   }
@@ -84,13 +118,11 @@ enum Country {
   );
 }
 
-/// The five maturity bars, each scored 1-10 by LeDark's own curation.
+/// LeDark's three content bars, each 1-10. Editorial estimates, not official ratings.
 enum Bar {
   violence('v', 'Violence'),
-  language('l', 'Language'),
-  bold('b', 'Bold Scenes'),
-  gore('g', 'Gore'),
-  spice('s', 'Spice');
+  sex('s', 'Sex'),
+  gore('g', 'Gore');
 
   const Bar(this.key, this.label);
   final String key;
@@ -311,7 +343,6 @@ enum ListStatus {
     ListStatus.want => 'Want to ${w.verb.toLowerCase()}',
     ListStatus.active => switch (w) {
       World.tv => 'Watching',
-      World.game => 'Playing',
       _ => 'Reading',
     },
     ListStatus.done => 'Done',

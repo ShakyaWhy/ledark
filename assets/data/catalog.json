@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "note": "Hand-curated seed. Moods, maturity, triggers and vibe lines are LeDark's own curation. Availability is a starting point and must be verified per country before launch (LEDARK-18).",
   "presets": {
     "NETFLIX": {
@@ -182,14 +182,12 @@
       "moods": [
         "dark_addictive",
         "slow_crime",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 8,
-        "l": 8,
-        "b": 3,
-        "g": 6,
-        "s": 3
+        "s": 3,
+        "g": 6
       },
       "tw": [
         "Drug use",
@@ -200,12 +198,12 @@
       "rel": [
         "ozark",
         "narcos",
-        "rdr2",
         "the-housemaid"
       ],
       "where": "NETFLIX",
       "tags": [
-        "gangster"
+        "gangster",
+        "psychological"
       ]
     },
     {
@@ -222,16 +220,13 @@
       "rating": 8.7,
       "vibe": "A missing boy, a small German town, and a cave that bends time into a knot.",
       "moods": [
-        "twists",
-        "psych",
+        "mind_bending",
         "dark_addictive"
       ],
       "m": {
         "v": 5,
-        "l": 4,
-        "b": 4,
-        "g": 3,
-        "s": 3
+        "s": 4,
+        "g": 3
       },
       "tw": [
         "Child endangerment",
@@ -240,11 +235,14 @@
       ],
       "rel": [
         "20th-century-boys",
-        "alan-wake-2",
         "last-house-needless",
         "monster"
       ],
-      "where": "NETFLIX"
+      "where": "NETFLIX",
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "mirzapur",
@@ -260,16 +258,13 @@
       "rating": 8.4,
       "vibe": "Guns, carpets and dynasty: a town where the throne is the only law.",
       "moods": [
-        "bold",
         "dark_addictive",
         "slow_crime"
       ],
       "m": {
         "v": 9,
-        "l": 10,
-        "b": 7,
-        "g": 7,
-        "s": 6
+        "s": 7,
+        "g": 7
       },
       "tw": [
         "Graphic violence",
@@ -279,7 +274,6 @@
       "rel": [
         "sacred-games",
         "narcos",
-        "rdr2",
         "kingdom"
       ],
       "where": {
@@ -292,6 +286,7 @@
         "AE": []
       },
       "tags": [
+        "bold",
         "gangster"
       ]
     },
@@ -310,15 +305,13 @@
       "vibe": "Eight strangers, one mastermind, and the most patient robbery ever planned.",
       "moods": [
         "dark_addictive",
-        "twists",
+        "mind_bending",
         "slow_crime"
       ],
       "m": {
         "v": 6,
-        "l": 7,
-        "b": 6,
-        "g": 3,
-        "s": 5
+        "s": 6,
+        "g": 3
       },
       "tw": [
         "Hostage situations",
@@ -326,12 +319,12 @@
       ],
       "rel": [
         "squid-game",
-        "cyberpunk-2077",
         "the-girl-with-the-dragon-tattoo"
       ],
       "where": "NETFLIX",
       "tags": [
-        "heist"
+        "heist",
+        "twists"
       ]
     },
     {
@@ -349,15 +342,13 @@
       "vibe": "Two detectives, one swamp, and seventeen years of things that should stay buried.",
       "moods": [
         "slow_crime",
-        "psych",
+        "mind_bending",
         "dark_addictive"
       ],
       "m": {
         "v": 7,
-        "l": 8,
-        "b": 6,
-        "g": 6,
-        "s": 5
+        "s": 6,
+        "g": 6
       },
       "tw": [
         "Child abuse themes",
@@ -366,13 +357,12 @@
       ],
       "rel": [
         "sharp-objects",
-        "disco-elysium",
-        "monster",
-        "alan-wake-2"
+        "monster"
       ],
       "where": "HBO",
       "tags": [
         "police",
+        "psychological",
         "serial-killer"
       ]
     },
@@ -391,15 +381,12 @@
       "vibe": "Razor caps, post-war smoke, and a family that wants all of Birmingham.",
       "moods": [
         "dark_addictive",
-        "slow_crime",
-        "bold"
+        "slow_crime"
       ],
       "m": {
         "v": 8,
-        "l": 8,
-        "b": 5,
-        "g": 5,
-        "s": 4
+        "s": 5,
+        "g": 5
       },
       "tw": [
         "PTSD",
@@ -407,12 +394,12 @@
         "Opium use"
       ],
       "rel": [
-        "rdr2",
         "mirzapur",
         "the-girl-with-the-dragon-tattoo"
       ],
       "where": "NETFLIX",
       "tags": [
+        "bold",
         "gangster"
       ]
     },
@@ -430,16 +417,14 @@
       "rating": 8.9,
       "vibe": "A media empire, an ageing king, and four heirs who love him almost as much as power.",
       "moods": [
-        "psych",
+        "mind_bending",
         "slow_crime",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 2,
-        "l": 10,
-        "b": 4,
-        "g": 1,
-        "s": 4
+        "s": 4,
+        "g": 1
       },
       "tw": [
         "Emotional abuse",
@@ -447,11 +432,12 @@
       ],
       "rel": [
         "gone-girl",
-        "the-push",
-        "disco-elysium"
+        "the-push"
       ],
       "where": "HBO",
       "tags": [
+        "dark-comedy",
+        "psychological",
         "satire"
       ]
     },
@@ -471,14 +457,12 @@
       "moods": [
         "slow_crime",
         "dark_addictive",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 8,
-        "l": 9,
-        "b": 5,
-        "g": 6,
-        "s": 4
+        "s": 5,
+        "g": 6
       },
       "tw": [
         "Cartel violence",
@@ -492,7 +476,8 @@
       ],
       "where": "NETFLIX",
       "tags": [
-        "gangster"
+        "gangster",
+        "psychological"
       ]
     },
     {
@@ -510,15 +495,12 @@
       "vibe": "Two DEA agents chase the most powerful criminal of an era through 1980s Colombia.",
       "moods": [
         "slow_crime",
-        "bold",
         "dark_addictive"
       ],
       "m": {
         "v": 9,
-        "l": 8,
-        "b": 6,
-        "g": 7,
-        "s": 5
+        "s": 6,
+        "g": 7
       },
       "tw": [
         "Torture",
@@ -527,11 +509,11 @@
       ],
       "rel": [
         "breaking-bad",
-        "mirzapur",
-        "rdr2"
+        "mirzapur"
       ],
       "where": "NETFLIX",
       "tags": [
+        "bold",
         "gangster",
         "true-story"
       ]
@@ -551,15 +533,13 @@
       "vibe": "Desperate players, children's games, and a prize that grows with every loss.",
       "moods": [
         "dark_addictive",
-        "gore",
-        "twists"
+        "horror",
+        "mind_bending"
       ],
       "m": {
         "v": 9,
-        "l": 6,
-        "b": 4,
-        "g": 8,
-        "s": 3
+        "s": 4,
+        "g": 8
       },
       "tw": [
         "Mass death",
@@ -575,7 +555,9 @@
       "where": "NETFLIX",
       "tags": [
         "dystopia",
-        "survival"
+        "gore",
+        "survival",
+        "twists"
       ]
     },
     {
@@ -592,18 +574,14 @@
       "rating": 8.7,
       "vibe": "Superheroes are a brand. A handful of nobodies want to burn the brand down.",
       "moods": [
-        "bold",
-        "gore",
+        "horror",
         "dark_addictive",
-        "dark_comedy",
-        "raunchy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 10,
-        "l": 10,
-        "b": 9,
-        "g": 10,
-        "s": 8
+        "s": 9,
+        "g": 10
       },
       "tw": [
         "Extreme gore",
@@ -611,12 +589,15 @@
         "Drug use"
       ],
       "rel": [
-        "cyberpunk-2077",
         "solo-leveling",
         "berserk"
       ],
       "where": "PRIME",
       "tags": [
+        "bold",
+        "dark-comedy",
+        "gore",
+        "raunchy",
         "satire"
       ]
     },
@@ -635,15 +616,12 @@
       "vibe": "Seven kingdoms, one iron chair, and winter on its way whether anyone notices or not.",
       "moods": [
         "dark_fantasy",
-        "bold",
         "dark_addictive"
       ],
       "m": {
         "v": 10,
-        "l": 8,
-        "b": 9,
-        "g": 9,
-        "s": 9
+        "s": 9,
+        "g": 9
       },
       "tw": [
         "Sexual violence",
@@ -653,11 +631,13 @@
       ],
       "rel": [
         "berserk",
-        "witcher-3",
         "acotar",
         "kingdom"
       ],
-      "where": "HBO"
+      "where": "HBO",
+      "tags": [
+        "bold"
+      ]
     },
     {
       "id": "sacred-games",
@@ -674,15 +654,12 @@
       "vibe": "A Mumbai cop gets a phone call from a gangster and a deadline of twenty-five days.",
       "moods": [
         "slow_crime",
-        "bold",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 9,
-        "l": 10,
-        "b": 8,
-        "g": 7,
-        "s": 7
+        "s": 8,
+        "g": 7
       },
       "tw": [
         "Religious violence",
@@ -691,13 +668,14 @@
       ],
       "rel": [
         "mirzapur",
-        "monster",
-        "disco-elysium"
+        "monster"
       ],
       "where": "NETFLIX",
       "tags": [
+        "bold",
         "gangster",
-        "police"
+        "police",
+        "psychological"
       ]
     },
     {
@@ -715,16 +693,13 @@
       "vibe": "A smuggler, a teenager, and a long walk across what's left of America.",
       "moods": [
         "dark_addictive",
-        "psych",
-        "gore",
+        "mind_bending",
         "horror"
       ],
       "m": {
         "v": 8,
-        "l": 7,
-        "b": 3,
-        "g": 7,
-        "s": 3
+        "s": 3,
+        "g": 7
       },
       "tw": [
         "Child death",
@@ -732,12 +707,13 @@
         "Grief"
       ],
       "rel": [
-        "the-last-of-us-part-1",
         "attack-on-titan",
         "last-house-needless"
       ],
       "where": "HBO",
       "tags": [
+        "gore",
+        "psychological",
         "survival",
         "zombie"
       ]
@@ -756,15 +732,13 @@
       "rating": 9.3,
       "vibe": "One night in 1986, and the cost of every lie told afterwards.",
       "moods": [
-        "psych",
+        "mind_bending",
         "slow_crime"
       ],
       "m": {
         "v": 5,
-        "l": 6,
-        "b": 1,
-        "g": 8,
-        "s": 1
+        "s": 1,
+        "g": 8
       },
       "tw": [
         "Radiation injury",
@@ -772,12 +746,11 @@
         "Real disaster"
       ],
       "rel": [
-        "silent-hill-2-remake",
-        "20th-century-boys",
-        "the-last-of-us-part-1"
+        "20th-century-boys"
       ],
       "where": "HBO",
       "tags": [
+        "psychological",
         "true-story"
       ]
     },
@@ -795,15 +768,12 @@
       "rating": 8.1,
       "vibe": "Twins open their mother's will and are sent to find a father and a brother they never knew.",
       "moods": [
-        "twists",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 4,
-        "b": 4,
-        "g": 5,
-        "s": 3
+        "s": 4,
+        "g": 5
       },
       "tw": [
         "War violence",
@@ -815,7 +785,11 @@
         "monster",
         "the-push"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "the-secret-in-their-eyes",
@@ -832,15 +806,12 @@
       "vibe": "A retired investigator writes a novel about the one case from 1974 he could never let go.",
       "moods": [
         "slow_crime",
-        "twists",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 6,
-        "l": 5,
-        "b": 5,
-        "g": 5,
-        "s": 4
+        "s": 5,
+        "g": 5
       },
       "tw": [
         "Rape",
@@ -851,7 +822,11 @@
         "monster",
         "sharp-objects"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "nine-queens",
@@ -867,26 +842,25 @@
       "rating": 7.8,
       "vibe": "Two Buenos Aires con men get one day to sell a sheet of forged stamps worth a fortune.",
       "moods": [
-        "twists",
+        "mind_bending",
         "slow_crime",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 2,
-        "l": 6,
-        "b": 2,
-        "g": 1,
-        "s": 2
+        "s": 2,
+        "g": 1
       },
       "tw": [],
       "rel": [
         "money-heist",
-        "the-girl-with-the-dragon-tattoo",
-        "disco-elysium"
+        "the-girl-with-the-dragon-tattoo"
       ],
       "where": {},
       "tags": [
-        "heist"
+        "dark-comedy",
+        "heist",
+        "twists"
       ]
     },
     {
@@ -905,14 +879,12 @@
       "moods": [
         "dark_addictive",
         "slow_crime",
-        "twists"
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 6,
-        "b": 2,
-        "g": 5,
-        "s": 2
+        "s": 2,
+        "g": 5
       },
       "tw": [
         "Gun violence"
@@ -925,7 +897,8 @@
       "where": {},
       "tags": [
         "gangster",
-        "police"
+        "police",
+        "twists"
       ]
     },
     {
@@ -942,15 +915,12 @@
       "rating": 7.7,
       "vibe": "When her son is charged with a girl's murder, a mother sets out to clear his name herself.",
       "moods": [
-        "psych",
-        "twists"
+        "mind_bending"
       ],
       "m": {
         "v": 6,
-        "l": 5,
-        "b": 3,
-        "g": 5,
-        "s": 2
+        "s": 3,
+        "g": 5
       },
       "tw": [
         "Murder",
@@ -962,7 +932,11 @@
         "monster",
         "beyond-evil"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "the-man-from-nowhere",
@@ -978,16 +952,13 @@
       "rating": 7.7,
       "vibe": "A quiet pawnshop owner has one friend: the little girl next door. Then she's taken.",
       "moods": [
-        "bold",
-        "gore",
+        "horror",
         "dark_addictive"
       ],
       "m": {
         "v": 9,
-        "l": 7,
-        "b": 1,
-        "g": 8,
-        "s": 1
+        "s": 1,
+        "g": 8
       },
       "tw": [
         "Child trafficking",
@@ -996,12 +967,13 @@
       ],
       "rel": [
         "bloodhounds",
-        "the-last-of-us-part-1",
         "vagabond"
       ],
       "where": {},
       "tags": [
+        "bold",
         "gangster",
+        "gore",
         "revenge"
       ]
     },
@@ -1019,16 +991,13 @@
       "rating": 7.5,
       "vibe": "Out after thirteen years inside, a model prisoner starts the plan she spent every one of them on.",
       "moods": [
-        "psych",
-        "bold",
-        "gore"
+        "mind_bending",
+        "horror"
       ],
       "m": {
         "v": 8,
-        "l": 6,
-        "b": 5,
-        "g": 7,
-        "s": 4
+        "s": 5,
+        "g": 7
       },
       "tw": [
         "Child murder",
@@ -1041,6 +1010,9 @@
       ],
       "where": {},
       "tags": [
+        "bold",
+        "gore",
+        "psychological",
         "revenge"
       ]
     },
@@ -1058,16 +1030,13 @@
       "rating": 8.1,
       "vibe": "Rio, 1997: a burned-out special-ops captain looks for his replacement before the Pope's visit.",
       "moods": [
-        "bold",
         "slow_crime",
         "dark_addictive"
       ],
       "m": {
         "v": 9,
-        "l": 9,
-        "b": 3,
-        "g": 7,
-        "s": 2
+        "s": 3,
+        "g": 7
       },
       "tw": [
         "Torture",
@@ -1081,6 +1050,7 @@
       ],
       "where": {},
       "tags": [
+        "bold",
         "gangster",
         "police"
       ]
@@ -1099,15 +1069,12 @@
       "rating": 7.7,
       "vibe": "One car crash in Mexico City ties together three lives, and a lot of dogs.",
       "moods": [
-        "psych",
-        "bold"
+        "mind_bending"
       ],
       "m": {
         "v": 8,
-        "l": 8,
-        "b": 6,
-        "g": 6,
-        "s": 5
+        "s": 6,
+        "g": 6
       },
       "tw": [
         "Animal cruelty",
@@ -1119,7 +1086,11 @@
         "sin-nombre",
         "goodnight-punpun"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "bold",
+        "psychological"
+      ]
     },
     {
       "id": "a-prophet",
@@ -1140,10 +1111,8 @@
       ],
       "m": {
         "v": 9,
-        "l": 8,
-        "b": 4,
-        "g": 7,
-        "s": 3
+        "s": 4,
+        "g": 7
       },
       "tw": [
         "Prison violence",
@@ -1151,8 +1120,7 @@
       ],
       "rel": [
         "romanzo-criminale",
-        "peaky-blinders",
-        "rdr2"
+        "peaky-blinders"
       ],
       "where": {},
       "tags": [
@@ -1174,16 +1142,14 @@
       "rating": 7.6,
       "vibe": "A pianist pretending to be blind sees something he really shouldn't have.",
       "moods": [
-        "twists",
+        "mind_bending",
         "dark_addictive",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 6,
-        "l": 5,
-        "b": 4,
-        "g": 5,
-        "s": 4
+        "s": 4,
+        "g": 5
       },
       "tw": [
         "Murder",
@@ -1195,7 +1161,10 @@
         "maharaja"
       ],
       "where": {},
-      "tags": []
+      "tags": [
+        "dark-comedy",
+        "twists"
+      ]
     },
     {
       "id": "maharaja",
@@ -1211,16 +1180,14 @@
       "rating": 7.7,
       "vibe": "A barber walks into a police station to report a stolen dustbin, and won't let it go.",
       "moods": [
-        "twists",
-        "gore",
+        "mind_bending",
+        "horror",
         "slow_crime"
       ],
       "m": {
         "v": 8,
-        "l": 6,
-        "b": 2,
-        "g": 7,
-        "s": 2
+        "s": 2,
+        "g": 7
       },
       "tw": [
         "Child sexual abuse",
@@ -1232,7 +1199,11 @@
         "paatal-lok",
         "lady-vengeance"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "gore",
+        "twists"
+      ]
     },
     {
       "id": "let-the-right-one-in",
@@ -1249,15 +1220,13 @@
       "vibe": "A bullied twelve-year-old in snowy Stockholm makes friends with the strange girl next door.",
       "moods": [
         "dark_fantasy",
-        "psych",
+        "mind_bending",
         "horror"
       ],
       "m": {
         "v": 7,
-        "l": 3,
-        "b": 2,
-        "g": 7,
-        "s": 1
+        "s": 2,
+        "g": 7
       },
       "tw": [
         "Bullying",
@@ -1272,6 +1241,7 @@
       "where": {},
       "tags": [
         "coming-of-age",
+        "psychological",
         "vampire"
       ]
     },
@@ -1289,16 +1259,12 @@
       "rating": 7.5,
       "vibe": "A brilliant surgeon keeps a woman locked in his mansion, testing a new kind of skin.",
       "moods": [
-        "twists",
-        "psych",
-        "bold"
+        "mind_bending"
       ],
       "m": {
         "v": 6,
-        "l": 5,
-        "b": 9,
-        "g": 4,
-        "s": 8
+        "s": 9,
+        "g": 4
       },
       "tw": [
         "Sexual assault",
@@ -1307,10 +1273,14 @@
       ],
       "rel": [
         "verity",
-        "behind-her-eyes",
-        "silent-hill-2-remake"
+        "behind-her-eyes"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "bold",
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "we-need-to-talk-about-kevin",
@@ -1326,14 +1296,12 @@
       "rating": 7.5,
       "vibe": "A mother looks back on raising a son she never understood, and on what he became.",
       "moods": [
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 6,
-        "l": 5,
-        "b": 3,
-        "g": 4,
-        "s": 3
+        "s": 3,
+        "g": 4
       },
       "tw": [
         "Mass violence",
@@ -1345,7 +1313,10 @@
         "mouse-kr",
         "sharp-objects"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "psychological"
+      ]
     },
     {
       "id": "blue-velvet",
@@ -1361,26 +1332,26 @@
       "rating": 7.6,
       "vibe": "A college kid finds a severed ear in a field and follows it into his town's other side.",
       "moods": [
-        "psych",
-        "bold",
+        "mind_bending",
         "slow_crime"
       ],
       "m": {
         "v": 7,
-        "l": 9,
-        "b": 8,
-        "g": 4,
-        "s": 8
+        "s": 8,
+        "g": 4
       },
       "tw": [
         "Sexual violence",
         "Abuse"
       ],
       "rel": [
-        "alan-wake-2",
         "top-of-the-lake"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "bold",
+        "psychological"
+      ]
     },
     {
       "id": "the-celebration",
@@ -1396,15 +1367,12 @@
       "rating": 7.7,
       "vibe": "A wealthy family gathers for the patriarch's sixtieth birthday. The eldest son has a speech.",
       "moods": [
-        "psych",
-        "twists"
+        "mind_bending"
       ],
       "m": {
         "v": 2,
-        "l": 6,
-        "b": 4,
-        "g": 1,
-        "s": 3
+        "s": 4,
+        "g": 1
       },
       "tw": [
         "Child sexual abuse",
@@ -1415,7 +1383,11 @@
         "incendies",
         "the-push"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "threads",
@@ -1431,16 +1403,13 @@
       "rating": 7.7,
       "vibe": "Ordinary families in Sheffield during, and long after, a nuclear war.",
       "moods": [
-        "psych",
-        "gore",
+        "mind_bending",
         "horror"
       ],
       "m": {
         "v": 7,
-        "l": 3,
-        "b": 2,
-        "g": 8,
-        "s": 1
+        "s": 2,
+        "g": 8
       },
       "tw": [
         "Nuclear war",
@@ -1455,6 +1424,8 @@
       "where": {},
       "tags": [
         "dystopia",
+        "gore",
+        "psychological",
         "war"
       ]
     },
@@ -1473,25 +1444,25 @@
       "vibe": "An East German Stasi officer bugs a playwright's flat and starts to care about what he hears.",
       "moods": [
         "slow_crime",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 3,
-        "l": 3,
-        "b": 5,
-        "g": 1,
-        "s": 4
+        "s": 5,
+        "g": 1
       },
       "tw": [
         "Suicide",
         "State surveillance"
       ],
       "rel": [
-        "disco-elysium",
         "stranger-kr",
         "succession"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "psychological"
+      ]
     },
     {
       "id": "sin-nombre",
@@ -1507,15 +1478,12 @@
       "rating": 7.6,
       "vibe": "A Honduran girl heading north and a young gang member on the run ride the same freight train.",
       "moods": [
-        "bold",
         "dark_addictive"
       ],
       "m": {
         "v": 8,
-        "l": 7,
-        "b": 3,
-        "g": 6,
-        "s": 3
+        "s": 3,
+        "g": 6
       },
       "tw": [
         "Gang violence",
@@ -1524,10 +1492,12 @@
       ],
       "rel": [
         "elite-squad",
-        "amores-perros",
-        "rdr2"
+        "amores-perros"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "bold"
+      ]
     },
     {
       "id": "the-raid-2",
@@ -1543,27 +1513,25 @@
       "rating": 7.6,
       "vibe": "An undercover cop goes inside a Jakarta crime family to take it down from the top.",
       "moods": [
-        "gore",
-        "bold"
+        "horror"
       ],
       "m": {
         "v": 10,
-        "l": 7,
-        "b": 3,
-        "g": 9,
-        "s": 2
+        "s": 3,
+        "g": 9
       },
       "tw": [
         "Extreme violence"
       ],
       "rel": [
         "gangs-of-london",
-        "the-man-from-nowhere",
-        "black-myth-wukong"
+        "the-man-from-nowhere"
       ],
       "where": {},
       "tags": [
+        "bold",
         "gangster",
+        "gore",
         "police"
       ]
     },
@@ -1581,16 +1549,13 @@
       "rating": 7.9,
       "vibe": "Six stories of ordinary people pushed one inch too far.",
       "moods": [
-        "bold",
-        "twists",
-        "dark_comedy"
+        "mind_bending",
+        "wicked_comedy"
       ],
       "m": {
         "v": 6,
-        "l": 7,
-        "b": 4,
-        "g": 5,
-        "s": 4
+        "s": 4,
+        "g": 5
       },
       "tw": [
         "Violence",
@@ -1603,8 +1568,11 @@
       ],
       "where": {},
       "tags": [
+        "bold",
+        "dark-comedy",
         "revenge",
-        "satire"
+        "satire",
+        "twists"
       ]
     },
     {
@@ -1621,15 +1589,13 @@
       "rating": 7.5,
       "vibe": "A writer stands trial for her husband's death, and their son is the only witness.",
       "moods": [
-        "psych",
+        "mind_bending",
         "slow_crime"
       ],
       "m": {
         "v": 2,
-        "l": 5,
-        "b": 3,
-        "g": 2,
-        "s": 3
+        "s": 3,
+        "g": 2
       },
       "tw": [
         "Death of a parent",
@@ -1641,7 +1607,10 @@
         "the-silent-patient",
         "succession"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "psychological"
+      ]
     },
     {
       "id": "society-of-the-snow",
@@ -1657,15 +1626,13 @@
       "rating": 8.0,
       "vibe": "A rugby team's plane goes down in the Andes, and survival asks everything of them.",
       "moods": [
-        "psych",
-        "gore"
+        "mind_bending",
+        "horror"
       ],
       "m": {
         "v": 5,
-        "l": 4,
-        "b": 1,
-        "g": 6,
-        "s": 1
+        "s": 1,
+        "g": 6
       },
       "tw": [
         "Plane crash",
@@ -1680,6 +1647,8 @@
       "where": {},
       "tags": [
         "cannibalism",
+        "gore",
+        "psychological",
         "survival",
         "true-story"
       ]
@@ -1698,15 +1667,12 @@
       "rating": 7.6,
       "vibe": "Left behind by her mother in a post-Soviet town, a sixteen-year-old is promised a new life in Sweden.",
       "moods": [
-        "psych",
-        "bold"
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 6,
-        "b": 8,
-        "g": 3,
-        "s": 6
+        "s": 8,
+        "g": 3
       },
       "tw": [
         "Child trafficking",
@@ -1718,7 +1684,11 @@
         "girl-from-nowhere",
         "the-push"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "bold",
+        "psychological"
+      ]
     },
     {
       "id": "happy-valley",
@@ -1735,15 +1705,13 @@
       "vibe": "A Yorkshire police sergeant crosses paths with the man she blames for her family's worst day.",
       "moods": [
         "slow_crime",
-        "psych",
+        "mind_bending",
         "dark_addictive"
       ],
       "m": {
         "v": 7,
-        "l": 8,
-        "b": 3,
-        "g": 5,
-        "s": 3
+        "s": 3,
+        "g": 5
       },
       "tw": [
         "Sexual violence",
@@ -1757,7 +1725,8 @@
       ],
       "where": {},
       "tags": [
-        "police"
+        "police",
+        "psychological"
       ]
     },
     {
@@ -1775,15 +1744,12 @@
       "vibe": "A stuck-in-place Delhi cop lands the case of his life: four suspects and one failed hit.",
       "moods": [
         "slow_crime",
-        "bold",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 9,
-        "l": 10,
-        "b": 5,
-        "g": 8,
-        "s": 4
+        "s": 5,
+        "g": 8
       },
       "tw": [
         "Graphic violence",
@@ -1798,7 +1764,9 @@
       ],
       "where": {},
       "tags": [
-        "police"
+        "bold",
+        "police",
+        "psychological"
       ]
     },
     {
@@ -1816,14 +1784,12 @@
       "vibe": "Delhi police race the clock to find the men behind a crime that shook the country.",
       "moods": [
         "slow_crime",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 6,
-        "l": 7,
-        "b": 2,
-        "g": 5,
-        "s": 1
+        "s": 2,
+        "g": 5
       },
       "tw": [
         "Sexual assault (real case)",
@@ -1837,6 +1803,7 @@
       "where": {},
       "tags": [
         "police",
+        "psychological",
         "true-story"
       ]
     },
@@ -1854,16 +1821,13 @@
       "rating": 7.8,
       "vibe": "The head of London's biggest crime family is shot, and every gang in the city wants his chair.",
       "moods": [
-        "gore",
-        "bold",
+        "horror",
         "dark_addictive"
       ],
       "m": {
         "v": 10,
-        "l": 9,
-        "b": 5,
-        "g": 10,
-        "s": 5
+        "s": 5,
+        "g": 10
       },
       "tw": [
         "Extreme violence",
@@ -1876,7 +1840,9 @@
       ],
       "where": {},
       "tags": [
-        "gangster"
+        "bold",
+        "gangster",
+        "gore"
       ]
     },
     {
@@ -1894,14 +1860,12 @@
       "vibe": "A pregnant twelve-year-old walks into a freezing New Zealand lake, and a detective comes home to find her.",
       "moods": [
         "slow_crime",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 5,
-        "l": 7,
-        "b": 6,
-        "g": 3,
-        "s": 5
+        "s": 6,
+        "g": 3
       },
       "tw": [
         "Child sexual abuse",
@@ -1912,7 +1876,10 @@
         "true-detective-s1",
         "sharp-objects"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "psychological"
+      ]
     },
     {
       "id": "the-returned",
@@ -1928,17 +1895,14 @@
       "rating": 7.4,
       "vibe": "In a French mountain town, the dead start coming home for dinner as if nothing happened.",
       "moods": [
-        "twists",
-        "psych",
+        "mind_bending",
         "dark_fantasy",
         "horror"
       ],
       "m": {
         "v": 5,
-        "l": 4,
-        "b": 4,
-        "g": 4,
-        "s": 4
+        "s": 4,
+        "g": 4
       },
       "tw": [
         "Death of a child",
@@ -1952,7 +1916,9 @@
       ],
       "where": {},
       "tags": [
-        "supernatural"
+        "psychological",
+        "supernatural",
+        "twists"
       ]
     },
     {
@@ -1969,16 +1935,13 @@
       "rating": 8.3,
       "vibe": "A Sydney hitman tries to be a good dad, a good brother, and very good at his job.",
       "moods": [
-        "bold",
         "dark_addictive",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 8,
-        "l": 9,
-        "b": 4,
-        "g": 6,
-        "s": 3
+        "s": 4,
+        "g": 6
       },
       "tw": [
         "Violence",
@@ -1986,11 +1949,12 @@
       ],
       "rel": [
         "ozark",
-        "breaking-bad",
-        "rdr2"
+        "breaking-bad"
       ],
       "where": {},
       "tags": [
+        "bold",
+        "dark-comedy",
         "gangster"
       ]
     },
@@ -2008,16 +1972,13 @@
       "rating": 8.5,
       "vibe": "Two cops in a quiet town each suspect the other of a twenty-year-old murder.",
       "moods": [
-        "psych",
-        "slow_crime",
-        "twists"
+        "mind_bending",
+        "slow_crime"
       ],
       "m": {
         "v": 6,
-        "l": 4,
-        "b": 1,
-        "g": 5,
-        "s": 1
+        "s": 1,
+        "g": 5
       },
       "tw": [
         "Serial murder",
@@ -2031,7 +1992,9 @@
       "where": {},
       "tags": [
         "police",
-        "serial-killer"
+        "psychological",
+        "serial-killer",
+        "twists"
       ]
     },
     {
@@ -2049,14 +2012,12 @@
       "vibe": "A prosecutor who can't feel emotion follows one murder up into the rot at the top.",
       "moods": [
         "slow_crime",
-        "twists"
+        "mind_bending"
       ],
       "m": {
         "v": 4,
-        "l": 3,
-        "b": 1,
-        "g": 3,
-        "s": 1
+        "s": 1,
+        "g": 3
       },
       "tw": [
         "Murder",
@@ -2067,7 +2028,10 @@
         "infernal-affairs",
         "the-lives-of-others"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "twists"
+      ]
     },
     {
       "id": "mouse-kr",
@@ -2083,16 +2047,13 @@
       "rating": 8.3,
       "vibe": "What if a test could find the psychopaths before they're born?",
       "moods": [
-        "psych",
-        "twists",
-        "gore"
+        "mind_bending",
+        "horror"
       ],
       "m": {
         "v": 8,
-        "l": 5,
-        "b": 2,
-        "g": 8,
-        "s": 1
+        "s": 2,
+        "g": 8
       },
       "tw": [
         "Serial murder",
@@ -2106,7 +2067,10 @@
       ],
       "where": {},
       "tags": [
-        "serial-killer"
+        "gore",
+        "psychological",
+        "serial-killer",
+        "twists"
       ]
     },
     {
@@ -2123,16 +2087,13 @@
       "rating": 8.3,
       "vibe": "A detective's perfect husband has been hiding his past, and her new case is getting close to it.",
       "moods": [
-        "psych",
-        "twists",
+        "mind_bending",
         "dark_romance"
       ],
       "m": {
         "v": 6,
-        "l": 4,
-        "b": 2,
-        "g": 5,
-        "s": 2
+        "s": 2,
+        "g": 5
       },
       "tw": [
         "Serial murder",
@@ -2145,7 +2106,9 @@
       ],
       "where": {},
       "tags": [
-        "serial-killer"
+        "psychological",
+        "serial-killer",
+        "twists"
       ]
     },
     {
@@ -2162,17 +2125,13 @@
       "rating": 8.5,
       "vibe": "A smiling new student turns up at a different school each episode, and someone always has it coming.",
       "moods": [
-        "bold",
-        "psych",
-        "twists",
+        "mind_bending",
         "horror"
       ],
       "m": {
         "v": 7,
-        "l": 6,
-        "b": 5,
-        "g": 6,
-        "s": 4
+        "s": 5,
+        "g": 6
       },
       "tw": [
         "Sexual assault",
@@ -2186,8 +2145,11 @@
       ],
       "where": {},
       "tags": [
+        "bold",
+        "psychological",
         "revenge",
-        "supernatural"
+        "supernatural",
+        "twists"
       ]
     },
     {
@@ -2204,16 +2166,13 @@
       "rating": 8.4,
       "vibe": "Three kids accidentally film a respected teacher on a mountain, and decide to sell what they saw.",
       "moods": [
-        "psych",
-        "twists",
+        "mind_bending",
         "slow_crime"
       ],
       "m": {
         "v": 5,
-        "l": 3,
-        "b": 1,
-        "g": 3,
-        "s": 1
+        "s": 1,
+        "g": 3
       },
       "tw": [
         "Murder",
@@ -2224,7 +2183,11 @@
         "monster",
         "beyond-evil"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "unnatural",
@@ -2241,14 +2204,12 @@
       "vibe": "A team of forensic pathologists treats every unnatural death as a question someone wants left alone.",
       "moods": [
         "slow_crime",
-        "twists"
+        "mind_bending"
       ],
       "m": {
         "v": 4,
-        "l": 3,
-        "b": 1,
-        "g": 4,
-        "s": 1
+        "s": 1,
+        "g": 4
       },
       "tw": [
         "Death",
@@ -2260,7 +2221,10 @@
         "stranger-kr",
         "the-silent-patient"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "twists"
+      ]
     },
     {
       "id": "romanzo-criminale",
@@ -2277,15 +2241,12 @@
       "vibe": "Rome, the late 1970s: a crew of small-time crooks decides to take the whole city.",
       "moods": [
         "slow_crime",
-        "bold",
         "dark_addictive"
       ],
       "m": {
         "v": 8,
-        "l": 9,
-        "b": 6,
-        "g": 6,
-        "s": 5
+        "s": 6,
+        "g": 6
       },
       "tw": [
         "Drug use",
@@ -2298,6 +2259,7 @@
       ],
       "where": {},
       "tags": [
+        "bold",
         "gangster"
       ]
     },
@@ -2315,15 +2277,12 @@
       "rating": 8.5,
       "vibe": "In 1980s Kazan, a good student joins a street gang and learns its rules the hard way.",
       "moods": [
-        "bold",
         "dark_addictive"
       ],
       "m": {
         "v": 9,
-        "l": 9,
-        "b": 4,
-        "g": 7,
-        "s": 3
+        "s": 4,
+        "g": 7
       },
       "tw": [
         "Gang violence",
@@ -2337,6 +2296,7 @@
       ],
       "where": {},
       "tags": [
+        "bold",
         "coming-of-age",
         "gangster"
       ]
@@ -2360,10 +2320,8 @@
       ],
       "m": {
         "v": 1,
-        "l": 4,
-        "b": 1,
-        "g": 1,
-        "s": 1
+        "s": 1,
+        "g": 1
       },
       "tw": [
         "Financial ruin"
@@ -2392,15 +2350,12 @@
       "rating": 8.5,
       "vibe": "Two young boxers take on a loan-shark empire that preys on people who've lost everything.",
       "moods": [
-        "bold",
         "dark_addictive"
       ],
       "m": {
         "v": 8,
-        "l": 6,
-        "b": 1,
-        "g": 6,
-        "s": 1
+        "s": 1,
+        "g": 6
       },
       "tw": [
         "Violence",
@@ -2411,7 +2366,10 @@
         "solo-leveling",
         "the-boys-word"
       ],
-      "where": {}
+      "where": {},
+      "tags": [
+        "bold"
+      ]
     },
     {
       "id": "the-glory",
@@ -2427,15 +2385,13 @@
       "rating": 8.5,
       "vibe": "A woman spends eighteen years planning revenge on the classmates who destroyed her childhood.",
       "moods": [
-        "psych",
+        "mind_bending",
         "dark_addictive"
       ],
       "m": {
         "v": 6,
-        "l": 6,
-        "b": 4,
-        "g": 5,
-        "s": 3
+        "s": 4,
+        "g": 5
       },
       "tw": [
         "Bullying",
@@ -2449,6 +2405,7 @@
       ],
       "where": {},
       "tags": [
+        "psychological",
         "revenge"
       ]
     },
@@ -2466,15 +2423,12 @@
       "rating": 8.4,
       "vibe": "Los Angeles, 1983: a young dealer, a CIA officer and a gangster all chase the same new drug.",
       "moods": [
-        "slow_crime",
-        "bold"
+        "slow_crime"
       ],
       "m": {
         "v": 8,
-        "l": 9,
-        "b": 6,
-        "g": 6,
-        "s": 5
+        "s": 6,
+        "g": 6
       },
       "tw": [
         "Drug addiction",
@@ -2482,11 +2436,11 @@
       ],
       "rel": [
         "narcos",
-        "breaking-bad",
-        "rdr2"
+        "breaking-bad"
       ],
       "where": {},
       "tags": [
+        "bold",
         "gangster"
       ]
     },
@@ -2504,17 +2458,14 @@
       "rating": 8.2,
       "vibe": "A crown prince in Joseon-era Korea chases a plague that won't let the dead stay dead.",
       "moods": [
-        "gore",
+        "horror",
         "dark_fantasy",
-        "dark_addictive",
-        "horror"
+        "dark_addictive"
       ],
       "m": {
         "v": 9,
-        "l": 4,
-        "b": 1,
-        "g": 9,
-        "s": 1
+        "s": 1,
+        "g": 9
       },
       "tw": [
         "Zombie gore",
@@ -2523,11 +2474,11 @@
       ],
       "rel": [
         "attack-on-titan",
-        "the-last-of-us-tv",
-        "black-myth-wukong"
+        "the-last-of-us-tv"
       ],
       "where": {},
       "tags": [
+        "gore",
         "zombie"
       ]
     },
@@ -2546,15 +2497,12 @@
       "vibe": "1979: a small crew rents a Texas farmhouse to shoot an adult film. The old couple who own it are watching.",
       "moods": [
         "horror",
-        "gore",
-        "raunchy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 9,
-        "l": 8,
-        "b": 9,
-        "g": 9,
-        "s": 8
+        "s": 9,
+        "g": 9
       },
       "tw": [
         "Graphic violence",
@@ -2563,6 +2511,8 @@
       ],
       "rel": [],
       "tags": [
+        "gore",
+        "raunchy",
         "slasher"
       ],
       "where": {}
@@ -2582,14 +2532,12 @@
       "vibe": "1918: a farm girl with movie-star dreams is stuck caring for her sick father, and running out of patience.",
       "moods": [
         "horror",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 8,
-        "l": 4,
-        "b": 5,
-        "g": 8,
-        "s": 4
+        "s": 5,
+        "g": 8
       },
       "tw": [
         "Graphic violence",
@@ -2597,6 +2545,7 @@
       ],
       "rel": [],
       "tags": [
+        "psychological",
         "slasher"
       ],
       "where": {}
@@ -2620,10 +2569,8 @@
       ],
       "m": {
         "v": 6,
-        "l": 7,
-        "b": 2,
-        "g": 4,
-        "s": 2
+        "s": 2,
+        "g": 4
       },
       "tw": [
         "Murder",
@@ -2649,15 +2596,12 @@
       "rating": 7.3,
       "vibe": "Five friends on a Texas road trip stop at the wrong farmhouse.",
       "moods": [
-        "horror",
-        "gore"
+        "horror"
       ],
       "m": {
         "v": 8,
-        "l": 5,
-        "b": 1,
-        "g": 7,
-        "s": 1
+        "s": 1,
+        "g": 7
       },
       "tw": [
         "Graphic violence",
@@ -2665,6 +2609,7 @@
       ],
       "rel": [],
       "tags": [
+        "gore",
         "slasher"
       ],
       "where": {}
@@ -2684,15 +2629,12 @@
       "vibe": "A wealthy family's anniversary dinner is interrupted by masked killers, but one guest has skills nobody expected.",
       "moods": [
         "horror",
-        "gore",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 9,
-        "l": 6,
-        "b": 4,
-        "g": 9,
-        "s": 3
+        "s": 4,
+        "g": 9
       },
       "tw": [
         "Home invasion",
@@ -2700,6 +2642,8 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
+        "gore",
         "slasher"
       ],
       "where": {}
@@ -2719,15 +2663,12 @@
       "vibe": "A teenager turns down a classmate's invitation to the school dance. She does not take no well.",
       "moods": [
         "horror",
-        "gore",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 9,
-        "l": 6,
-        "b": 2,
-        "g": 9,
-        "s": 2
+        "s": 2,
+        "g": 9
       },
       "tw": [
         "Torture",
@@ -2735,6 +2676,8 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
+        "gore",
         "slasher"
       ],
       "where": {}
@@ -2754,15 +2697,12 @@
       "vibe": "Two students head to a remote farmhouse to study, and a killer arrives in the night.",
       "moods": [
         "horror",
-        "gore",
-        "twists"
+        "mind_bending"
       ],
       "m": {
         "v": 10,
-        "l": 5,
-        "b": 4,
-        "g": 10,
-        "s": 3
+        "s": 4,
+        "g": 10
       },
       "tw": [
         "Graphic violence",
@@ -2770,7 +2710,9 @@
       ],
       "rel": [],
       "tags": [
-        "slasher"
+        "gore",
+        "slasher",
+        "twists"
       ],
       "where": {}
     },
@@ -2789,15 +2731,12 @@
       "vibe": "A lifelong vegetarian at veterinary school is made to eat raw meat during hazing, and develops an appetite.",
       "moods": [
         "horror",
-        "psych",
-        "gore"
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 5,
-        "b": 7,
-        "g": 8,
-        "s": 6
+        "s": 7,
+        "g": 8
       },
       "tw": [
         "Cannibalism",
@@ -2808,7 +2747,9 @@
       "tags": [
         "body-horror",
         "cannibalism",
-        "coming-of-age"
+        "coming-of-age",
+        "gore",
+        "psychological"
       ],
       "where": {}
     },
@@ -2827,15 +2768,12 @@
       "vibe": "A bumbling village cop investigates a wave of violent sickness after a stranger arrives in the mountains.",
       "moods": [
         "horror",
-        "twists",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 8,
-        "l": 6,
-        "b": 2,
-        "g": 8,
-        "s": 1
+        "s": 2,
+        "g": 8
       },
       "tw": [
         "Possession",
@@ -2844,8 +2782,10 @@
       ],
       "rel": [],
       "tags": [
+        "folk-horror",
+        "psychological",
         "supernatural",
-        "folk-horror"
+        "twists"
       ],
       "where": {}
     },
@@ -2868,10 +2808,8 @@
       ],
       "m": {
         "v": 6,
-        "l": 4,
-        "b": 3,
-        "g": 6,
-        "s": 3
+        "s": 3,
+        "g": 6
       },
       "tw": [
         "Greed",
@@ -2879,8 +2817,8 @@
       ],
       "rel": [],
       "tags": [
-        "supernatural",
-        "folk-horror"
+        "folk-horror",
+        "supernatural"
       ],
       "where": {}
     },
@@ -2899,14 +2837,12 @@
       "vibe": "A charismatic young priest arrives on a dying island town, and miracles start happening.",
       "moods": [
         "horror",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 4,
-        "b": 1,
-        "g": 7,
-        "s": 1
+        "s": 1,
+        "g": 7
       },
       "tw": [
         "Religious fanaticism",
@@ -2915,8 +2851,9 @@
       ],
       "rel": [],
       "tags": [
-        "supernatural",
-        "folk-horror"
+        "folk-horror",
+        "psychological",
+        "supernatural"
       ],
       "where": {}
     },
@@ -2935,15 +2872,13 @@
       "vibe": "A year after her mother's murder, a teenager starts getting calls from someone who loves horror movies.",
       "moods": [
         "horror",
-        "twists",
-        "dark_comedy"
+        "mind_bending",
+        "wicked_comedy"
       ],
       "m": {
         "v": 8,
-        "l": 7,
-        "b": 2,
-        "g": 7,
-        "s": 2
+        "s": 2,
+        "g": 7
       },
       "tw": [
         "Murder",
@@ -2951,8 +2886,10 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
+        "satire",
         "slasher",
-        "satire"
+        "twists"
       ],
       "where": {}
     },
@@ -2970,15 +2907,13 @@
       "rating": 7.5,
       "vibe": "Two hitmen hide out in a fairytale Belgian town after a job goes wrong, and wait for a call from their boss.",
       "moods": [
-        "dark_comedy",
-        "psych"
+        "wicked_comedy",
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 10,
-        "b": 2,
-        "g": 6,
-        "s": 2
+        "s": 2,
+        "g": 6
       },
       "tw": [
         "Gun violence",
@@ -2987,7 +2922,9 @@
       ],
       "rel": [],
       "tags": [
-        "gangster"
+        "dark-comedy",
+        "gangster",
+        "psychological"
       ],
       "where": {}
     },
@@ -3005,15 +2942,12 @@
       "rating": 7.0,
       "vibe": "Four hopeless British jihadis plan an attack, and get almost everything wrong.",
       "moods": [
-        "dark_comedy",
-        "bold"
+        "wicked_comedy"
       ],
       "m": {
         "v": 5,
-        "l": 9,
-        "b": 1,
-        "g": 4,
-        "s": 1
+        "s": 1,
+        "g": 4
       },
       "tw": [
         "Terrorism",
@@ -3021,6 +2955,8 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
+        "dark-comedy",
         "satire"
       ],
       "where": {}
@@ -3039,14 +2975,12 @@
       "rating": 7.0,
       "vibe": "Moscow, 1953: the dictator collapses, and his inner circle fights over the body and the country.",
       "moods": [
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 6,
-        "l": 10,
-        "b": 2,
-        "g": 4,
-        "s": 2
+        "s": 2,
+        "g": 4
       },
       "tw": [
         "Political violence",
@@ -3054,6 +2988,7 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
         "satire",
         "true-story"
       ],
@@ -3073,15 +3008,13 @@
       "rating": 7.9,
       "vibe": "A depressed hitman follows a target into an acting class, and decides he wants to be an actor.",
       "moods": [
-        "dark_comedy",
+        "wicked_comedy",
         "dark_addictive"
       ],
       "m": {
         "v": 8,
-        "l": 8,
-        "b": 2,
-        "g": 6,
-        "s": 2
+        "s": 2,
+        "g": 6
       },
       "tw": [
         "Gun violence",
@@ -3089,6 +3022,7 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
         "gangster"
       ],
       "where": {}
@@ -3107,16 +3041,14 @@
       "rating": 8.1,
       "vibe": "A different story behind a different door marked 9 every episode, and the ending is never what you think.",
       "moods": [
-        "dark_comedy",
-        "twists",
+        "wicked_comedy",
+        "mind_bending",
         "horror"
       ],
       "m": {
         "v": 5,
-        "l": 6,
-        "b": 3,
-        "g": 4,
-        "s": 3
+        "s": 3,
+        "g": 4
       },
       "tw": [
         "Death",
@@ -3124,7 +3056,9 @@
       ],
       "rel": [],
       "tags": [
-        "satire"
+        "dark-comedy",
+        "satire",
+        "twists"
       ],
       "where": {}
     },
@@ -3142,16 +3076,13 @@
       "rating": 7.4,
       "vibe": "Two kind hillbillies fix up their holiday cabin, and a group of college kids decides they're killers.",
       "moods": [
-        "dark_comedy",
-        "horror",
-        "gore"
+        "wicked_comedy",
+        "horror"
       ],
       "m": {
         "v": 7,
-        "l": 6,
-        "b": 2,
-        "g": 9,
-        "s": 2
+        "s": 2,
+        "g": 9
       },
       "tw": [
         "Gore",
@@ -3159,8 +3090,10 @@
       ],
       "rel": [],
       "tags": [
-        "slasher",
-        "satire"
+        "dark-comedy",
+        "gore",
+        "satire",
+        "slasher"
       ],
       "where": {}
     },
@@ -3178,15 +3111,13 @@
       "rating": 7.5,
       "vibe": "A London slacker tries to win back his girlfriend, sort out his life and survive the zombies, in that order.",
       "moods": [
-        "dark_comedy",
+        "wicked_comedy",
         "horror"
       ],
       "m": {
         "v": 6,
-        "l": 7,
-        "b": 1,
-        "g": 7,
-        "s": 1
+        "s": 1,
+        "g": 7
       },
       "tw": [
         "Zombie gore",
@@ -3194,6 +3125,7 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
         "zombie"
       ],
       "where": {}
@@ -3212,16 +3144,13 @@
       "rating": 6.0,
       "vibe": "Three friends go to a rave on an island off Goa, and wake up surrounded by the dead.",
       "moods": [
-        "dark_comedy",
-        "horror",
-        "raunchy"
+        "wicked_comedy",
+        "horror"
       ],
       "m": {
         "v": 6,
-        "l": 8,
-        "b": 5,
-        "g": 6,
-        "s": 4
+        "s": 5,
+        "g": 6
       },
       "tw": [
         "Zombie violence",
@@ -3229,6 +3158,8 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
+        "raunchy",
         "zombie"
       ],
       "where": {}
@@ -3247,21 +3178,20 @@
       "rating": 7.0,
       "vibe": "In a small town, a ghost takes men who walk alone at night. A local tailor thinks he can handle her.",
       "moods": [
-        "dark_comedy",
+        "wicked_comedy",
         "horror"
       ],
       "m": {
         "v": 3,
-        "l": 5,
-        "b": 3,
-        "g": 2,
-        "s": 2
+        "s": 3,
+        "g": 2
       },
       "tw": [
         "Supernatural scares"
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
         "supernatural"
       ],
       "where": {}
@@ -3280,14 +3210,12 @@
       "rating": 7.3,
       "vibe": "Two best friends get one night to bring alcohol to a party before they go to different colleges.",
       "moods": [
-        "raunchy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 2,
-        "l": 10,
-        "b": 6,
-        "g": 1,
-        "s": 5
+        "s": 6,
+        "g": 1
       },
       "tw": [
         "Underage drinking",
@@ -3295,7 +3223,8 @@
       ],
       "rel": [],
       "tags": [
-        "coming-of-age"
+        "coming-of-age",
+        "raunchy"
       ],
       "where": {}
     },
@@ -3313,14 +3242,12 @@
       "rating": 7.7,
       "vibe": "Four sixth-form boys try to be cool and get girls, and fail at both, every single week.",
       "moods": [
-        "raunchy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 2,
-        "l": 10,
-        "b": 6,
-        "g": 1,
-        "s": 5
+        "s": 6,
+        "g": 1
       },
       "tw": [
         "Sexual humour",
@@ -3328,7 +3255,8 @@
       ],
       "rel": [],
       "tags": [
-        "coming-of-age"
+        "coming-of-age",
+        "raunchy"
       ],
       "where": {}
     },
@@ -3346,22 +3274,22 @@
       "rating": 8.0,
       "vibe": "Two dysfunctional London flatmates, and every awful thing they think but don't say.",
       "moods": [
-        "raunchy",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 2,
-        "l": 10,
-        "b": 6,
-        "g": 1,
-        "s": 5
+        "s": 6,
+        "g": 1
       },
       "tw": [
         "Sexual humour",
         "Drug use"
       ],
       "rel": [],
-      "tags": [],
+      "tags": [
+        "dark-comedy",
+        "raunchy"
+      ],
       "where": {}
     },
     {
@@ -3378,15 +3306,12 @@
       "rating": 8.2,
       "vibe": "Five terrible people run a bar in Philadelphia, and make everything worse.",
       "moods": [
-        "raunchy",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 4,
-        "l": 10,
-        "b": 6,
-        "g": 3,
-        "s": 5
+        "s": 6,
+        "g": 3
       },
       "tw": [
         "Crude humour",
@@ -3395,6 +3320,8 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
+        "raunchy",
         "satire"
       ],
       "where": {}
@@ -3413,23 +3340,24 @@
       "rating": 8.3,
       "vibe": "A woman in London jokes her way through grief, sex and family, talking straight to you.",
       "moods": [
-        "raunchy",
-        "psych",
-        "dark_comedy"
+        "wicked_comedy",
+        "mind_bending"
       ],
       "m": {
         "v": 1,
-        "l": 9,
-        "b": 7,
-        "g": 1,
-        "s": 7
+        "s": 7,
+        "g": 1
       },
       "tw": [
         "Grief",
         "Sexual content"
       ],
       "rel": [],
-      "tags": [],
+      "tags": [
+        "dark-comedy",
+        "psychological",
+        "raunchy"
+      ],
       "where": {}
     },
     {
@@ -3446,15 +3374,12 @@
       "rating": 8.2,
       "vibe": "A drunk Chicago father, and the six kids who raise themselves around him.",
       "moods": [
-        "raunchy",
-        "bold"
+        "wicked_comedy"
       ],
       "m": {
         "v": 5,
-        "l": 10,
-        "b": 9,
-        "g": 3,
-        "s": 8
+        "s": 9,
+        "g": 3
       },
       "tw": [
         "Drug use",
@@ -3462,7 +3387,10 @@
         "Nudity"
       ],
       "rel": [],
-      "tags": [],
+      "tags": [
+        "bold",
+        "raunchy"
+      ],
       "where": {}
     },
     {
@@ -3479,15 +3407,12 @@
       "rating": 6.8,
       "vibe": "A Kazakh TV reporter crosses America and gets real people to say unbelievable things.",
       "moods": [
-        "raunchy",
-        "bold"
+        "wicked_comedy"
       ],
       "m": {
         "v": 2,
-        "l": 9,
-        "b": 8,
-        "g": 1,
-        "s": 5
+        "s": 8,
+        "g": 1
       },
       "tw": [
         "Nudity",
@@ -3495,6 +3420,8 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
+        "raunchy",
         "satire"
       ],
       "where": {}
@@ -3513,15 +3440,12 @@
       "rating": 6.6,
       "vibe": "A drunk mall Santa and his partner rob a store every Christmas. This year a lonely kid attaches himself.",
       "moods": [
-        "raunchy",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 4,
-        "l": 10,
-        "b": 6,
-        "g": 2,
-        "s": 6
+        "s": 6,
+        "g": 2
       },
       "tw": [
         "Alcoholism",
@@ -3529,7 +3453,9 @@
       ],
       "rel": [],
       "tags": [
-        "heist"
+        "dark-comedy",
+        "heist",
+        "raunchy"
       ],
       "where": {}
     },
@@ -3547,15 +3473,12 @@
       "rating": 7.1,
       "vibe": "Three broke flatmates in Delhi mix up a package, and a gangster wants his back.",
       "moods": [
-        "raunchy",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 5,
-        "l": 10,
-        "b": 5,
-        "g": 3,
-        "s": 5
+        "s": 5,
+        "g": 3
       },
       "tw": [
         "Crude humour",
@@ -3563,7 +3486,9 @@
       ],
       "rel": [],
       "tags": [
-        "gangster"
+        "dark-comedy",
+        "gangster",
+        "raunchy"
       ],
       "where": {}
     },
@@ -3581,14 +3506,12 @@
       "rating": 6.2,
       "vibe": "The last day of summer camp, 1981: the counsellors have one day to hook up.",
       "moods": [
-        "raunchy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 2,
-        "l": 8,
-        "b": 5,
-        "g": 1,
-        "s": 5
+        "s": 5,
+        "g": 1
       },
       "tw": [
         "Sexual humour",
@@ -3596,6 +3519,7 @@
       ],
       "rel": [],
       "tags": [
+        "raunchy",
         "satire"
       ],
       "where": {}
@@ -3614,14 +3538,12 @@
       "rating": 7.0,
       "vibe": "Two straight-A students learn their classmates partied and still got in, so they try to catch up in one night.",
       "moods": [
-        "raunchy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 1,
-        "l": 9,
-        "b": 5,
-        "g": 1,
-        "s": 5
+        "s": 5,
+        "g": 1
       },
       "tw": [
         "Sexual humour",
@@ -3629,7 +3551,8 @@
       ],
       "rel": [],
       "tags": [
-        "coming-of-age"
+        "coming-of-age",
+        "raunchy"
       ],
       "where": {}
     },
@@ -3648,15 +3571,13 @@
       "vibe": "A charming bookshop manager falls for a customer, then learns everything about her without asking.",
       "moods": [
         "dark_romance",
-        "psych",
+        "mind_bending",
         "dark_addictive"
       ],
       "m": {
         "v": 7,
-        "l": 8,
-        "b": 6,
-        "g": 6,
-        "s": 6
+        "s": 6,
+        "g": 6
       },
       "tw": [
         "Stalking",
@@ -3665,8 +3586,9 @@
       ],
       "rel": [],
       "tags": [
-        "serial-killer",
-        "romance"
+        "psychological",
+        "romance",
+        "serial-killer"
       ],
       "where": {}
     },
@@ -3685,15 +3607,13 @@
       "vibe": "A bored MI5 officer and a gifted assassin become obsessed with each other across Europe.",
       "moods": [
         "dark_romance",
-        "dark_comedy",
+        "wicked_comedy",
         "dark_addictive"
       ],
       "m": {
         "v": 8,
-        "l": 7,
-        "b": 4,
-        "g": 6,
-        "s": 4
+        "s": 4,
+        "g": 6
       },
       "tw": [
         "Murder",
@@ -3701,6 +3621,7 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
         "romance"
       ],
       "where": {}
@@ -3720,14 +3641,12 @@
       "vibe": "A fastidious 1950s London couturier meets a waitress who refuses to be just another of his muses.",
       "moods": [
         "dark_romance",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 2,
-        "l": 4,
-        "b": 3,
-        "g": 1,
-        "s": 3
+        "s": 3,
+        "g": 1
       },
       "tw": [
         "Poisoning",
@@ -3735,6 +3654,7 @@
       ],
       "rel": [],
       "tags": [
+        "psychological",
         "romance"
       ],
       "where": {}
@@ -3754,15 +3674,12 @@
       "vibe": "A pickpocket is hired as maid to a Japanese heiress in 1930s Korea, as part of a con. Then she falls for her.",
       "moods": [
         "dark_romance",
-        "twists",
-        "bold"
+        "mind_bending"
       ],
       "m": {
         "v": 5,
-        "l": 6,
-        "b": 9,
-        "g": 5,
-        "s": 9
+        "s": 9,
+        "g": 5
       },
       "tw": [
         "Explicit sex",
@@ -3771,8 +3688,10 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
         "heist",
-        "romance"
+        "romance",
+        "twists"
       ],
       "where": {}
     },
@@ -3791,14 +3710,12 @@
       "vibe": "A young woman just out of a psychiatric hospital takes a job with a very particular lawyer.",
       "moods": [
         "dark_romance",
-        "raunchy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 2,
-        "l": 5,
-        "b": 7,
-        "g": 1,
-        "s": 7
+        "s": 7,
+        "g": 1
       },
       "tw": [
         "BDSM",
@@ -3806,6 +3723,7 @@
       ],
       "rel": [],
       "tags": [
+        "raunchy",
         "romance"
       ],
       "where": {}
@@ -3825,15 +3743,12 @@
       "vibe": "Shanghai, 1942: a student actress is sent to seduce a collaborator so the resistance can kill him.",
       "moods": [
         "dark_romance",
-        "bold",
         "slow_crime"
       ],
       "m": {
         "v": 6,
-        "l": 3,
-        "b": 10,
-        "g": 4,
-        "s": 10
+        "s": 10,
+        "g": 4
       },
       "tw": [
         "Explicit sex",
@@ -3841,8 +3756,9 @@
       ],
       "rel": [],
       "tags": [
-        "war",
-        "romance"
+        "bold",
+        "romance",
+        "war"
       ],
       "where": {}
     },
@@ -3861,15 +3777,12 @@
       "vibe": "A detective on an ice-pick murder falls for the dead man's lover, a novelist with a perfect alibi.",
       "moods": [
         "dark_romance",
-        "bold",
-        "twists"
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 8,
-        "b": 10,
-        "g": 5,
-        "s": 9
+        "s": 10,
+        "g": 5
       },
       "tw": [
         "Explicit sex",
@@ -3877,9 +3790,11 @@
       ],
       "rel": [],
       "tags": [
-        "serial-killer",
+        "bold",
         "police",
-        "romance"
+        "romance",
+        "serial-killer",
+        "twists"
       ],
       "where": {}
     },
@@ -3898,14 +3813,12 @@
       "vibe": "A married New York lawyer has a weekend fling with an editor who won't let it end.",
       "moods": [
         "dark_romance",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 6,
-        "l": 6,
-        "b": 8,
-        "g": 4,
-        "s": 7
+        "s": 8,
+        "g": 4
       },
       "tw": [
         "Stalking",
@@ -3914,6 +3827,7 @@
       ],
       "rel": [],
       "tags": [
+        "psychological",
         "romance"
       ],
       "where": {}
@@ -3933,15 +3847,12 @@
       "vibe": "On their fifth anniversary she vanishes, and the cameras catch him smiling.",
       "moods": [
         "dark_romance",
-        "twists",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 7,
-        "b": 7,
-        "g": 6,
-        "s": 6
+        "s": 7,
+        "g": 6
       },
       "tw": [
         "Domestic abuse",
@@ -3950,7 +3861,9 @@
       ],
       "rel": [],
       "tags": [
-        "romance"
+        "psychological",
+        "romance",
+        "twists"
       ],
       "where": {}
     },
@@ -3973,10 +3886,8 @@
       ],
       "m": {
         "v": 8,
-        "l": 4,
-        "b": 1,
-        "g": 7,
-        "s": 1
+        "s": 1,
+        "g": 7
       },
       "tw": [
         "Torture",
@@ -3985,8 +3896,8 @@
       ],
       "rel": [],
       "tags": [
-        "war",
-        "creature"
+        "creature",
+        "war"
       ],
       "where": {}
     },
@@ -4005,21 +3916,21 @@
       "vibe": "King Arthur's reckless nephew accepts a game from a giant green stranger, and must meet him again in a year.",
       "moods": [
         "dark_fantasy",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 4,
-        "l": 3,
-        "b": 3,
-        "g": 4,
-        "s": 3
+        "s": 3,
+        "g": 4
       },
       "tw": [
         "Decapitation",
         "Death"
       ],
       "rel": [],
-      "tags": [],
+      "tags": [
+        "psychological"
+      ],
       "where": {}
     },
     {
@@ -4037,15 +3948,12 @@
       "vibe": "A Viking prince who saw his father murdered grows up to keep a promise: avenge him, save his mother, kill his uncle.",
       "moods": [
         "dark_fantasy",
-        "gore",
-        "bold"
+        "horror"
       ],
       "m": {
         "v": 9,
-        "l": 6,
-        "b": 5,
-        "g": 9,
-        "s": 4
+        "s": 5,
+        "g": 9
       },
       "tw": [
         "Graphic violence",
@@ -4053,6 +3961,8 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
+        "gore",
         "revenge",
         "war"
       ],
@@ -4073,21 +3983,22 @@
       "vibe": "A mute, one-eyed warrior escapes captivity and joins crusaders sailing into the unknown.",
       "moods": [
         "dark_fantasy",
-        "gore",
-        "psych"
+        "horror",
+        "mind_bending"
       ],
       "m": {
         "v": 8,
-        "l": 3,
-        "b": 1,
-        "g": 8,
-        "s": 1
+        "s": 1,
+        "g": 8
       },
       "tw": [
         "Graphic violence"
       ],
       "rel": [],
-      "tags": [],
+      "tags": [
+        "gore",
+        "psychological"
+      ],
       "where": {}
     },
     {
@@ -4110,10 +4021,8 @@
       ],
       "m": {
         "v": 7,
-        "l": 6,
-        "b": 8,
-        "g": 7,
-        "s": 7
+        "s": 8,
+        "g": 7
       },
       "tw": [
         "Possession",
@@ -4146,10 +4055,8 @@
       ],
       "m": {
         "v": 6,
-        "l": 3,
-        "b": 4,
-        "g": 5,
-        "s": 3
+        "s": 4,
+        "g": 5
       },
       "tw": [
         "Domestic abuse",
@@ -4158,8 +4065,8 @@
       ],
       "rel": [],
       "tags": [
-        "supernatural",
-        "folk-horror"
+        "folk-horror",
+        "supernatural"
       ],
       "where": {}
     },
@@ -4177,16 +4084,13 @@
       "vibe": "A mercenary with an iron slab for a sword, and a friendship that will cost the world.",
       "moods": [
         "dark_fantasy",
-        "gore",
-        "dark_addictive",
-        "horror"
+        "horror",
+        "dark_addictive"
       ],
       "m": {
         "v": 10,
-        "l": 6,
-        "b": 9,
-        "g": 10,
-        "s": 8
+        "s": 9,
+        "g": 10
       },
       "tw": [
         "Sexual violence",
@@ -4194,13 +4098,12 @@
         "Child abuse"
       ],
       "rel": [
-        "elden-ring",
         "vinland-saga",
-        "game-of-thrones",
-        "black-myth-wukong"
+        "game-of-thrones"
       ],
       "where": "DARKHORSE",
       "tags": [
+        "gore",
         "revenge"
       ]
     },
@@ -4217,15 +4120,13 @@
       "rating": 9.2,
       "vibe": "A wild young swordsman learns that winning every duel is not the same as being strong.",
       "moods": [
-        "psych",
+        "mind_bending",
         "dark_fantasy"
       ],
       "m": {
         "v": 8,
-        "l": 4,
-        "b": 4,
-        "g": 7,
-        "s": 3
+        "s": 4,
+        "g": 7
       },
       "tw": [
         "Sword violence",
@@ -4233,10 +4134,12 @@
       ],
       "rel": [
         "blade-of-the-immortal",
-        "vinland-saga",
-        "god-of-war"
+        "vinland-saga"
       ],
-      "where": "VIZ"
+      "where": "VIZ",
+      "tags": [
+        "psychological"
+      ]
     },
     {
       "id": "vinland-saga",
@@ -4252,15 +4155,13 @@
       "vibe": "A Viking boy lives for revenge, then has to find out what to live for after.",
       "moods": [
         "dark_fantasy",
-        "psych",
+        "mind_bending",
         "dark_addictive"
       ],
       "m": {
         "v": 9,
-        "l": 5,
-        "b": 3,
-        "g": 7,
-        "s": 2
+        "s": 3,
+        "g": 7
       },
       "tw": [
         "War violence",
@@ -4269,11 +4170,12 @@
       ],
       "rel": [
         "berserk",
-        "god-of-war",
-        "rdr2",
         "vagabond"
       ],
-      "where": "KODANSHA"
+      "where": "KODANSHA",
+      "tags": [
+        "psychological"
+      ]
     },
     {
       "id": "attack-on-titan",
@@ -4288,17 +4190,14 @@
       "rating": 8.9,
       "vibe": "Humanity hides behind walls. Then the walls stop being enough.",
       "moods": [
-        "twists",
-        "gore",
-        "dark_addictive",
-        "horror"
+        "mind_bending",
+        "horror",
+        "dark_addictive"
       ],
       "m": {
         "v": 9,
-        "l": 4,
-        "b": 1,
-        "g": 9,
-        "s": 1
+        "s": 1,
+        "g": 9
       },
       "tw": [
         "Mass death",
@@ -4307,13 +4206,14 @@
       ],
       "rel": [
         "the-last-of-us-tv",
-        "dark",
-        "elden-ring"
+        "dark"
       ],
       "where": "KODANSHA",
       "tags": [
         "creature",
-        "survival"
+        "gore",
+        "survival",
+        "twists"
       ]
     },
     {
@@ -4334,19 +4234,15 @@
       ],
       "m": {
         "v": 7,
-        "l": 3,
-        "b": 1,
-        "g": 6,
-        "s": 1
+        "s": 1,
+        "g": 6
       },
       "tw": [
         "Monster gore"
       ],
       "rel": [
         "omniscient-reader",
-        "tower-of-god",
-        "hades-2",
-        "elden-ring"
+        "tower-of-god"
       ],
       "where": {
         "*": [
@@ -4359,7 +4255,8 @@
             "t": "buy"
           }
         ]
-      }
+      },
+      "tags": []
     },
     {
       "id": "tower-of-god",
@@ -4374,15 +4271,13 @@
       "rating": 8.4,
       "vibe": "A boy enters a tower to find the only person he loves. The tower has other plans.",
       "moods": [
-        "twists",
+        "mind_bending",
         "dark_fantasy"
       ],
       "m": {
         "v": 6,
-        "l": 3,
-        "b": 1,
-        "g": 4,
-        "s": 1
+        "s": 1,
+        "g": 4
       },
       "tw": [
         "Betrayal",
@@ -4393,7 +4288,10 @@
         "solo-leveling",
         "omniscient-reader"
       ],
-      "where": "WEBTOON"
+      "where": "WEBTOON",
+      "tags": [
+        "twists"
+      ]
     },
     {
       "id": "kingdom",
@@ -4413,10 +4311,8 @@
       ],
       "m": {
         "v": 9,
-        "l": 4,
-        "b": 2,
-        "g": 7,
-        "s": 1
+        "s": 2,
+        "g": 7
       },
       "tw": [
         "War violence",
@@ -4424,8 +4320,7 @@
       ],
       "rel": [
         "game-of-thrones",
-        "vinland-saga",
-        "black-myth-wukong"
+        "vinland-saga"
       ],
       "where": {
         "*": [
@@ -4434,7 +4329,8 @@
             "t": "buy"
           }
         ]
-      }
+      },
+      "tags": []
     },
     {
       "id": "monster",
@@ -4449,16 +4345,13 @@
       "rating": 9.2,
       "vibe": "A surgeon saves a boy's life. Years later he has to decide whether that was a mistake.",
       "moods": [
-        "psych",
-        "slow_crime",
-        "twists"
+        "mind_bending",
+        "slow_crime"
       ],
       "m": {
         "v": 6,
-        "l": 4,
-        "b": 2,
-        "g": 4,
-        "s": 1
+        "s": 2,
+        "g": 4
       },
       "tw": [
         "Child abuse",
@@ -4471,7 +4364,11 @@
         "dark",
         "20th-century-boys"
       ],
-      "where": "VIZ"
+      "where": "VIZ",
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "20th-century-boys",
@@ -4486,15 +4383,12 @@
       "rating": 8.9,
       "vibe": "The end of the world looks exactly like a game some kids made up in 1969.",
       "moods": [
-        "twists",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 5,
-        "l": 3,
-        "b": 1,
-        "g": 4,
-        "s": 1
+        "s": 1,
+        "g": 4
       },
       "tw": [
         "Cult violence",
@@ -4505,7 +4399,11 @@
         "monster",
         "chernobyl"
       ],
-      "where": "VIZ"
+      "where": "VIZ",
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "blade-of-the-immortal",
@@ -4520,15 +4418,13 @@
       "rating": 8.5,
       "vibe": "A samurai who cannot die owes a debt of a thousand evil men.",
       "moods": [
-        "gore",
+        "horror",
         "dark_fantasy"
       ],
       "m": {
         "v": 9,
-        "l": 5,
-        "b": 5,
-        "g": 9,
-        "s": 4
+        "s": 5,
+        "g": 9
       },
       "tw": [
         "Dismemberment",
@@ -4536,10 +4432,12 @@
       ],
       "rel": [
         "vagabond",
-        "berserk",
-        "black-myth-wukong"
+        "berserk"
       ],
-      "where": "DARKHORSE"
+      "where": "DARKHORSE",
+      "tags": [
+        "gore"
+      ]
     },
     {
       "id": "goodnight-punpun",
@@ -4554,15 +4452,13 @@
       "rating": 8.9,
       "vibe": "A boy drawn as a little bird grows up, one quiet disappointment at a time.",
       "moods": [
-        "psych",
+        "mind_bending",
         "dark_romance"
       ],
       "m": {
         "v": 6,
-        "l": 5,
-        "b": 8,
-        "g": 5,
-        "s": 8
+        "s": 8,
+        "g": 5
       },
       "tw": [
         "Suicide",
@@ -4572,10 +4468,12 @@
       ],
       "rel": [
         "the-push",
-        "disco-elysium",
         "behind-her-eyes"
       ],
-      "where": "VIZ"
+      "where": "VIZ",
+      "tags": [
+        "psychological"
+      ]
     },
     {
       "id": "omniscient-reader",
@@ -4590,16 +4488,14 @@
       "rating": 8.8,
       "vibe": "The only reader of an unfinished web novel wakes up inside its first chapter.",
       "moods": [
-        "twists",
+        "mind_bending",
         "dark_fantasy",
         "dark_addictive"
       ],
       "m": {
         "v": 7,
-        "l": 4,
-        "b": 1,
-        "g": 6,
-        "s": 1
+        "s": 1,
+        "g": 6
       },
       "tw": [
         "Mass death",
@@ -4607,10 +4503,12 @@
       ],
       "rel": [
         "squid-game",
-        "solo-leveling",
-        "baldurs-gate-3"
+        "solo-leveling"
       ],
-      "where": "WEBTOON"
+      "where": "WEBTOON",
+      "tags": [
+        "twists"
+      ]
     },
     {
       "id": "blood-on-the-tracks",
@@ -4625,14 +4523,12 @@
       "rating": 8.0,
       "vibe": "A quiet boy's mother loves him more than anything. That's the problem.",
       "moods": [
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 5,
-        "l": 3,
-        "b": 2,
-        "g": 4,
-        "s": 2
+        "s": 2,
+        "g": 4
       },
       "tw": [
         "Child abuse",
@@ -4655,7 +4551,10 @@
             "t": "buy"
           }
         ]
-      }
+      },
+      "tags": [
+        "psychological"
+      ]
     },
     {
       "id": "dead-dead-demons",
@@ -4670,16 +4569,14 @@
       "rating": 8.1,
       "vibe": "Two schoolgirls carry on with normal life under the giant alien ship hanging over Tokyo.",
       "moods": [
-        "psych",
+        "mind_bending",
         "dark_fantasy",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 5,
-        "l": 5,
-        "b": 3,
-        "g": 4,
-        "s": 2
+        "s": 3,
+        "g": 4
       },
       "tw": [
         "Mass death",
@@ -4703,7 +4600,10 @@
           }
         ]
       },
-      "tags": []
+      "tags": [
+        "dark-comedy",
+        "psychological"
+      ]
     },
     {
       "id": "pluto",
@@ -4719,15 +4619,12 @@
       "vibe": "A robot detective investigates the murders of the seven most advanced robots in the world.",
       "moods": [
         "slow_crime",
-        "psych",
-        "twists"
+        "mind_bending"
       ],
       "m": {
         "v": 6,
-        "l": 2,
-        "b": 1,
-        "g": 3,
-        "s": 1
+        "s": 1,
+        "g": 3
       },
       "tw": [
         "War trauma",
@@ -4735,8 +4632,7 @@
       ],
       "rel": [
         "monster",
-        "20th-century-boys",
-        "signalis"
+        "20th-century-boys"
       ],
       "where": {
         "*": [
@@ -4749,7 +4645,11 @@
             "t": "buy"
           }
         ]
-      }
+      },
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "the-climber",
@@ -4764,14 +4664,12 @@
       "rating": 8.7,
       "vibe": "A silent, isolated teenager finds out the only thing he's alive for is climbing alone.",
       "moods": [
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 4,
-        "l": 4,
-        "b": 5,
-        "g": 5,
-        "s": 3
+        "s": 5,
+        "g": 5
       },
       "tw": [
         "Suicide",
@@ -4794,7 +4692,10 @@
             "t": "buy"
           }
         ]
-      }
+      },
+      "tags": [
+        "psychological"
+      ]
     },
     {
       "id": "pigpen",
@@ -4809,18 +4710,14 @@
       "rating": 8.0,
       "vibe": "A man wakes with no memory on an island where everyone insists they know him.",
       "moods": [
-        "twists",
-        "psych",
-        "gore",
+        "mind_bending",
         "horror",
         "dark_addictive"
       ],
       "m": {
         "v": 8,
-        "l": 6,
-        "b": 2,
-        "g": 7,
-        "s": 1
+        "s": 2,
+        "g": 7
       },
       "tw": [
         "Violence",
@@ -4829,7 +4726,6 @@
       ],
       "rel": [
         "mouse-kr",
-        "inscryption",
         "the-returned"
       ],
       "where": {
@@ -4841,7 +4737,10 @@
         ]
       },
       "tags": [
-        "survival"
+        "gore",
+        "psychological",
+        "survival",
+        "twists"
       ]
     },
     {
@@ -4857,16 +4756,12 @@
       "rating": 7.7,
       "vibe": "A bullied teenager about to end it all finds a shotgun, just as monsters take over the city.",
       "moods": [
-        "gore",
-        "bold",
         "horror"
       ],
       "m": {
         "v": 9,
-        "l": 7,
-        "b": 1,
-        "g": 9,
-        "s": 1
+        "s": 1,
+        "g": 9
       },
       "tw": [
         "Bullying",
@@ -4875,7 +4770,6 @@
       ],
       "rel": [
         "kingdom-kr",
-        "the-last-of-us-part-1",
         "the-glory"
       ],
       "where": {
@@ -4887,7 +4781,9 @@
         ]
       },
       "tags": [
-        "creature"
+        "bold",
+        "creature",
+        "gore"
       ]
     },
     {
@@ -4904,16 +4800,13 @@
       "vibe": "In a remote village of 1,300 people, residents start dying one by one through a hot summer.",
       "moods": [
         "dark_fantasy",
-        "gore",
-        "slow_crime",
-        "horror"
+        "horror",
+        "slow_crime"
       ],
       "m": {
         "v": 7,
-        "l": 3,
-        "b": 2,
-        "g": 7,
-        "s": 1
+        "s": 2,
+        "g": 7
       },
       "tw": [
         "Death",
@@ -4922,8 +4815,7 @@
       ],
       "rel": [
         "let-the-right-one-in",
-        "the-returned",
-        "pathologic-2"
+        "the-returned"
       ],
       "where": {
         "*": [
@@ -4938,6 +4830,7 @@
         ]
       },
       "tags": [
+        "gore",
         "vampire"
       ]
     },
@@ -4954,18 +4847,15 @@
       "rating": 8.3,
       "vibe": "A shy high schooler's father is a respected businessman, a serial killer, and only his son knows.",
       "moods": [
-        "psych",
-        "twists",
-        "gore",
+        "mind_bending",
+        "horror",
         "dark_addictive",
         "slow_crime"
       ],
       "m": {
         "v": 8,
-        "l": 6,
-        "b": 2,
-        "g": 7,
-        "s": 2
+        "s": 2,
+        "g": 7
       },
       "tw": [
         "Serial murder",
@@ -4986,7 +4876,10 @@
         ]
       },
       "tags": [
-        "serial-killer"
+        "gore",
+        "psychological",
+        "serial-killer",
+        "twists"
       ]
     },
     {
@@ -5002,14 +4895,12 @@
       "rating": 8.5,
       "vibe": "A boy and a girl walk across a ruined world, with no idea why it fell apart.",
       "moods": [
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 4,
-        "b": 2,
-        "g": 5,
-        "s": 1
+        "s": 2,
+        "g": 5
       },
       "tw": [
         "War",
@@ -5018,7 +4909,6 @@
       ],
       "rel": [
         "threads",
-        "this-war-of-mine",
         "the-last-of-us-tv"
       ],
       "where": {
@@ -5028,7 +4918,10 @@
             "t": "free"
           }
         ]
-      }
+      },
+      "tags": [
+        "psychological"
+      ]
     },
     {
       "id": "my-home-hero",
@@ -5048,10 +4941,8 @@
       ],
       "m": {
         "v": 8,
-        "l": 6,
-        "b": 2,
-        "g": 7,
-        "s": 2
+        "s": 2,
+        "g": 7
       },
       "tw": [
         "Domestic abuse",
@@ -5092,16 +4983,14 @@
       "rating": 8.4,
       "vibe": "A boy realises his best friend came back from the mountains as something else, and stays friends anyway.",
       "moods": [
-        "psych",
+        "mind_bending",
         "dark_fantasy",
         "horror"
       ],
       "m": {
         "v": 4,
-        "l": 3,
-        "b": 2,
-        "g": 5,
-        "s": 1
+        "s": 2,
+        "g": 5
       },
       "tw": [
         "Death",
@@ -5109,8 +4998,7 @@
       ],
       "rel": [
         "let-the-right-one-in",
-        "the-returned",
-        "signalis"
+        "the-returned"
       ],
       "where": {
         "*": [
@@ -5125,6 +5013,7 @@
         ]
       },
       "tags": [
+        "psychological",
         "supernatural"
       ]
     },
@@ -5142,14 +5031,12 @@
       "vibe": "A small coastal town becomes obsessed with spirals, then consumed by them.",
       "moods": [
         "horror",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 6,
-        "l": 2,
-        "b": 1,
-        "g": 8,
-        "s": 1
+        "s": 1,
+        "g": 8
       },
       "tw": [
         "Body horror",
@@ -5158,7 +5045,8 @@
       "rel": [],
       "tags": [
         "body-horror",
-        "cosmic"
+        "cosmic",
+        "psychological"
       ],
       "where": {
         "*": [
@@ -5191,10 +5079,8 @@
       ],
       "m": {
         "v": 7,
-        "l": 2,
-        "b": 3,
-        "g": 8,
-        "s": 2
+        "s": 3,
+        "g": 8
       },
       "tw": [
         "Murder",
@@ -5233,17 +5119,13 @@
       "vibe": "A failed manga artist with a shotgun licence watches Tokyo fall apart around him.",
       "moods": [
         "horror",
-        "gore",
-        "psych",
-        "dark_addictive",
-        "bold"
+        "mind_bending",
+        "dark_addictive"
       ],
       "m": {
         "v": 9,
-        "l": 6,
-        "b": 5,
-        "g": 9,
-        "s": 4
+        "s": 5,
+        "g": 9
       },
       "tw": [
         "Zombie gore",
@@ -5252,6 +5134,9 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
+        "gore",
+        "psychological",
         "survival",
         "zombie"
       ],
@@ -5281,15 +5166,12 @@
       "rating": 8.2,
       "vibe": "An alien parasite misses a teenager's brain and takes his right hand instead. They have to share.",
       "moods": [
-        "horror",
-        "gore"
+        "horror"
       ],
       "m": {
         "v": 8,
-        "l": 4,
-        "b": 2,
-        "g": 8,
-        "s": 1
+        "s": 2,
+        "g": 8
       },
       "tw": [
         "Body horror",
@@ -5298,7 +5180,8 @@
       "rel": [],
       "tags": [
         "body-horror",
-        "creature"
+        "creature",
+        "gore"
       ],
       "where": {
         "*": [
@@ -5327,15 +5210,12 @@
       "vibe": "A suicidal shut-in moves into a rundown apartment block just as people start turning into monsters.",
       "moods": [
         "horror",
-        "gore",
         "dark_addictive"
       ],
       "m": {
         "v": 8,
-        "l": 5,
-        "b": 2,
-        "g": 8,
-        "s": 1
+        "s": 2,
+        "g": 8
       },
       "tw": [
         "Suicide",
@@ -5345,6 +5225,7 @@
       "rel": [],
       "tags": [
         "creature",
+        "gore",
         "survival"
       ],
       "where": {
@@ -5370,15 +5251,12 @@
       "vibe": "A schoolgirl suddenly sees horrifying ghosts everywhere, and decides to pretend she doesn't.",
       "moods": [
         "horror",
-        "dark_comedy",
-        "raunchy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 3,
-        "l": 3,
-        "b": 4,
-        "g": 5,
-        "s": 4
+        "s": 4,
+        "g": 5
       },
       "tw": [
         "Ghost horror",
@@ -5386,6 +5264,8 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
+        "raunchy",
         "supernatural"
       ],
       "where": {
@@ -5415,14 +5295,12 @@
       "vibe": "An entire elementary school vanishes and reappears in a wasteland. The children are on their own.",
       "moods": [
         "horror",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 3,
-        "b": 1,
-        "g": 7,
-        "s": 1
+        "s": 1,
+        "g": 7
       },
       "tw": [
         "Child death",
@@ -5431,8 +5309,9 @@
       ],
       "rel": [],
       "tags": [
-        "survival",
-        "dystopia"
+        "dystopia",
+        "psychological",
+        "survival"
       ],
       "where": {
         "*": [
@@ -5460,16 +5339,14 @@
       "rating": 8.6,
       "vibe": "A man with a lizard's head hunts the sorcerer who cursed him, one mouth at a time.",
       "moods": [
-        "dark_comedy",
-        "gore",
+        "wicked_comedy",
+        "horror",
         "dark_fantasy"
       ],
       "m": {
         "v": 8,
-        "l": 5,
-        "b": 2,
-        "g": 9,
-        "s": 2
+        "s": 2,
+        "g": 9
       },
       "tw": [
         "Gore",
@@ -5477,7 +5354,9 @@
       ],
       "rel": [],
       "tags": [
-        "creature"
+        "creature",
+        "dark-comedy",
+        "gore"
       ],
       "where": {
         "*": [
@@ -5505,16 +5384,14 @@
       "rating": 8.6,
       "vibe": "A war veteran and an Ainu girl hunt for gold mapped in tattoos on escaped convicts.",
       "moods": [
-        "dark_comedy",
-        "gore",
+        "wicked_comedy",
+        "horror",
         "dark_addictive"
       ],
       "m": {
         "v": 8,
-        "l": 5,
-        "b": 4,
-        "g": 7,
-        "s": 3
+        "s": 4,
+        "g": 7
       },
       "tw": [
         "Violence",
@@ -5522,6 +5399,8 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
+        "gore",
         "survival",
         "war"
       ],
@@ -5551,18 +5430,14 @@
       "rating": 8.4,
       "vibe": "A devil hunter in debt to the yakuza merges with his chainsaw dog, and mostly wants a girlfriend.",
       "moods": [
-        "dark_comedy",
-        "gore",
-        "raunchy",
-        "dark_addictive",
-        "bold"
+        "wicked_comedy",
+        "horror",
+        "dark_addictive"
       ],
       "m": {
         "v": 9,
-        "l": 6,
-        "b": 5,
-        "g": 9,
-        "s": 5
+        "s": 5,
+        "g": 9
       },
       "tw": [
         "Gore",
@@ -5571,7 +5446,11 @@
       ],
       "rel": [],
       "tags": [
-        "creature"
+        "bold",
+        "creature",
+        "dark-comedy",
+        "gore",
+        "raunchy"
       ],
       "where": {
         "*": [
@@ -5599,17 +5478,14 @@
       "rating": 7.9,
       "vibe": "In a frozen world, a man who regenerates is set on fire that will never go out, and goes looking for revenge.",
       "moods": [
-        "gore",
-        "dark_comedy",
-        "psych",
-        "bold"
+        "horror",
+        "wicked_comedy",
+        "mind_bending"
       ],
       "m": {
         "v": 9,
-        "l": 5,
-        "b": 5,
-        "g": 8,
-        "s": 4
+        "s": 5,
+        "g": 8
       },
       "tw": [
         "Graphic violence",
@@ -5618,7 +5494,11 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
+        "dark-comedy",
         "dystopia",
+        "gore",
+        "psychological",
         "revenge"
       ],
       "where": {
@@ -5647,16 +5527,13 @@
       "rating": 8.2,
       "vibe": "A girl who believes in ghosts and a boy who believes in aliens are both right, unfortunately.",
       "moods": [
-        "raunchy",
-        "horror",
-        "dark_comedy"
+        "wicked_comedy",
+        "horror"
       ],
       "m": {
         "v": 6,
-        "l": 5,
-        "b": 5,
-        "g": 5,
-        "s": 5
+        "s": 5,
+        "g": 5
       },
       "tw": [
         "Sexual humour",
@@ -5664,6 +5541,8 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
+        "raunchy",
         "supernatural"
       ],
       "where": {
@@ -5692,16 +5571,13 @@
       "rating": 7.5,
       "vibe": "A cheerful girl built by a mad scientist runs his surgery, and her cures are worse than the disease.",
       "moods": [
-        "dark_comedy",
-        "horror",
-        "gore"
+        "wicked_comedy",
+        "horror"
       ],
       "m": {
         "v": 7,
-        "l": 3,
-        "b": 4,
-        "g": 9,
-        "s": 3
+        "s": 4,
+        "g": 9
       },
       "tw": [
         "Body horror",
@@ -5709,7 +5585,9 @@
       ],
       "rel": [],
       "tags": [
-        "body-horror"
+        "body-horror",
+        "dark-comedy",
+        "gore"
       ],
       "where": {
         "*": [
@@ -5737,14 +5615,12 @@
       "rating": 8.9,
       "vibe": "A freshman moves in above a diving shop and joins a club that is mostly drinking and nudity.",
       "moods": [
-        "raunchy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 1,
-        "l": 6,
-        "b": 6,
-        "g": 1,
-        "s": 4
+        "s": 6,
+        "g": 1
       },
       "tw": [
         "Alcohol abuse",
@@ -5752,7 +5628,8 @@
       ],
       "rel": [],
       "tags": [
-        "coming-of-age"
+        "coming-of-age",
+        "raunchy"
       ],
       "where": {
         "*": [
@@ -5780,16 +5657,12 @@
       "rating": 7.1,
       "vibe": "Five boys at a former all-girls school get caught peeping and thrown into the school's own prison.",
       "moods": [
-        "raunchy",
-        "dark_comedy",
-        "bold"
+        "wicked_comedy"
       ],
       "m": {
         "v": 3,
-        "l": 5,
-        "b": 8,
-        "g": 1,
-        "s": 7
+        "s": 8,
+        "g": 1
       },
       "tw": [
         "Sexual humour",
@@ -5797,7 +5670,10 @@
       ],
       "rel": [],
       "tags": [
-        "prison"
+        "bold",
+        "dark-comedy",
+        "prison",
+        "raunchy"
       ],
       "where": {
         "*": [
@@ -5825,20 +5701,19 @@
       "rating": 7.9,
       "vibe": "A shy boy who makes traditional dolls helps a popular girl sew her cosplay outfits.",
       "moods": [
-        "raunchy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 1,
-        "l": 2,
-        "b": 5,
-        "g": 1,
-        "s": 6
+        "s": 6,
+        "g": 1
       },
       "tw": [
         "Fan service"
       ],
       "rel": [],
       "tags": [
+        "raunchy",
         "romance"
       ],
       "where": {
@@ -5867,16 +5742,13 @@
       "rating": 6.8,
       "vibe": "A teenager sleeps with a girl he just met, then finds out she's his new stepsister.",
       "moods": [
-        "raunchy",
-        "dark_romance",
-        "bold"
+        "wicked_comedy",
+        "dark_romance"
       ],
       "m": {
         "v": 1,
-        "l": 4,
-        "b": 8,
-        "g": 1,
-        "s": 8
+        "s": 8,
+        "g": 1
       },
       "tw": [
         "Sexual content",
@@ -5884,6 +5756,8 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
+        "raunchy",
         "romance"
       ],
       "where": {
@@ -5913,17 +5787,13 @@
       "vibe": "Two teenagers die under a subway train and wake in a room with a black sphere that sends them to kill aliens.",
       "moods": [
         "horror",
-        "gore",
-        "raunchy",
-        "dark_addictive",
-        "bold"
+        "wicked_comedy",
+        "dark_addictive"
       ],
       "m": {
         "v": 9,
-        "l": 6,
-        "b": 8,
-        "g": 9,
-        "s": 7
+        "s": 8,
+        "g": 9
       },
       "tw": [
         "Graphic violence",
@@ -5932,7 +5802,10 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
         "creature",
+        "gore",
+        "raunchy",
         "survival"
       ],
       "where": {
@@ -5961,18 +5834,14 @@
       "rating": 7.5,
       "vibe": "At an elite academy where status is won by gambling, a smiling transfer student only wants higher stakes.",
       "moods": [
-        "psych",
-        "raunchy",
-        "twists",
-        "dark_addictive",
-        "bold"
+        "mind_bending",
+        "wicked_comedy",
+        "dark_addictive"
       ],
       "m": {
         "v": 5,
-        "l": 4,
-        "b": 6,
-        "g": 3,
-        "s": 5
+        "s": 6,
+        "g": 3
       },
       "tw": [
         "Gambling addiction",
@@ -5980,7 +5849,12 @@
         "Self-harm"
       ],
       "rel": [],
-      "tags": [],
+      "tags": [
+        "bold",
+        "psychological",
+        "raunchy",
+        "twists"
+      ],
       "where": {
         "*": [
           {
@@ -6007,15 +5881,13 @@
       "rating": 7.1,
       "vibe": "A boy accidentally enrols at a high school for monsters, and the vampire who sits next to him likes his blood.",
       "moods": [
-        "raunchy",
+        "wicked_comedy",
         "dark_fantasy"
       ],
       "m": {
         "v": 5,
-        "l": 2,
-        "b": 6,
-        "g": 3,
-        "s": 5
+        "s": 6,
+        "g": 3
       },
       "tw": [
         "Fan service",
@@ -6023,8 +5895,9 @@
       ],
       "rel": [],
       "tags": [
-        "vampire",
-        "romance"
+        "raunchy",
+        "romance",
+        "vampire"
       ],
       "where": {
         "*": [
@@ -6052,20 +5925,19 @@
       "rating": 8.3,
       "vibe": "A telekinetic girl falls out of the sky into a yakuza's apartment, and he ends up raising her.",
       "moods": [
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 3,
-        "l": 3,
-        "b": 1,
-        "g": 1,
-        "s": 1
+        "s": 1,
+        "g": 1
       },
       "tw": [
         "Comic yakuza violence"
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
         "gangster"
       ],
       "where": {
@@ -6095,15 +5967,13 @@
       "vibe": "A top student finds a notebook that kills anyone whose name is written in it, and decides to fix the world.",
       "moods": [
         "slow_crime",
-        "twists",
+        "mind_bending",
         "dark_addictive"
       ],
       "m": {
         "v": 5,
-        "l": 3,
-        "b": 1,
-        "g": 3,
-        "s": 1
+        "s": 1,
+        "g": 3
       },
       "tw": [
         "Murder",
@@ -6112,7 +5982,8 @@
       "rel": [],
       "tags": [
         "police",
-        "serial-killer"
+        "serial-killer",
+        "twists"
       ],
       "where": {
         "*": [
@@ -6140,22 +6011,22 @@
       "rating": 8.1,
       "vibe": "Five friends are forced into games to pay off a debt, and one of them is the traitor who put them there.",
       "moods": [
-        "twists",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 5,
-        "l": 5,
-        "b": 2,
-        "g": 4,
-        "s": 2
+        "s": 2,
+        "g": 4
       },
       "tw": [
         "Betrayal",
         "Violence"
       ],
       "rel": [],
-      "tags": [],
+      "tags": [
+        "psychological",
+        "twists"
+      ],
       "where": {
         "*": [
           {
@@ -6183,15 +6054,12 @@
       "vibe": "A young New York gang leader investigates two words his dying brother repeats: banana fish.",
       "moods": [
         "slow_crime",
-        "dark_romance",
-        "bold"
+        "dark_romance"
       ],
       "m": {
         "v": 7,
-        "l": 6,
-        "b": 6,
-        "g": 5,
-        "s": 5
+        "s": 6,
+        "g": 5
       },
       "tw": [
         "Child sexual abuse",
@@ -6200,6 +6068,7 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
         "gangster"
       ],
       "where": {
@@ -6228,16 +6097,13 @@
       "rating": 8.1,
       "vibe": "A Japanese salaryman is kidnapped by mercenary smugglers, and decides to join them.",
       "moods": [
-        "bold",
         "slow_crime",
-        "gore"
+        "horror"
       ],
       "m": {
         "v": 9,
-        "l": 10,
-        "b": 4,
-        "g": 8,
-        "s": 3
+        "s": 4,
+        "g": 8
       },
       "tw": [
         "Gun violence",
@@ -6245,7 +6111,9 @@
       ],
       "rel": [],
       "tags": [
-        "gangster"
+        "bold",
+        "gangster",
+        "gore"
       ],
       "where": {
         "*": [
@@ -6274,15 +6142,12 @@
       "vibe": "A man held in a private cell for ten years without explanation is suddenly let go, and starts asking why.",
       "moods": [
         "slow_crime",
-        "twists",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 6,
-        "l": 4,
-        "b": 3,
-        "g": 4,
-        "s": 3
+        "s": 3,
+        "g": 4
       },
       "tw": [
         "Imprisonment",
@@ -6290,7 +6155,9 @@
       ],
       "rel": [],
       "tags": [
-        "revenge"
+        "psychological",
+        "revenge",
+        "twists"
       ],
       "where": {
         "*": [
@@ -6318,15 +6185,12 @@
       "rating": 7.8,
       "vibe": "Two 'handymen' in a lawless city take the jobs that the mob and the police won't do.",
       "moods": [
-        "bold",
         "slow_crime"
       ],
       "m": {
         "v": 8,
-        "l": 8,
-        "b": 5,
-        "g": 6,
-        "s": 4
+        "s": 5,
+        "g": 6
       },
       "tw": [
         "Violence",
@@ -6335,6 +6199,7 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
         "gangster"
       ],
       "where": {
@@ -6364,15 +6229,12 @@
       "vibe": "Born in prison to avenge her mother, a young woman hunts the people who destroyed her family.",
       "moods": [
         "slow_crime",
-        "gore",
-        "bold"
+        "horror"
       ],
       "m": {
         "v": 8,
-        "l": 3,
-        "b": 8,
-        "g": 7,
-        "s": 7
+        "s": 8,
+        "g": 7
       },
       "tw": [
         "Sexual violence",
@@ -6380,6 +6242,8 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
+        "gore",
         "revenge"
       ],
       "where": {
@@ -6409,15 +6273,12 @@
       "vibe": "An obsessive man breaks into the house of the classmate he idolises, and finds someone chained in the basement.",
       "moods": [
         "dark_romance",
-        "horror",
-        "gore"
+        "horror"
       ],
       "m": {
         "v": 9,
-        "l": 6,
-        "b": 9,
-        "g": 8,
-        "s": 8
+        "s": 9,
+        "g": 8
       },
       "tw": [
         "Sexual violence",
@@ -6426,6 +6287,7 @@
       ],
       "rel": [],
       "tags": [
+        "gore",
         "serial-killer"
       ],
       "where": {
@@ -6451,14 +6313,12 @@
       "vibe": "Two high schoolers who love other people date each other as stand-ins.",
       "moods": [
         "dark_romance",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 1,
-        "l": 3,
-        "b": 7,
-        "g": 1,
-        "s": 7
+        "s": 7,
+        "g": 1
       },
       "tw": [
         "Sexual content",
@@ -6466,6 +6326,7 @@
       ],
       "rel": [],
       "tags": [
+        "psychological",
         "romance"
       ],
       "where": {
@@ -6495,14 +6356,12 @@
       "vibe": "Two women named Nana meet on a train to Tokyo, a punk singer and a hopeless romantic, and end up sharing a flat.",
       "moods": [
         "dark_romance",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 3,
-        "l": 5,
-        "b": 6,
-        "g": 1,
-        "s": 5
+        "s": 6,
+        "g": 1
       },
       "tw": [
         "Abortion",
@@ -6511,6 +6370,7 @@
       ],
       "rel": [],
       "tags": [
+        "psychological",
         "romance"
       ],
       "where": {
@@ -6540,15 +6400,12 @@
       "vibe": "Joseon-era Korea: a nobleman obsessed with an anonymous erotic painter finds the artist, and won't let him go.",
       "moods": [
         "dark_romance",
-        "raunchy",
-        "bold"
+        "wicked_comedy"
       ],
       "m": {
         "v": 7,
-        "l": 5,
-        "b": 10,
-        "g": 3,
-        "s": 10
+        "s": 10,
+        "g": 3
       },
       "tw": [
         "Explicit sex",
@@ -6557,6 +6414,8 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
+        "raunchy",
         "romance"
       ],
       "where": {
@@ -6586,10 +6445,8 @@
       ],
       "m": {
         "v": 4,
-        "l": 2,
-        "b": 3,
-        "g": 3,
-        "s": 3
+        "s": 3,
+        "g": 3
       },
       "tw": [
         "Blood",
@@ -6597,8 +6454,8 @@
       ],
       "rel": [],
       "tags": [
-        "vampire",
-        "romance"
+        "romance",
+        "vampire"
       ],
       "where": {
         "*": [
@@ -6627,14 +6484,12 @@
       "vibe": "A man with severe OCD agrees to a therapist's ten-step programme, and the steps get very personal.",
       "moods": [
         "dark_romance",
-        "raunchy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 1,
-        "l": 3,
-        "b": 9,
-        "g": 1,
-        "s": 9
+        "s": 9,
+        "g": 1
       },
       "tw": [
         "Explicit sex",
@@ -6642,6 +6497,7 @@
       ],
       "rel": [],
       "tags": [
+        "raunchy",
         "romance"
       ],
       "where": {
@@ -6671,17 +6527,14 @@
       "rating": 4.1,
       "vibe": "On their fifth anniversary she vanishes, and every version of the marriage is a lie.",
       "moods": [
-        "twists",
-        "psych",
+        "mind_bending",
         "slow_crime",
         "dark_addictive"
       ],
       "m": {
         "v": 6,
-        "l": 7,
-        "b": 6,
-        "g": 4,
-        "s": 5
+        "s": 6,
+        "g": 4
       },
       "tw": [
         "Domestic abuse",
@@ -6694,7 +6547,10 @@
         "the-housemaid"
       ],
       "where": "BOOK",
-      "tags": []
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "the-silent-patient",
@@ -6710,16 +6566,13 @@
       "rating": 4.1,
       "vibe": "A painter stops speaking after one shot. Her therapist wants to know why. Too much.",
       "moods": [
-        "twists",
-        "psych",
+        "mind_bending",
         "dark_addictive"
       ],
       "m": {
         "v": 5,
-        "l": 4,
-        "b": 3,
-        "g": 3,
-        "s": 2
+        "s": 3,
+        "g": 3
       },
       "tw": [
         "Murder",
@@ -6732,7 +6585,10 @@
         "dark"
       ],
       "where": "BOOK",
-      "tags": []
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "the-girl-with-the-dragon-tattoo",
@@ -6749,15 +6605,12 @@
       "vibe": "A disgraced journalist and a hacker open a forty-year-old family file in snowy Sweden.",
       "moods": [
         "slow_crime",
-        "dark_addictive",
-        "bold"
+        "dark_addictive"
       ],
       "m": {
         "v": 8,
-        "l": 6,
-        "b": 7,
-        "g": 6,
-        "s": 6
+        "s": 7,
+        "g": 6
       },
       "tw": [
         "Sexual violence",
@@ -6769,7 +6622,10 @@
         "sharp-objects",
         "money-heist"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": [
+        "bold"
+      ]
     },
     {
       "id": "sharp-objects",
@@ -6785,15 +6641,13 @@
       "rating": 4.0,
       "vibe": "A reporter goes home to cover two murders, and home is the worst part.",
       "moods": [
-        "psych",
+        "mind_bending",
         "slow_crime"
       ],
       "m": {
         "v": 6,
-        "l": 6,
-        "b": 5,
-        "g": 6,
-        "s": 4
+        "s": 5,
+        "g": 6
       },
       "tw": [
         "Self-harm",
@@ -6805,7 +6659,10 @@
         "true-detective-s1",
         "last-house-needless"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": [
+        "psychological"
+      ]
     },
     {
       "id": "behind-her-eyes",
@@ -6821,16 +6678,13 @@
       "rating": 3.7,
       "vibe": "She's sleeping with her boss and befriending his wife. Neither of them is what they seem.",
       "moods": [
-        "twists",
-        "dark_romance",
-        "psych"
+        "mind_bending",
+        "dark_romance"
       ],
       "m": {
         "v": 4,
-        "l": 5,
-        "b": 6,
-        "g": 2,
-        "s": 6
+        "s": 6,
+        "g": 2
       },
       "tw": [
         "Addiction",
@@ -6842,7 +6696,11 @@
         "verity",
         "dark"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "the-housemaid",
@@ -6858,15 +6716,13 @@
       "rating": 4.3,
       "vibe": "A new live-in maid, a perfect house, and a lock on the outside of her door.",
       "moods": [
-        "twists",
+        "mind_bending",
         "dark_addictive"
       ],
       "m": {
         "v": 6,
-        "l": 5,
-        "b": 5,
-        "g": 3,
-        "s": 5
+        "s": 5,
+        "g": 3
       },
       "tw": [
         "Domestic abuse",
@@ -6877,7 +6733,10 @@
         "verity",
         "ozark"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": [
+        "twists"
+      ]
     },
     {
       "id": "verity",
@@ -6893,16 +6752,13 @@
       "rating": 4.3,
       "vibe": "A ghostwriter finds an unpublished manuscript she should never have read.",
       "moods": [
-        "twists",
-        "dark_romance",
-        "psych"
+        "mind_bending",
+        "dark_romance"
       ],
       "m": {
         "v": 7,
-        "l": 6,
-        "b": 8,
-        "g": 5,
-        "s": 8
+        "s": 8,
+        "g": 5
       },
       "tw": [
         "Child death",
@@ -6914,7 +6770,11 @@
         "the-push",
         "haunting-adeline"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "the-push",
@@ -6930,15 +6790,12 @@
       "rating": 4.0,
       "vibe": "A mother is sure something is wrong with her daughter. Nobody believes her.",
       "moods": [
-        "psych",
-        "twists"
+        "mind_bending"
       ],
       "m": {
         "v": 5,
-        "l": 4,
-        "b": 2,
-        "g": 3,
-        "s": 2
+        "s": 2,
+        "g": 3
       },
       "tw": [
         "Child death",
@@ -6950,7 +6807,11 @@
         "succession",
         "verity"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "acotar",
@@ -6971,10 +6832,8 @@
       ],
       "m": {
         "v": 6,
-        "l": 5,
-        "b": 8,
-        "g": 4,
-        "s": 9
+        "s": 9,
+        "g": 4
       },
       "tw": [
         "Explicit sex",
@@ -6983,10 +6842,10 @@
       ],
       "rel": [
         "fourth-wing",
-        "game-of-thrones",
-        "baldurs-gate-3"
+        "game-of-thrones"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": []
     },
     {
       "id": "fourth-wing",
@@ -7008,10 +6867,8 @@
       ],
       "m": {
         "v": 7,
-        "l": 6,
-        "b": 8,
-        "g": 5,
-        "s": 9
+        "s": 9,
+        "g": 5
       },
       "tw": [
         "Explicit sex",
@@ -7020,10 +6877,10 @@
       ],
       "rel": [
         "acotar",
-        "elden-ring",
         "solo-leveling"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": []
     },
     {
       "id": "haunting-adeline",
@@ -7039,15 +6896,12 @@
       "rating": 3.9,
       "vibe": "She inherits a creaking manor, and a man who watches it every night.",
       "moods": [
-        "dark_romance",
-        "bold"
+        "dark_romance"
       ],
       "m": {
         "v": 8,
-        "l": 8,
-        "b": 10,
-        "g": 5,
-        "s": 10
+        "s": 10,
+        "g": 5
       },
       "tw": [
         "Stalking",
@@ -7057,10 +6911,12 @@
       ],
       "rel": [
         "verity",
-        "acotar",
-        "silent-hill-2-remake"
+        "acotar"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": [
+        "bold"
+      ]
     },
     {
       "id": "last-house-needless",
@@ -7076,16 +6932,13 @@
       "rating": 3.9,
       "vibe": "A boarded-up house at the end of the road, a man, his cat, and a girl who went missing.",
       "moods": [
-        "twists",
-        "psych",
+        "mind_bending",
         "horror"
       ],
       "m": {
         "v": 6,
-        "l": 4,
-        "b": 2,
-        "g": 5,
-        "s": 1
+        "s": 2,
+        "g": 5
       },
       "tw": [
         "Child abuse",
@@ -7093,12 +6946,13 @@
         "Animal harm"
       ],
       "rel": [
-        "silent-hill-2-remake",
-        "dark",
-        "alan-wake-2"
+        "dark"
       ],
       "where": "BOOK",
-      "tags": []
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "tender-is-the-flesh",
@@ -7114,17 +6968,13 @@
       "rating": 3.9,
       "vibe": "After a virus makes animal meat unsafe, a slaughterhouse manager is given a special 'head' of stock as a gift.",
       "moods": [
-        "bold",
-        "gore",
-        "psych",
-        "horror"
+        "horror",
+        "mind_bending"
       ],
       "m": {
         "v": 8,
-        "l": 5,
-        "b": 7,
-        "g": 9,
-        "s": 6
+        "s": 7,
+        "g": 9
       },
       "tw": [
         "Cannibalism",
@@ -7139,8 +6989,11 @@
       ],
       "where": "BOOK",
       "tags": [
+        "bold",
         "cannibalism",
-        "dystopia"
+        "dystopia",
+        "gore",
+        "psychological"
       ]
     },
     {
@@ -7157,15 +7010,12 @@
       "rating": 4.0,
       "vibe": "On her last day, a middle-school teacher tells her class who killed her daughter, and what she's done about it.",
       "moods": [
-        "twists",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 5,
-        "l": 3,
-        "b": 1,
-        "g": 3,
-        "s": 1
+        "s": 1,
+        "g": 3
       },
       "tw": [
         "Child death",
@@ -7177,7 +7027,11 @@
         "the-glory",
         "blood-on-the-tracks"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": [
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "out",
@@ -7194,15 +7048,12 @@
       "vibe": "Four women on the night shift at a Tokyo lunch-box factory help one of them hide what she did to her husband.",
       "moods": [
         "slow_crime",
-        "psych",
-        "bold"
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 6,
-        "b": 6,
-        "g": 8,
-        "s": 5
+        "s": 6,
+        "g": 8
       },
       "tw": [
         "Dismemberment",
@@ -7214,7 +7065,11 @@
         "gone-girl",
         "ozark"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": [
+        "bold",
+        "psychological"
+      ]
     },
     {
       "id": "in-the-miso-soup",
@@ -7230,16 +7085,13 @@
       "rating": 3.7,
       "vibe": "A Tokyo nightlife guide takes an American around for three nights before New Year's, and starts to doubt him.",
       "moods": [
-        "psych",
-        "gore",
+        "mind_bending",
         "horror"
       ],
       "m": {
         "v": 9,
-        "l": 6,
-        "b": 8,
-        "g": 9,
-        "s": 7
+        "s": 8,
+        "g": 9
       },
       "tw": [
         "Graphic violence",
@@ -7253,6 +7105,8 @@
       ],
       "where": "BOOK",
       "tags": [
+        "gore",
+        "psychological",
         "serial-killer"
       ]
     },
@@ -7270,16 +7124,13 @@
       "rating": 3.7,
       "vibe": "A girl who believes she's from another planet grows up trying to survive the people she calls 'the Factory'.",
       "moods": [
-        "psych",
-        "bold",
-        "dark_comedy"
+        "mind_bending",
+        "wicked_comedy"
       ],
       "m": {
         "v": 6,
-        "l": 4,
-        "b": 8,
-        "g": 7,
-        "s": 6
+        "s": 8,
+        "g": 7
       },
       "tw": [
         "Child sexual abuse",
@@ -7292,7 +7143,11 @@
         "goodnight-punpun"
       ],
       "where": "BOOK",
-      "tags": []
+      "tags": [
+        "bold",
+        "dark-comedy",
+        "psychological"
+      ]
     },
     {
       "id": "the-wasp-factory",
@@ -7308,16 +7163,13 @@
       "rating": 3.7,
       "vibe": "Sixteen-year-old Frank lives on a Scottish island with his father and some very private rituals.",
       "moods": [
-        "psych",
-        "twists",
-        "dark_comedy"
+        "mind_bending",
+        "wicked_comedy"
       ],
       "m": {
         "v": 7,
-        "l": 6,
-        "b": 3,
-        "g": 7,
-        "s": 2
+        "s": 3,
+        "g": 7
       },
       "tw": [
         "Animal cruelty",
@@ -7330,7 +7182,11 @@
         "earthlings"
       ],
       "where": "BOOK",
-      "tags": []
+      "tags": [
+        "dark-comedy",
+        "psychological",
+        "twists"
+      ]
     },
     {
       "id": "eileen",
@@ -7346,15 +7202,13 @@
       "rating": 3.6,
       "vibe": "1964: a lonely young woman working at a boys' prison meets the new counsellor, and her life tips over.",
       "moods": [
-        "psych",
+        "mind_bending",
         "slow_crime"
       ],
       "m": {
         "v": 4,
-        "l": 5,
-        "b": 5,
-        "g": 3,
-        "s": 4
+        "s": 5,
+        "g": 3
       },
       "tw": [
         "Alcoholism",
@@ -7366,7 +7220,10 @@
         "the-lives-of-others",
         "the-climber"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": [
+        "psychological"
+      ]
     },
     {
       "id": "boy-parts",
@@ -7382,17 +7239,13 @@
       "rating": 4.0,
       "vibe": "A photographer on leave from her job goes back to taking intimate photos of men she picks off the street.",
       "moods": [
-        "bold",
-        "psych",
-        "dark_comedy",
-        "raunchy"
+        "mind_bending",
+        "wicked_comedy"
       ],
       "m": {
         "v": 6,
-        "l": 8,
-        "b": 9,
-        "g": 5,
-        "s": 8
+        "s": 9,
+        "g": 5
       },
       "tw": [
         "Sexual content",
@@ -7405,7 +7258,12 @@
         "blue-velvet"
       ],
       "where": "BOOK",
-      "tags": []
+      "tags": [
+        "bold",
+        "dark-comedy",
+        "psychological",
+        "raunchy"
+      ]
     },
     {
       "id": "the-only-good-indians",
@@ -7421,17 +7279,14 @@
       "rating": 4.1,
       "vibe": "Ten years after a hunt where they shouldn't have been, four Blackfeet men find something has come for them.",
       "moods": [
-        "gore",
-        "psych",
-        "dark_fantasy",
-        "horror"
+        "horror",
+        "mind_bending",
+        "dark_fantasy"
       ],
       "m": {
         "v": 8,
-        "l": 7,
-        "b": 3,
-        "g": 8,
-        "s": 2
+        "s": 3,
+        "g": 8
       },
       "tw": [
         "Animal death",
@@ -7439,12 +7294,12 @@
         "Racism"
       ],
       "rel": [
-        "darkwood",
-        "the-returned",
-        "rdr2"
+        "the-returned"
       ],
       "where": "BOOK",
       "tags": [
+        "gore",
+        "psychological",
         "revenge",
         "supernatural"
       ]
@@ -7468,10 +7323,8 @@
       ],
       "m": {
         "v": 7,
-        "l": 8,
-        "b": 5,
-        "g": 5,
-        "s": 5
+        "s": 5,
+        "g": 5
       },
       "tw": [
         "Violence",
@@ -7483,7 +7336,8 @@
         "paatal-lok",
         "scam-1992"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": []
     },
     {
       "id": "the-devotion-of-suspect-x",
@@ -7499,15 +7353,13 @@
       "rating": 3.6,
       "vibe": "A maths teacher helps his neighbour cover up a killing, and a physicist friend starts checking his work.",
       "moods": [
-        "twists",
+        "mind_bending",
         "slow_crime"
       ],
       "m": {
         "v": 4,
-        "l": 2,
-        "b": 1,
-        "g": 3,
-        "s": 1
+        "s": 1,
+        "g": 3
       },
       "tw": [
         "Murder",
@@ -7518,7 +7370,10 @@
         "my-home-hero",
         "andhadhun"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "tags": [
+        "twists"
+      ]
     },
     {
       "id": "my-heart-is-a-chainsaw",
@@ -7535,14 +7390,12 @@
       "vibe": "A teenage girl who lives for slasher films is sure her small Idaho lake town is about to get one.",
       "moods": [
         "horror",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 6,
-        "b": 3,
-        "g": 7,
-        "s": 2
+        "s": 3,
+        "g": 7
       },
       "tw": [
         "Sexual abuse",
@@ -7551,6 +7404,7 @@
       ],
       "rel": [],
       "tags": [
+        "psychological",
         "slasher"
       ],
       "where": "BOOK"
@@ -7570,15 +7424,13 @@
       "vibe": "The real survivors of famous massacres meet for group therapy, until someone starts hunting them.",
       "moods": [
         "horror",
-        "dark_comedy",
+        "wicked_comedy",
         "dark_addictive"
       ],
       "m": {
         "v": 7,
-        "l": 6,
-        "b": 2,
-        "g": 6,
-        "s": 2
+        "s": 2,
+        "g": 6
       },
       "tw": [
         "Violence",
@@ -7586,6 +7438,7 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
         "slasher"
       ],
       "where": "BOOK"
@@ -7605,16 +7458,12 @@
       "vibe": "A Manhattan banker obsessed with business cards and skincare has another hobby.",
       "moods": [
         "horror",
-        "dark_comedy",
-        "bold",
-        "gore"
+        "wicked_comedy"
       ],
       "m": {
         "v": 10,
-        "l": 8,
-        "b": 9,
-        "g": 10,
-        "s": 9
+        "s": 9,
+        "g": 10
       },
       "tw": [
         "Extreme violence",
@@ -7623,6 +7472,9 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
+        "dark-comedy",
+        "gore",
         "satire",
         "serial-killer"
       ],
@@ -7643,14 +7495,12 @@
       "vibe": "A journalist watches a videotape that four dead teenagers watched a week before they died.",
       "moods": [
         "horror",
-        "twists"
+        "mind_bending"
       ],
       "m": {
         "v": 4,
-        "l": 3,
-        "b": 3,
-        "g": 3,
-        "s": 2
+        "s": 3,
+        "g": 3
       },
       "tw": [
         "Death",
@@ -7658,7 +7508,8 @@
       ],
       "rel": [],
       "tags": [
-        "supernatural"
+        "supernatural",
+        "twists"
       ],
       "where": "BOOK"
     },
@@ -7677,15 +7528,12 @@
       "vibe": "A scoutmaster takes five boys camping on a remote island. A starving stranger arrives by boat.",
       "moods": [
         "horror",
-        "gore",
         "dark_addictive"
       ],
       "m": {
         "v": 8,
-        "l": 6,
-        "b": 2,
-        "g": 10,
-        "s": 2
+        "s": 2,
+        "g": 10
       },
       "tw": [
         "Body horror",
@@ -7695,6 +7543,7 @@
       "rel": [],
       "tags": [
         "body-horror",
+        "gore",
         "survival"
       ],
       "where": "BOOK"
@@ -7715,14 +7564,12 @@
       "moods": [
         "horror",
         "dark_fantasy",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 5,
-        "b": 6,
-        "g": 7,
-        "s": 5
+        "s": 6,
+        "g": 7
       },
       "tw": [
         "Child abuse",
@@ -7732,6 +7579,7 @@
       "rel": [],
       "tags": [
         "folk-horror",
+        "psychological",
         "supernatural"
       ],
       "where": "BOOK"
@@ -7751,20 +7599,19 @@
       "vibe": "Four people move into a notorious mansion to study it. The house studies them back.",
       "moods": [
         "horror",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 2,
-        "l": 1,
-        "b": 1,
-        "g": 1,
-        "s": 1
+        "s": 1,
+        "g": 1
       },
       "tw": [
         "Psychological distress"
       ],
       "rel": [],
       "tags": [
+        "psychological",
         "supernatural"
       ],
       "where": "BOOK"
@@ -7783,15 +7630,12 @@
       "rating": 4.1,
       "vibe": "Four people are paid to spend a week proving life after death, in the worst house in America.",
       "moods": [
-        "horror",
-        "bold"
+        "horror"
       ],
       "m": {
         "v": 6,
-        "l": 5,
-        "b": 7,
-        "g": 5,
-        "s": 6
+        "s": 7,
+        "g": 5
       },
       "tw": [
         "Sexual content",
@@ -7799,6 +7643,7 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
         "supernatural"
       ],
       "where": "BOOK"
@@ -7817,23 +7662,23 @@
       "rating": 3.6,
       "vibe": "A Lagos nurse keeps cleaning up after her beautiful sister's 'self-defence', until the sister dates the man she loves.",
       "moods": [
-        "dark_comedy",
-        "twists",
+        "wicked_comedy",
+        "mind_bending",
         "dark_addictive"
       ],
       "m": {
         "v": 5,
-        "l": 4,
-        "b": 2,
-        "g": 4,
-        "s": 2
+        "s": 2,
+        "g": 4
       },
       "tw": [
         "Murder"
       ],
       "rel": [],
       "tags": [
-        "serial-killer"
+        "dark-comedy",
+        "serial-killer",
+        "twists"
       ],
       "where": "BOOK"
     },
@@ -7851,16 +7696,14 @@
       "rating": 3.8,
       "vibe": "A scholarship student at an elite writing programme is pulled into a clique of girls who call each other Bunny.",
       "moods": [
-        "dark_comedy",
+        "wicked_comedy",
         "horror",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 6,
-        "l": 5,
-        "b": 4,
-        "g": 6,
-        "s": 4
+        "s": 4,
+        "g": 6
       },
       "tw": [
         "Body horror",
@@ -7868,8 +7711,10 @@
       ],
       "rel": [],
       "tags": [
-        "satire",
-        "folk-horror"
+        "dark-comedy",
+        "folk-horror",
+        "psychological",
+        "satire"
       ],
       "where": "BOOK"
     },
@@ -7887,15 +7732,13 @@
       "rating": 3.9,
       "vibe": "A rich, beautiful New Yorker decides to sleep through a whole year on prescription drugs.",
       "moods": [
-        "dark_comedy",
-        "psych"
+        "wicked_comedy",
+        "mind_bending"
       ],
       "m": {
         "v": 1,
-        "l": 6,
-        "b": 4,
-        "g": 1,
-        "s": 3
+        "s": 4,
+        "g": 1
       },
       "tw": [
         "Drug abuse",
@@ -7903,7 +7746,10 @@
         "Grief"
       ],
       "rel": [],
-      "tags": [],
+      "tags": [
+        "dark-comedy",
+        "psychological"
+      ],
       "where": "BOOK"
     },
     {
@@ -7920,16 +7766,13 @@
       "rating": 4.0,
       "vibe": "An insomniac office worker meets a soap salesman, and they start a club nobody talks about.",
       "moods": [
-        "dark_comedy",
-        "twists",
-        "bold"
+        "wicked_comedy",
+        "mind_bending"
       ],
       "m": {
         "v": 8,
-        "l": 8,
-        "b": 5,
-        "g": 6,
-        "s": 4
+        "s": 5,
+        "g": 6
       },
       "tw": [
         "Violence",
@@ -7938,7 +7781,10 @@
       ],
       "rel": [],
       "tags": [
-        "satire"
+        "bold",
+        "dark-comedy",
+        "satire",
+        "twists"
       ],
       "where": "BOOK"
     },
@@ -7956,15 +7802,12 @@
       "rating": 3.4,
       "vibe": "A sex addict pays his mother's care-home bills by pretending to choke in restaurants.",
       "moods": [
-        "raunchy",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 3,
-        "l": 9,
-        "b": 9,
-        "g": 2,
-        "s": 8
+        "s": 9,
+        "g": 2
       },
       "tw": [
         "Sex addiction",
@@ -7972,6 +7815,8 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
+        "raunchy",
         "satire"
       ],
       "where": "BOOK"
@@ -7990,16 +7835,12 @@
       "rating": 4.1,
       "vibe": "Edinburgh, the 1980s: a group of heroin users, and the friend who scares even them.",
       "moods": [
-        "raunchy",
-        "bold",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 7,
-        "l": 10,
-        "b": 8,
-        "g": 7,
-        "s": 6
+        "s": 8,
+        "g": 7
       },
       "tw": [
         "Heroin use",
@@ -8007,7 +7848,11 @@
         "Violence"
       ],
       "rel": [],
-      "tags": [],
+      "tags": [
+        "bold",
+        "dark-comedy",
+        "raunchy"
+      ],
       "where": "BOOK"
     },
     {
@@ -8024,16 +7869,12 @@
       "rating": 3.6,
       "vibe": "A corrupt, bigoted Edinburgh detective works a murder case while his life rots around him.",
       "moods": [
-        "raunchy",
-        "dark_comedy",
-        "bold"
+        "wicked_comedy"
       ],
       "m": {
         "v": 7,
-        "l": 10,
-        "b": 9,
-        "g": 6,
-        "s": 8
+        "s": 9,
+        "g": 6
       },
       "tw": [
         "Sexual content",
@@ -8042,7 +7883,10 @@
       ],
       "rel": [],
       "tags": [
-        "police"
+        "bold",
+        "dark-comedy",
+        "police",
+        "raunchy"
       ],
       "where": "BOOK"
     },
@@ -8060,20 +7904,19 @@
       "rating": 3.7,
       "vibe": "A New York lawyer tells his psychoanalyst everything about his mother and his libido. Everything.",
       "moods": [
-        "raunchy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 1,
-        "l": 9,
-        "b": 9,
-        "g": 1,
-        "s": 8
+        "s": 9,
+        "g": 1
       },
       "tw": [
         "Explicit sexual content"
       ],
       "rel": [],
       "tags": [
+        "raunchy",
         "satire"
       ],
       "where": "BOOK"
@@ -8092,21 +7935,20 @@
       "rating": 4.0,
       "vibe": "A married poet on a trip to Vienna sets out to find the perfect, no-strings affair.",
       "moods": [
-        "raunchy",
+        "wicked_comedy",
         "dark_romance"
       ],
       "m": {
         "v": 1,
-        "l": 7,
-        "b": 8,
-        "g": 1,
-        "s": 8
+        "s": 8,
+        "g": 1
       },
       "tw": [
         "Explicit sexual content"
       ],
       "rel": [],
       "tags": [
+        "raunchy",
         "romance"
       ],
       "where": "BOOK"
@@ -8125,15 +7967,13 @@
       "rating": 3.9,
       "vibe": "A literature student interviews a young billionaire, who wants her to sign a contract.",
       "moods": [
-        "raunchy",
+        "wicked_comedy",
         "dark_romance"
       ],
       "m": {
         "v": 2,
-        "l": 5,
-        "b": 9,
-        "g": 1,
-        "s": 9
+        "s": 9,
+        "g": 1
       },
       "tw": [
         "BDSM",
@@ -8142,6 +7982,7 @@
       ],
       "rel": [],
       "tags": [
+        "raunchy",
         "romance"
       ],
       "where": "BOOK"
@@ -8160,15 +8001,13 @@
       "rating": 3.9,
       "vibe": "Erotic stories written for a private collector in the 1940s, who wanted less poetry and more sex.",
       "moods": [
-        "raunchy",
+        "wicked_comedy",
         "dark_romance"
       ],
       "m": {
         "v": 1,
-        "l": 3,
-        "b": 10,
-        "g": 1,
-        "s": 10
+        "s": 10,
+        "g": 1
       },
       "tw": [
         "Explicit sexual content",
@@ -8177,6 +8016,7 @@
       ],
       "rel": [],
       "tags": [
+        "raunchy",
         "romance"
       ],
       "where": "BOOK"
@@ -8195,15 +8035,13 @@
       "rating": 3.0,
       "vibe": "A young aristocrat married to a paralysed husband starts an affair with the estate's gamekeeper.",
       "moods": [
-        "raunchy",
+        "wicked_comedy",
         "dark_romance"
       ],
       "m": {
         "v": 1,
-        "l": 6,
-        "b": 8,
-        "g": 1,
-        "s": 8
+        "s": 8,
+        "g": 1
       },
       "tw": [
         "Explicit sexual content",
@@ -8211,6 +8049,7 @@
       ],
       "rel": [],
       "tags": [
+        "raunchy",
         "romance"
       ],
       "where": "BOOK"
@@ -8229,16 +8068,13 @@
       "rating": 3.0,
       "vibe": "After a car accident, a man is drawn into a group that finds crashes erotic.",
       "moods": [
-        "raunchy",
-        "bold",
-        "psych"
+        "wicked_comedy",
+        "mind_bending"
       ],
       "m": {
         "v": 6,
-        "l": 7,
-        "b": 10,
-        "g": 6,
-        "s": 9
+        "s": 10,
+        "g": 6
       },
       "tw": [
         "Explicit sex",
@@ -8247,7 +8083,10 @@
       ],
       "rel": [],
       "tags": [
-        "body-horror"
+        "body-horror",
+        "bold",
+        "psychological",
+        "raunchy"
       ],
       "where": "BOOK"
     },
@@ -8266,14 +8105,12 @@
       "vibe": "A Kansas farm family is murdered in 1959, and a writer spends years with the killers to understand why.",
       "moods": [
         "slow_crime",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 7,
-        "l": 4,
-        "b": 1,
-        "g": 5,
-        "s": 1
+        "s": 1,
+        "g": 5
       },
       "tw": [
         "Murder",
@@ -8281,6 +8118,7 @@
       ],
       "rel": [],
       "tags": [
+        "psychological",
         "true-story"
       ],
       "where": "BOOK"
@@ -8300,21 +8138,21 @@
       "vibe": "A young New York hustler is sent to Italy to bring a rich man's son home, and wants his life instead.",
       "moods": [
         "slow_crime",
-        "psych",
+        "mind_bending",
         "dark_addictive"
       ],
       "m": {
         "v": 5,
-        "l": 3,
-        "b": 2,
-        "g": 3,
-        "s": 2
+        "s": 2,
+        "g": 3
       },
       "tw": [
         "Murder"
       ],
       "rel": [],
-      "tags": [],
+      "tags": [
+        "psychological"
+      ],
       "where": "BOOK"
     },
     {
@@ -8337,10 +8175,8 @@
       ],
       "m": {
         "v": 7,
-        "l": 5,
-        "b": 3,
-        "g": 7,
-        "s": 2
+        "s": 3,
+        "g": 7
       },
       "tw": [
         "Serial murder",
@@ -8348,8 +8184,8 @@
       ],
       "rel": [],
       "tags": [
-        "serial-killer",
-        "police"
+        "police",
+        "serial-killer"
       ],
       "where": "BOOK"
     },
@@ -8367,15 +8203,12 @@
       "rating": 4.2,
       "vibe": "Six friends rent a cabin on the Maine coast out of season. Something lives in the woods.",
       "moods": [
-        "horror",
-        "gore"
+        "horror"
       ],
       "m": {
         "v": 10,
-        "l": 6,
-        "b": 7,
-        "g": 10,
-        "s": 5
+        "s": 7,
+        "g": 10
       },
       "tw": [
         "Cannibalism",
@@ -8384,7 +8217,8 @@
       ],
       "rel": [],
       "tags": [
-        "cannibalism"
+        "cannibalism",
+        "gore"
       ],
       "where": "BOOK"
     },
@@ -8402,16 +8236,13 @@
       "rating": 4.0,
       "vibe": "Two serial killers meet in New Orleans, and fall in love.",
       "moods": [
-        "gore",
-        "bold",
+        "horror",
         "dark_romance"
       ],
       "m": {
         "v": 10,
-        "l": 8,
-        "b": 10,
-        "g": 10,
-        "s": 9
+        "s": 10,
+        "g": 10
       },
       "tw": [
         "Cannibalism",
@@ -8420,8 +8251,10 @@
       ],
       "rel": [],
       "tags": [
-        "serial-killer",
-        "cannibalism"
+        "bold",
+        "cannibalism",
+        "gore",
+        "serial-killer"
       ],
       "where": "BOOK"
     },
@@ -8439,15 +8272,12 @@
       "rating": 4.0,
       "vibe": "Four American tourists in Mexico follow a stranger to a jungle ruin, and find they can't leave the hill.",
       "moods": [
-        "horror",
-        "gore"
+        "horror"
       ],
       "m": {
         "v": 8,
-        "l": 6,
-        "b": 3,
-        "g": 9,
-        "s": 3
+        "s": 3,
+        "g": 9
       },
       "tw": [
         "Body horror",
@@ -8455,6 +8285,7 @@
       ],
       "rel": [],
       "tags": [
+        "gore",
         "survival"
       ],
       "where": "BOOK"
@@ -8473,16 +8304,13 @@
       "rating": 3.5,
       "vibe": "Seventeen people answer an ad for a writers' retreat, and get locked in an old theatre.",
       "moods": [
-        "gore",
-        "dark_comedy",
-        "horror"
+        "horror",
+        "wicked_comedy"
       ],
       "m": {
         "v": 8,
-        "l": 8,
-        "b": 7,
-        "g": 10,
-        "s": 6
+        "s": 7,
+        "g": 10
       },
       "tw": [
         "Body horror",
@@ -8491,6 +8319,8 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
+        "gore",
         "satire"
       ],
       "where": "BOOK"
@@ -8509,16 +8339,14 @@
       "rating": 4.0,
       "vibe": "A class of Japanese teenagers is put on an island and told only one of them can leave.",
       "moods": [
-        "gore",
-        "twists",
+        "horror",
+        "mind_bending",
         "dark_addictive"
       ],
       "m": {
         "v": 9,
-        "l": 5,
-        "b": 2,
-        "g": 8,
-        "s": 1
+        "s": 2,
+        "g": 8
       },
       "tw": [
         "Child death",
@@ -8526,8 +8354,10 @@
       ],
       "rel": [],
       "tags": [
+        "dystopia",
+        "gore",
         "survival",
-        "dystopia"
+        "twists"
       ],
       "where": "BOOK"
     },
@@ -8546,14 +8376,12 @@
       "vibe": "A war orphan aces the empire's military exam, then discovers she can call down a god.",
       "moods": [
         "dark_fantasy",
-        "gore"
+        "horror"
       ],
       "m": {
         "v": 9,
-        "l": 6,
-        "b": 3,
-        "g": 9,
-        "s": 2
+        "s": 3,
+        "g": 9
       },
       "tw": [
         "Genocide",
@@ -8562,6 +8390,7 @@
       ],
       "rel": [],
       "tags": [
+        "gore",
         "war"
       ],
       "where": "BOOK"
@@ -8581,22 +8410,23 @@
       "vibe": "A sword-loving indentured servant escorts her necromancer rival to a decaying palace, where heirs start dying.",
       "moods": [
         "dark_fantasy",
-        "dark_comedy",
-        "twists"
+        "wicked_comedy",
+        "mind_bending"
       ],
       "m": {
         "v": 6,
-        "l": 7,
-        "b": 1,
-        "g": 6,
-        "s": 1
+        "s": 1,
+        "g": 6
       },
       "tw": [
         "Body horror",
         "Death"
       ],
       "rel": [],
-      "tags": [],
+      "tags": [
+        "dark-comedy",
+        "twists"
+      ],
       "where": "BOOK"
     },
     {
@@ -8614,14 +8444,12 @@
       "vibe": "A crippled torturer, a vain nobleman and a Northern barbarian are pulled into an old wizard's war.",
       "moods": [
         "dark_fantasy",
-        "dark_comedy"
+        "wicked_comedy"
       ],
       "m": {
         "v": 8,
-        "l": 8,
-        "b": 3,
-        "g": 7,
-        "s": 2
+        "s": 3,
+        "g": 7
       },
       "tw": [
         "Torture",
@@ -8629,6 +8457,7 @@
       ],
       "rel": [],
       "tags": [
+        "dark-comedy",
         "war"
       ],
       "where": "BOOK"
@@ -8648,15 +8477,12 @@
       "vibe": "A thirteen-year-old prince leads a band of killers across a broken empire, on his way to the throne.",
       "moods": [
         "dark_fantasy",
-        "gore",
-        "bold"
+        "horror"
       ],
       "m": {
         "v": 9,
-        "l": 6,
-        "b": 3,
-        "g": 8,
-        "s": 2
+        "s": 3,
+        "g": 8
       },
       "tw": [
         "Sexual violence",
@@ -8665,6 +8491,8 @@
       ],
       "rel": [],
       "tags": [
+        "bold",
+        "gore",
         "revenge"
       ],
       "where": "BOOK"
@@ -8685,14 +8513,12 @@
       "moods": [
         "dark_fantasy",
         "horror",
-        "twists"
+        "mind_bending"
       ],
       "m": {
         "v": 8,
-        "l": 6,
-        "b": 3,
-        "g": 8,
-        "s": 2
+        "s": 3,
+        "g": 8
       },
       "tw": [
         "Child abuse",
@@ -8700,7 +8526,8 @@
       ],
       "rel": [],
       "tags": [
-        "cosmic"
+        "cosmic",
+        "twists"
       ],
       "where": "BOOK"
     },
@@ -8723,10 +8550,8 @@
       ],
       "m": {
         "v": 7,
-        "l": 5,
-        "b": 2,
-        "g": 6,
-        "s": 2
+        "s": 2,
+        "g": 6
       },
       "tw": [
         "War violence"
@@ -8752,15 +8577,12 @@
       "vibe": "A shy young bride arrives at her husband's Cornish estate, and his dead first wife is still everywhere.",
       "moods": [
         "dark_romance",
-        "twists",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 2,
-        "l": 1,
-        "b": 2,
-        "g": 1,
-        "s": 2
+        "s": 2,
+        "g": 1
       },
       "tw": [
         "Emotional abuse",
@@ -8768,7 +8590,9 @@
       ],
       "rel": [],
       "tags": [
-        "romance"
+        "psychological",
+        "romance",
+        "twists"
       ],
       "where": "BOOK"
     },
@@ -8787,14 +8611,12 @@
       "vibe": "An orphan raised on the Yorkshire moors loves the daughter of the house, and never forgives anyone.",
       "moods": [
         "dark_romance",
-        "psych"
+        "mind_bending"
       ],
       "m": {
         "v": 4,
-        "l": 3,
-        "b": 1,
-        "g": 1,
-        "s": 1
+        "s": 1,
+        "g": 1
       },
       "tw": [
         "Domestic abuse",
@@ -8802,2478 +8624,11 @@
       ],
       "rel": [],
       "tags": [
-        "romance",
-        "revenge"
+        "psychological",
+        "revenge",
+        "romance"
       ],
       "where": "BOOK"
-    },
-    {
-      "id": "the-last-of-us-part-1",
-      "ids": {
-        "rawg_id": 799265,
-        "steam_appid": 1888930,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "The Last of Us Part I",
-      "year": 2022,
-      "by": "Naughty Dog",
-      "fmt": "Game",
-      "rating": 9.1,
-      "vibe": "Play the long walk yourself, and feel every choice you aren't allowed to make.",
-      "moods": [
-        "dark_addictive",
-        "gore",
-        "psych",
-        "horror"
-      ],
-      "m": {
-        "v": 9,
-        "l": 7,
-        "b": 1,
-        "g": 9,
-        "s": 1
-      },
-      "tw": [
-        "Child death",
-        "Body horror",
-        "Gun violence"
-      ],
-      "rel": [
-        "the-last-of-us-tv",
-        "attack-on-titan",
-        "rdr2"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "PlayStation Store",
-            "t": "buy"
-          },
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      },
-      "tags": [
-        "survival",
-        "zombie"
-      ]
-    },
-    {
-      "id": "rdr2",
-      "ids": {
-        "rawg_id": 28,
-        "steam_appid": 1174180,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "Red Dead Redemption 2",
-      "year": 2018,
-      "by": "Rockstar Games",
-      "fmt": "Game",
-      "rating": 9.7,
-      "vibe": "The last outlaw gang in a West that has already decided it doesn't need them.",
-      "moods": [
-        "slow_crime",
-        "dark_addictive",
-        "psych"
-      ],
-      "m": {
-        "v": 9,
-        "l": 8,
-        "b": 3,
-        "g": 7,
-        "s": 2
-      },
-      "tw": [
-        "Animal death",
-        "Tuberculosis",
-        "Racism"
-      ],
-      "rel": [
-        "peaky-blinders",
-        "vinland-saga",
-        "breaking-bad"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          },
-          {
-            "p": "PlayStation Store",
-            "t": "buy"
-          },
-          {
-            "p": "Xbox",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "witcher-3",
-      "ids": {
-        "rawg_id": 3328,
-        "steam_appid": 292030,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "The Witcher 3: Wild Hunt",
-      "year": 2015,
-      "by": "CD Projekt Red",
-      "fmt": "Game",
-      "rating": 9.3,
-      "vibe": "A monster hunter for hire searches a war-torn continent for the girl he raised.",
-      "moods": [
-        "dark_fantasy",
-        "bold",
-        "dark_addictive",
-        "dark_romance"
-      ],
-      "m": {
-        "v": 8,
-        "l": 8,
-        "b": 7,
-        "g": 7,
-        "s": 7
-      },
-      "tw": [
-        "Sexual content",
-        "Infanticide themes",
-        "Racism"
-      ],
-      "rel": [
-        "game-of-thrones",
-        "berserk",
-        "acotar"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          },
-          {
-            "p": "GOG",
-            "t": "buy"
-          },
-          {
-            "p": "PlayStation Store",
-            "t": "buy"
-          },
-          {
-            "p": "Xbox",
-            "t": "buy"
-          }
-        ]
-      },
-      "tags": [
-        "romance"
-      ]
-    },
-    {
-      "id": "baldurs-gate-3",
-      "ids": {
-        "rawg_id": 324997,
-        "steam_appid": 1086940,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "Baldur's Gate 3",
-      "year": 2023,
-      "by": "Larian Studios",
-      "fmt": "Game",
-      "rating": 9.6,
-      "vibe": "A parasite in your skull, a camp full of liars, and a hundred ways to save or doom the city.",
-      "moods": [
-        "dark_fantasy",
-        "dark_romance",
-        "bold"
-      ],
-      "m": {
-        "v": 8,
-        "l": 7,
-        "b": 8,
-        "g": 8,
-        "s": 8
-      },
-      "tw": [
-        "Nudity",
-        "Body horror",
-        "Torture"
-      ],
-      "rel": [
-        "acotar",
-        "omniscient-reader",
-        "witcher-3"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          },
-          {
-            "p": "GOG",
-            "t": "buy"
-          },
-          {
-            "p": "PlayStation Store",
-            "t": "buy"
-          },
-          {
-            "p": "Xbox",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "elden-ring",
-      "ids": {
-        "rawg_id": 326243,
-        "steam_appid": 1245620,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "Elden Ring",
-      "year": 2022,
-      "by": "FromSoftware",
-      "fmt": "Game",
-      "rating": 9.6,
-      "vibe": "A shattered kingdom, a ruined crown, and gods that hit very, very hard.",
-      "moods": [
-        "dark_fantasy",
-        "gore"
-      ],
-      "m": {
-        "v": 8,
-        "l": 2,
-        "b": 2,
-        "g": 8,
-        "s": 1
-      },
-      "tw": [
-        "Body horror",
-        "Blood"
-      ],
-      "rel": [
-        "berserk",
-        "fourth-wing",
-        "black-myth-wukong"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          },
-          {
-            "p": "PlayStation Store",
-            "t": "buy"
-          },
-          {
-            "p": "Xbox",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "god-of-war",
-      "ids": {
-        "rawg_id": 58175,
-        "steam_appid": 1593500,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "God of War",
-      "year": 2018,
-      "by": "Santa Monica Studio",
-      "fmt": "Game",
-      "rating": 9.4,
-      "vibe": "A retired god of war and a son who doesn't know him carry ashes up a mountain.",
-      "moods": [
-        "dark_fantasy",
-        "psych"
-      ],
-      "m": {
-        "v": 9,
-        "l": 4,
-        "b": 1,
-        "g": 8,
-        "s": 1
-      },
-      "tw": [
-        "Grief",
-        "Graphic violence"
-      ],
-      "rel": [
-        "vinland-saga",
-        "vagabond",
-        "elden-ring"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "PlayStation Store",
-            "t": "buy"
-          },
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "disco-elysium",
-      "ids": {
-        "rawg_id": 262382,
-        "steam_appid": 632470,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Disco Elysium",
-      "year": 2019,
-      "by": "ZA/UM",
-      "fmt": "Game",
-      "rating": 9.1,
-      "vibe": "You wake up hungover in a hostel with no memory, no badge, and one murder to solve.",
-      "moods": [
-        "psych",
-        "slow_crime",
-        "dark_comedy"
-      ],
-      "m": {
-        "v": 5,
-        "l": 9,
-        "b": 3,
-        "g": 5,
-        "s": 2
-      },
-      "tw": [
-        "Addiction",
-        "Suicidal ideation",
-        "Racism"
-      ],
-      "rel": [
-        "true-detective-s1",
-        "succession",
-        "goodnight-punpun"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          },
-          {
-            "p": "GOG",
-            "t": "buy"
-          },
-          {
-            "p": "PlayStation Store",
-            "t": "buy"
-          },
-          {
-            "p": "Xbox",
-            "t": "buy"
-          }
-        ]
-      },
-      "tags": [
-        "police"
-      ]
-    },
-    {
-      "id": "cyberpunk-2077",
-      "ids": {
-        "rawg_id": 41494,
-        "steam_appid": 1091500,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "Cyberpunk 2077",
-      "year": 2020,
-      "by": "CD Projekt Red",
-      "fmt": "Game",
-      "rating": 8.6,
-      "vibe": "One heist in Night City puts a dead rockstar in your head and a clock on your life.",
-      "moods": [
-        "bold",
-        "dark_addictive",
-        "twists"
-      ],
-      "m": {
-        "v": 9,
-        "l": 10,
-        "b": 9,
-        "g": 8,
-        "s": 8
-      },
-      "tw": [
-        "Nudity",
-        "Drug use",
-        "Body modification"
-      ],
-      "rel": [
-        "the-boys",
-        "money-heist",
-        "omniscient-reader"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          },
-          {
-            "p": "GOG",
-            "t": "buy"
-          },
-          {
-            "p": "PlayStation Store",
-            "t": "buy"
-          },
-          {
-            "p": "Xbox",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "alan-wake-2",
-      "ids": {
-        "rawg_id": 580972,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Alan Wake 2",
-      "year": 2023,
-      "by": "Remedy Entertainment",
-      "fmt": "Game",
-      "rating": 8.9,
-      "vibe": "An FBI agent and a lost writer are trapped inside the same horror story, page by page.",
-      "moods": [
-        "twists",
-        "psych",
-        "gore",
-        "horror"
-      ],
-      "m": {
-        "v": 8,
-        "l": 7,
-        "b": 1,
-        "g": 8,
-        "s": 1
-      },
-      "tw": [
-        "Ritual murder",
-        "Jump scares",
-        "Psychosis"
-      ],
-      "rel": [
-        "dark",
-        "true-detective-s1",
-        "last-house-needless"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Epic Games Store",
-            "t": "buy"
-          },
-          {
-            "p": "PlayStation Store",
-            "t": "buy"
-          },
-          {
-            "p": "Xbox",
-            "t": "buy"
-          }
-        ]
-      },
-      "tags": [
-        "cosmic",
-        "supernatural"
-      ]
-    },
-    {
-      "id": "hades-2",
-      "ids": {
-        "rawg_id": 891238,
-        "steam_appid": 1145350,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Hades II",
-      "year": 2025,
-      "by": "Supergiant Games",
-      "fmt": "Game",
-      "rating": 9.2,
-      "vibe": "A witch princess fights her way toward the Titan of Time, one doomed night at a time.",
-      "moods": [
-        "dark_fantasy",
-        "dark_addictive"
-      ],
-      "m": {
-        "v": 6,
-        "l": 3,
-        "b": 3,
-        "g": 4,
-        "s": 3
-      },
-      "tw": [
-        "Fantasy violence"
-      ],
-      "rel": [
-        "solo-leveling",
-        "acotar",
-        "elden-ring"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          },
-          {
-            "p": "Epic Games Store",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "silent-hill-2-remake",
-      "ids": {
-        "rawg_id": 868086,
-        "steam_appid": 2124490,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Silent Hill 2 Remake",
-      "year": 2024,
-      "by": "Bloober Team",
-      "fmt": "Game",
-      "rating": 8.7,
-      "vibe": "A letter from your dead wife says she's waiting in the fog. You go anyway.",
-      "moods": [
-        "psych",
-        "gore",
-        "twists",
-        "horror"
-      ],
-      "m": {
-        "v": 8,
-        "l": 5,
-        "b": 5,
-        "g": 8,
-        "s": 3
-      },
-      "tw": [
-        "Suicide",
-        "Sexual abuse themes",
-        "Body horror"
-      ],
-      "rel": [
-        "last-house-needless",
-        "haunting-adeline",
-        "chernobyl"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          },
-          {
-            "p": "PlayStation Store",
-            "t": "buy"
-          }
-        ]
-      },
-      "tags": [
-        "supernatural"
-      ]
-    },
-    {
-      "id": "black-myth-wukong",
-      "ids": {
-        "rawg_id": 481913,
-        "steam_appid": 2358720,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "Black Myth: Wukong",
-      "year": 2024,
-      "by": "Game Science",
-      "fmt": "Game",
-      "rating": 8.8,
-      "vibe": "A staff, a legend, and a journey west through monsters older than the story you know.",
-      "moods": [
-        "dark_fantasy",
-        "gore"
-      ],
-      "m": {
-        "v": 8,
-        "l": 3,
-        "b": 2,
-        "g": 6,
-        "s": 1
-      },
-      "tw": [
-        "Creature violence",
-        "Blood"
-      ],
-      "rel": [
-        "elden-ring",
-        "kingdom",
-        "blade-of-the-immortal"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          },
-          {
-            "p": "PlayStation Store",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "signalis",
-      "ids": {
-        "rawg_id": 424978,
-        "steam_appid": 1262350
-      },
-      "w": "game",
-      "title": "Signalis",
-      "year": 2022,
-      "by": "rose-engine",
-      "fmt": "Game",
-      "rating": 8.2,
-      "vibe": "A replica soldier wakes on a crashed ship and searches a buried facility for the woman she promised to find.",
-      "moods": [
-        "psych",
-        "twists",
-        "gore",
-        "horror"
-      ],
-      "m": {
-        "v": 6,
-        "l": 3,
-        "b": 2,
-        "g": 7,
-        "s": 2
-      },
-      "tw": [
-        "Body horror",
-        "Suicide",
-        "Gore"
-      ],
-      "rel": [
-        "silent-hill-2-remake",
-        "pluto",
-        "the-summer-hikaru-died"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      },
-      "tags": [
-        "cosmic"
-      ]
-    },
-    {
-      "id": "pathologic-2",
-      "ids": {
-        "rawg_id": 11839,
-        "steam_appid": 505230,
-        "fame": "gem"
-      },
-      "w": "game",
-      "title": "Pathologic 2",
-      "year": 2019,
-      "by": "Ice-Pick Lodge",
-      "fmt": "Game",
-      "rating": 8.1,
-      "vibe": "A surgeon comes home to a steppe town for twelve days, just as a plague arrives. There's never enough time.",
-      "moods": [
-        "psych",
-        "dark_fantasy",
-        "horror"
-      ],
-      "m": {
-        "v": 6,
-        "l": 4,
-        "b": 2,
-        "g": 7,
-        "s": 1
-      },
-      "tw": [
-        "Plague",
-        "Child death",
-        "Starvation"
-      ],
-      "rel": [
-        "chernobyl",
-        "shiki",
-        "this-war-of-mine"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      },
-      "tags": [
-        "folk-horror"
-      ]
-    },
-    {
-      "id": "inscryption",
-      "ids": {
-        "rawg_id": 479694,
-        "steam_appid": 1092790
-      },
-      "w": "game",
-      "title": "Inscryption",
-      "year": 2021,
-      "by": "Daniel Mullins Games",
-      "fmt": "Game",
-      "rating": 8.6,
-      "vibe": "A card game in a dark cabin, against a stranger whose rules keep changing.",
-      "moods": [
-        "twists",
-        "psych",
-        "horror",
-        "dark_addictive"
-      ],
-      "m": {
-        "v": 5,
-        "l": 3,
-        "b": 1,
-        "g": 5,
-        "s": 1
-      },
-      "tw": [
-        "Self-mutilation",
-        "Jump scares"
-      ],
-      "rel": [
-        "pigpen",
-        "dark",
-        "return-of-the-obra-dinn"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      },
-      "tags": []
-    },
-    {
-      "id": "darkwood",
-      "ids": {
-        "rawg_id": 10416,
-        "steam_appid": 274520
-      },
-      "w": "game",
-      "title": "Darkwood",
-      "year": 2017,
-      "by": "Acid Wizard Studio",
-      "fmt": "Game",
-      "rating": 7.8,
-      "vibe": "Days to scavenge a forest that's swallowing the land, nights to barricade the hut and wait.",
-      "moods": [
-        "psych",
-        "gore",
-        "dark_fantasy",
-        "horror"
-      ],
-      "m": {
-        "v": 7,
-        "l": 4,
-        "b": 2,
-        "g": 7,
-        "s": 2
-      },
-      "tw": [
-        "Body horror",
-        "Gore",
-        "Jump scares"
-      ],
-      "rel": [
-        "the-only-good-indians",
-        "shiki",
-        "the-returned"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      },
-      "tags": [
-        "survival"
-      ]
-    },
-    {
-      "id": "pentiment",
-      "ids": {
-        "rawg_id": 801567,
-        "steam_appid": 1205520
-      },
-      "w": "game",
-      "title": "Pentiment",
-      "year": 2022,
-      "by": "Obsidian Entertainment",
-      "fmt": "Game",
-      "rating": 8.5,
-      "vibe": "A young artist in a 16th-century Bavarian abbey town is pulled into a murder, and has to name a culprit.",
-      "moods": [
-        "slow_crime",
-        "psych"
-      ],
-      "m": {
-        "v": 3,
-        "l": 3,
-        "b": 2,
-        "g": 3,
-        "s": 2
-      },
-      "tw": [
-        "Murder",
-        "Religious violence"
-      ],
-      "rel": [
-        "the-lives-of-others",
-        "the-secret-in-their-eyes",
-        "disco-elysium"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "return-of-the-obra-dinn",
-      "ids": {
-        "rawg_id": 46508,
-        "steam_appid": 653530
-      },
-      "w": "game",
-      "title": "Return of the Obra Dinn",
-      "year": 2018,
-      "by": "Lucas Pope",
-      "fmt": "Game",
-      "rating": 8.8,
-      "vibe": "A ghost ship drifts into port with its crew gone, and a pocket watch shows you how each one died.",
-      "moods": [
-        "twists",
-        "slow_crime"
-      ],
-      "m": {
-        "v": 6,
-        "l": 3,
-        "b": 1,
-        "g": 6,
-        "s": 1
-      },
-      "tw": [
-        "Death",
-        "Violence"
-      ],
-      "rel": [
-        "the-devotion-of-suspect-x",
-        "inscryption",
-        "monster"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "the-cat-lady",
-      "ids": {
-        "rawg_id": 13434,
-        "steam_appid": 253110
-      },
-      "w": "game",
-      "title": "The Cat Lady",
-      "year": 2012,
-      "by": "Harvester Games",
-      "fmt": "Game",
-      "rating": 8.1,
-      "vibe": "A lonely woman wakes after her death with a deal: rid the world of five monsters and live again.",
-      "moods": [
-        "psych",
-        "gore",
-        "horror"
-      ],
-      "m": {
-        "v": 8,
-        "l": 7,
-        "b": 4,
-        "g": 8,
-        "s": 3
-      },
-      "tw": [
-        "Suicide",
-        "Depression",
-        "Torture"
-      ],
-      "rel": [
-        "eileen",
-        "the-glory",
-        "silent-hill-2-remake"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      },
-      "tags": [
-        "supernatural"
-      ]
-    },
-    {
-      "id": "mouthwashing",
-      "ids": {
-        "rawg_id": 989580,
-        "steam_appid": 2475490
-      },
-      "w": "game",
-      "title": "Mouthwashing",
-      "year": 2024,
-      "by": "Wrong Organ",
-      "fmt": "Game",
-      "rating": 8.4,
-      "vibe": "Five crew on a stranded freighter, a captain who can't speak, and a long wait for help that isn't coming.",
-      "moods": [
-        "psych",
-        "twists",
-        "horror"
-      ],
-      "m": {
-        "v": 7,
-        "l": 6,
-        "b": 5,
-        "g": 6,
-        "s": 3
-      },
-      "tw": [
-        "Suicide",
-        "Sexual assault themes",
-        "Body horror"
-      ],
-      "rel": [
-        "society-of-the-snow",
-        "the-celebration",
-        "soma"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      },
-      "tags": [
-        "survival"
-      ]
-    },
-    {
-      "id": "katana-zero",
-      "ids": {
-        "rawg_id": 13856,
-        "steam_appid": 460950
-      },
-      "w": "game",
-      "title": "Katana ZERO",
-      "year": 2019,
-      "by": "Askiisoft",
-      "fmt": "Game",
-      "rating": 8.3,
-      "vibe": "A samurai assassin on a time-bending drug takes jobs from a therapist who asks no questions.",
-      "moods": [
-        "bold",
-        "twists"
-      ],
-      "m": {
-        "v": 8,
-        "l": 6,
-        "b": 1,
-        "g": 7,
-        "s": 1
-      },
-      "tw": [
-        "Drug use",
-        "PTSD",
-        "Gore"
-      ],
-      "rel": [
-        "the-raid-2",
-        "infernal-affairs",
-        "mr-inbetween"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "soma",
-      "ids": {
-        "rawg_id": 3168,
-        "steam_appid": 282140
-      },
-      "w": "game",
-      "title": "SOMA",
-      "year": 2015,
-      "by": "Frictional Games",
-      "fmt": "Game",
-      "rating": 8.4,
-      "vibe": "You wake in an underwater research station, alone, with no idea how you got there.",
-      "moods": [
-        "psych",
-        "twists",
-        "horror"
-      ],
-      "m": {
-        "v": 5,
-        "l": 4,
-        "b": 1,
-        "g": 6,
-        "s": 1
-      },
-      "tw": [
-        "Body horror",
-        "Suicide",
-        "Existential dread"
-      ],
-      "rel": [
-        "the-returned",
-        "signalis",
-        "pluto"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      },
-      "tags": []
-    },
-    {
-      "id": "this-war-of-mine",
-      "ids": {
-        "rawg_id": 1090,
-        "steam_appid": 282070
-      },
-      "w": "game",
-      "title": "This War of Mine",
-      "year": 2014,
-      "by": "11 bit studios",
-      "fmt": "Game",
-      "rating": 8.3,
-      "vibe": "Civilians hiding in a besieged city scavenge by night and decide who goes hungry by day.",
-      "moods": [
-        "psych"
-      ],
-      "m": {
-        "v": 6,
-        "l": 3,
-        "b": 2,
-        "g": 4,
-        "s": 1
-      },
-      "tw": [
-        "War",
-        "Starvation",
-        "Child death",
-        "Implied sexual violence"
-      ],
-      "rel": [
-        "threads",
-        "the-horizon",
-        "the-lives-of-others"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "dead-by-daylight",
-      "ids": {
-        "rawg_id": 9966,
-        "steam_appid": 381210,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "Dead by Daylight",
-      "year": 2016,
-      "by": "Behaviour Interactive",
-      "fmt": "Game",
-      "rating": 7.2,
-      "vibe": "Four survivors fix generators to escape while a fifth player hunts them as the killer.",
-      "moods": [
-        "horror",
-        "gore",
-        "dark_addictive"
-      ],
-      "m": {
-        "v": 8,
-        "l": 3,
-        "b": 1,
-        "g": 8,
-        "s": 1
-      },
-      "tw": [
-        "Gore",
-        "Violence"
-      ],
-      "rel": [],
-      "tags": [
-        "slasher"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "texas-chain-saw-game",
-      "ids": {
-        "rawg_id": 705194,
-        "steam_appid": 1433140
-      },
-      "w": "game",
-      "title": "The Texas Chain Saw Massacre",
-      "year": 2023,
-      "by": "Sumo Digital",
-      "fmt": "Game",
-      "rating": 6.1,
-      "vibe": "Play the victims trapped at the family's house, or the family hunting them.",
-      "moods": [
-        "horror",
-        "gore"
-      ],
-      "m": {
-        "v": 8,
-        "l": 5,
-        "b": 1,
-        "g": 8,
-        "s": 1
-      },
-      "tw": [
-        "Gore",
-        "Torture"
-      ],
-      "rel": [],
-      "tags": [
-        "slasher"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "until-dawn",
-      "ids": {
-        "rawg_id": 3209,
-        "steam_appid": 2172010,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "Until Dawn",
-      "year": 2015,
-      "by": "Supermassive Games",
-      "fmt": "Game",
-      "rating": 7.9,
-      "vibe": "Eight friends return to a mountain lodge a year after two of them vanished. Anyone can die.",
-      "moods": [
-        "horror",
-        "twists",
-        "dark_addictive"
-      ],
-      "m": {
-        "v": 8,
-        "l": 7,
-        "b": 3,
-        "g": 8,
-        "s": 3
-      },
-      "tw": [
-        "Gore",
-        "Torture",
-        "Jump scares"
-      ],
-      "rel": [],
-      "tags": [
-        "slasher",
-        "supernatural"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "the-quarry",
-      "ids": {
-        "rawg_id": 754888,
-        "steam_appid": 1577120,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "The Quarry",
-      "year": 2022,
-      "by": "Supermassive Games",
-      "fmt": "Game",
-      "rating": 7.7,
-      "vibe": "On the last night of summer camp, the counsellors get stranded, and something in the woods wakes up.",
-      "moods": [
-        "horror",
-        "dark_comedy",
-        "dark_addictive"
-      ],
-      "m": {
-        "v": 8,
-        "l": 9,
-        "b": 4,
-        "g": 8,
-        "s": 4
-      },
-      "tw": [
-        "Gore",
-        "Violence"
-      ],
-      "rel": [],
-      "tags": [
-        "creature",
-        "slasher"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "hitman-woa",
-      "ids": {
-        "rawg_id": 452645,
-        "steam_appid": 1659040,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "HITMAN World of Assassination",
-      "year": 2021,
-      "by": "IO Interactive",
-      "fmt": "Game",
-      "rating": 8.3,
-      "vibe": "A bald assassin in a suit, and a whole city of ways to make a death look like an accident.",
-      "moods": [
-        "dark_comedy",
-        "slow_crime",
-        "dark_addictive"
-      ],
-      "m": {
-        "v": 7,
-        "l": 4,
-        "b": 1,
-        "g": 4,
-        "s": 1
-      },
-      "tw": [
-        "Violence",
-        "Assassination"
-      ],
-      "rel": [],
-      "tags": [],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "south-park-sot",
-      "ids": {
-        "rawg_id": 3757,
-        "steam_appid": 213670,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "South Park: The Stick of Truth",
-      "year": 2014,
-      "by": "Obsidian Entertainment",
-      "fmt": "Game",
-      "rating": 8.4,
-      "vibe": "The new kid in South Park joins the local kids' fantasy role-playing war, and it escalates horribly.",
-      "moods": [
-        "raunchy",
-        "dark_comedy",
-        "bold"
-      ],
-      "m": {
-        "v": 5,
-        "l": 10,
-        "b": 8,
-        "g": 4,
-        "s": 6
-      },
-      "tw": [
-        "Crude humour",
-        "Nudity",
-        "Offensive themes"
-      ],
-      "rel": [],
-      "tags": [
-        "satire"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "south-park-tfbw",
-      "ids": {
-        "rawg_id": 29,
-        "steam_appid": 488790,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "South Park: The Fractured But Whole",
-      "year": 2017,
-      "by": "Ubisoft San Francisco",
-      "fmt": "Game",
-      "rating": 8.0,
-      "vibe": "The South Park kids become superheroes to find a lost cat, and uncover a city-wide conspiracy.",
-      "moods": [
-        "raunchy",
-        "dark_comedy",
-        "bold"
-      ],
-      "m": {
-        "v": 5,
-        "l": 10,
-        "b": 8,
-        "g": 4,
-        "s": 6
-      },
-      "tw": [
-        "Crude humour",
-        "Offensive themes"
-      ],
-      "rel": [],
-      "tags": [
-        "satire"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "postal-2",
-      "ids": {
-        "rawg_id": 11686,
-        "steam_appid": 223470,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "POSTAL 2",
-      "year": 2003,
-      "by": "Running With Scissors",
-      "fmt": "Game",
-      "rating": 5.9,
-      "vibe": "Run errands for a week in a small Arizona town. How peacefully is up to you.",
-      "moods": [
-        "raunchy",
-        "dark_comedy",
-        "gore",
-        "bold"
-      ],
-      "m": {
-        "v": 9,
-        "l": 10,
-        "b": 5,
-        "g": 9,
-        "s": 3
-      },
-      "tw": [
-        "Extreme violence",
-        "Offensive humour"
-      ],
-      "rel": [],
-      "tags": [
-        "satire"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "saints-row-iv",
-      "ids": {
-        "rawg_id": 3931,
-        "steam_appid": 206420,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "Saints Row IV",
-      "year": 2013,
-      "by": "Volition",
-      "fmt": "Game",
-      "rating": 8.6,
-      "vibe": "The leader of a street gang becomes President of the United States, just in time for an alien invasion.",
-      "moods": [
-        "raunchy",
-        "dark_comedy",
-        "bold"
-      ],
-      "m": {
-        "v": 7,
-        "l": 9,
-        "b": 6,
-        "g": 5,
-        "s": 5
-      },
-      "tw": [
-        "Sexual humour",
-        "Violence"
-      ],
-      "rel": [],
-      "tags": [
-        "satire"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "borderlands-2",
-      "ids": {
-        "rawg_id": 802,
-        "steam_appid": 49520,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "Borderlands 2",
-      "year": 2012,
-      "by": "Gearbox Software",
-      "fmt": "Game",
-      "rating": 8.9,
-      "vibe": "Treasure hunters on a lawless planet go after a smiling corporate tyrant called Handsome Jack.",
-      "moods": [
-        "dark_comedy",
-        "gore",
-        "dark_addictive"
-      ],
-      "m": {
-        "v": 8,
-        "l": 8,
-        "b": 3,
-        "g": 8,
-        "s": 2
-      },
-      "tw": [
-        "Gore",
-        "Violence"
-      ],
-      "rel": [],
-      "tags": [],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "cult-of-the-lamb",
-      "ids": {
-        "rawg_id": 650605,
-        "steam_appid": 1313140,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Cult of the Lamb",
-      "year": 2022,
-      "by": "Massive Monster",
-      "fmt": "Game",
-      "rating": 8.2,
-      "vibe": "A possessed lamb builds a cult of adorable woodland followers to bring down the bishops of the old faith.",
-      "moods": [
-        "dark_comedy",
-        "dark_fantasy"
-      ],
-      "m": {
-        "v": 5,
-        "l": 2,
-        "b": 1,
-        "g": 5,
-        "s": 1
-      },
-      "tw": [
-        "Cult themes",
-        "Sacrifice"
-      ],
-      "rel": [],
-      "tags": [
-        "folk-horror"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "gta-v",
-      "ids": {
-        "rawg_id": 3498,
-        "steam_appid": 3240220,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "Grand Theft Auto V",
-      "year": 2013,
-      "by": "Rockstar North",
-      "fmt": "Game",
-      "rating": 9.2,
-      "vibe": "Three very different criminals in Los Santos pull off heists that keep getting bigger.",
-      "moods": [
-        "raunchy",
-        "dark_comedy",
-        "dark_addictive",
-        "bold",
-        "slow_crime"
-      ],
-      "m": {
-        "v": 9,
-        "l": 10,
-        "b": 8,
-        "g": 7,
-        "s": 7
-      },
-      "tw": [
-        "Violence",
-        "Torture",
-        "Sexual content",
-        "Drug use"
-      ],
-      "rel": [],
-      "tags": [
-        "gangster",
-        "heist",
-        "satire"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "leisure-suit-larry",
-      "ids": {
-        "rawg_id": 60884,
-        "fame": "gem"
-      },
-      "w": "game",
-      "title": "Leisure Suit Larry - Wet Dreams Don't Dry",
-      "year": 2018,
-      "by": "Assemble Entertainment",
-      "fmt": "Game",
-      "rating": 7.2,
-      "vibe": "A 1980s lounge lizard wakes up in the age of dating apps, and tries to score.",
-      "moods": [
-        "raunchy"
-      ],
-      "m": {
-        "v": 1,
-        "l": 6,
-        "b": 7,
-        "g": 1,
-        "s": 6
-      },
-      "tw": [
-        "Sexual humour",
-        "Nudity"
-      ],
-      "rel": [],
-      "tags": [
-        "satire"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "duke-nukem-3d",
-      "ids": {
-        "rawg_id": 1105,
-        "steam_appid": 434050,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Duke Nukem 3D: 20th Anniversary World Tour",
-      "year": 2016,
-      "by": "Gearbox Software",
-      "fmt": "Game",
-      "rating": 7.2,
-      "vibe": "An action hero with a one-liner for everything fights aliens across Los Angeles strip clubs and beyond.",
-      "moods": [
-        "raunchy",
-        "gore",
-        "bold"
-      ],
-      "m": {
-        "v": 8,
-        "l": 7,
-        "b": 6,
-        "g": 8,
-        "s": 5
-      },
-      "tw": [
-        "Violence",
-        "Nudity"
-      ],
-      "rel": [],
-      "tags": [
-        "creature"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "lollipop-chainsaw",
-      "ids": {
-        "rawg_id": 813540,
-        "steam_appid": 2658450,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Lollipop Chainsaw RePOP",
-      "year": 2024,
-      "by": "Dragami Games",
-      "fmt": "Game",
-      "rating": 7.2,
-      "vibe": "A cheerleader with a chainsaw saves her school from zombies, carrying her boyfriend's head on her belt.",
-      "moods": [
-        "raunchy",
-        "gore",
-        "dark_comedy"
-      ],
-      "m": {
-        "v": 7,
-        "l": 6,
-        "b": 6,
-        "g": 7,
-        "s": 5
-      },
-      "tw": [
-        "Gore",
-        "Sexual humour"
-      ],
-      "rel": [],
-      "tags": [
-        "zombie"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "shadows-of-the-damned",
-      "ids": {
-        "rawg_id": 978863,
-        "steam_appid": 2535440,
-        "fame": "gem"
-      },
-      "w": "game",
-      "title": "Shadows of the Damned: Hella Remastered",
-      "year": 2024,
-      "by": "Grasshopper Manufacture",
-      "fmt": "Game",
-      "rating": 8.0,
-      "vibe": "A demon hunter goes to hell to rescue his girlfriend, with a talking skull for a gun.",
-      "moods": [
-        "raunchy",
-        "horror",
-        "dark_comedy",
-        "bold"
-      ],
-      "m": {
-        "v": 8,
-        "l": 9,
-        "b": 6,
-        "g": 8,
-        "s": 5
-      },
-      "tw": [
-        "Gore",
-        "Sexual humour",
-        "Body horror"
-      ],
-      "rel": [],
-      "tags": [
-        "supernatural"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "catherine-full-body",
-      "ids": {
-        "rawg_id": 244694,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Catherine: Full Body",
-      "year": 2019,
-      "by": "SEGA",
-      "fmt": "Game",
-      "rating": 8.0,
-      "vibe": "A man torn between his steady girlfriend and a seductive stranger has nightmares where falling means dying.",
-      "moods": [
-        "dark_romance",
-        "psych",
-        "raunchy"
-      ],
-      "m": {
-        "v": 3,
-        "l": 5,
-        "b": 6,
-        "g": 3,
-        "s": 6
-      },
-      "tw": [
-        "Sexual themes",
-        "Nightmares",
-        "Infidelity"
-      ],
-      "rel": [],
-      "tags": [
-        "romance"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "mafia-de",
-      "ids": {
-        "rawg_id": 442854,
-        "steam_appid": 1030840,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Mafia: Definitive Edition",
-      "year": 2020,
-      "by": "Hangar 13",
-      "fmt": "Game",
-      "rating": 7.8,
-      "vibe": "1930s Lost Heaven: a taxi driver does one favour for the mob, and never drives a cab again.",
-      "moods": [
-        "slow_crime",
-        "dark_addictive"
-      ],
-      "m": {
-        "v": 8,
-        "l": 8,
-        "b": 2,
-        "g": 6,
-        "s": 2
-      },
-      "tw": [
-        "Gun violence"
-      ],
-      "rel": [],
-      "tags": [
-        "gangster"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "la-noire",
-      "ids": {
-        "rawg_id": 4514,
-        "steam_appid": 110800,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "L.A. Noire",
-      "year": 2011,
-      "by": "Team Bondi",
-      "fmt": "Game",
-      "rating": 8.3,
-      "vibe": "1947 Los Angeles: a war-hero detective works his way up the LAPD, one case at a time.",
-      "moods": [
-        "slow_crime",
-        "twists"
-      ],
-      "m": {
-        "v": 6,
-        "l": 5,
-        "b": 3,
-        "g": 6,
-        "s": 2
-      },
-      "tw": [
-        "Murder",
-        "Crime-scene gore"
-      ],
-      "rel": [],
-      "tags": [
-        "police"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "sleeping-dogs",
-      "ids": {
-        "rawg_id": 16112,
-        "steam_appid": 307690,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Sleeping Dogs: Definitive Edition",
-      "year": 2014,
-      "by": "United Front Games",
-      "fmt": "Game",
-      "rating": 7.6,
-      "vibe": "An undercover cop goes inside a Hong Kong triad, and starts to enjoy it.",
-      "moods": [
-        "slow_crime",
-        "bold"
-      ],
-      "m": {
-        "v": 8,
-        "l": 9,
-        "b": 3,
-        "g": 7,
-        "s": 3
-      },
-      "tw": [
-        "Violence",
-        "Torture"
-      ],
-      "rel": [],
-      "tags": [
-        "gangster",
-        "police"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "yakuza-0",
-      "ids": {
-        "rawg_id": 492,
-        "steam_appid": 638970,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Yakuza 0",
-      "year": 2015,
-      "by": "SEGA",
-      "fmt": "Game",
-      "rating": 8.5,
-      "vibe": "Tokyo and Osaka, 1988: two young yakuza fight over a tiny empty lot, between karaoke and disco.",
-      "moods": [
-        "slow_crime",
-        "dark_comedy",
-        "raunchy"
-      ],
-      "m": {
-        "v": 7,
-        "l": 6,
-        "b": 5,
-        "g": 5,
-        "s": 4
-      },
-      "tw": [
-        "Violence",
-        "Sexual humour"
-      ],
-      "rel": [],
-      "tags": [
-        "gangster"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "wolf-among-us",
-      "ids": {
-        "rawg_id": 1682,
-        "steam_appid": 250320,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "The Wolf Among Us",
-      "year": 2013,
-      "by": "Telltale Games",
-      "fmt": "Game",
-      "rating": 8.2,
-      "vibe": "The Big Bad Wolf is sheriff of a secret fairytale neighbourhood in New York, and someone is killing its women.",
-      "moods": [
-        "slow_crime",
-        "dark_fantasy"
-      ],
-      "m": {
-        "v": 7,
-        "l": 8,
-        "b": 4,
-        "g": 6,
-        "s": 3
-      },
-      "tw": [
-        "Murder",
-        "Sexual content"
-      ],
-      "rel": [],
-      "tags": [
-        "police"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "doki-doki",
-      "ids": {
-        "rawg_id": 46956,
-        "steam_appid": 698780,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Doki Doki Literature Club!",
-      "year": 2017,
-      "by": "Team Salvato",
-      "fmt": "Game",
-      "rating": 7.8,
-      "vibe": "Join your high school literature club, write poems, and get to know the four girls in it.",
-      "moods": [
-        "dark_romance",
-        "horror",
-        "twists"
-      ],
-      "m": {
-        "v": 4,
-        "l": 3,
-        "b": 1,
-        "g": 5,
-        "s": 1
-      },
-      "tw": [
-        "Suicide",
-        "Self-harm",
-        "Depression"
-      ],
-      "rel": [],
-      "tags": [],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "slay-the-princess",
-      "ids": {
-        "rawg_id": 945034,
-        "steam_appid": 1989270,
-        "fame": "gem"
-      },
-      "w": "game",
-      "title": "Slay the Princess",
-      "year": 2023,
-      "by": "Black Tabby Games",
-      "fmt": "Game",
-      "rating": 8.7,
-      "vibe": "A path in the woods leads to a cabin, and in its basement is a princess you must kill.",
-      "moods": [
-        "dark_romance",
-        "horror",
-        "twists"
-      ],
-      "m": {
-        "v": 6,
-        "l": 4,
-        "b": 2,
-        "g": 6,
-        "s": 1
-      },
-      "tw": [
-        "Death",
-        "Body horror"
-      ],
-      "rel": [],
-      "tags": [],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "saya-no-uta",
-      "ids": {
-        "rawg_id": 722684,
-        "steam_appid": 702050,
-        "fame": "gem"
-      },
-      "w": "game",
-      "title": "The Song of Saya",
-      "year": 2013,
-      "by": "Nitroplus",
-      "fmt": "Game",
-      "rating": 8.4,
-      "vibe": "After a car crash, a medical student sees the world as rotting flesh, except for one girl.",
-      "moods": [
-        "dark_romance",
-        "horror",
-        "bold"
-      ],
-      "m": {
-        "v": 8,
-        "l": 4,
-        "b": 9,
-        "g": 9,
-        "s": 9
-      },
-      "tw": [
-        "Explicit sex",
-        "Gore",
-        "Sexual violence"
-      ],
-      "rel": [],
-      "tags": [
-        "body-horror",
-        "cosmic"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "vampyr",
-      "ids": {
-        "rawg_id": 28110,
-        "steam_appid": 427290,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Vampyr",
-      "year": 2018,
-      "by": "DONTNOD Entertainment",
-      "fmt": "Game",
-      "rating": 7.0,
-      "vibe": "London, 1918: a doctor wakes up a vampire in the middle of the Spanish flu, and must choose who he feeds on.",
-      "moods": [
-        "dark_fantasy",
-        "dark_romance"
-      ],
-      "m": {
-        "v": 7,
-        "l": 4,
-        "b": 2,
-        "g": 6,
-        "s": 2
-      },
-      "tw": [
-        "Blood",
-        "Pandemic"
-      ],
-      "rel": [],
-      "tags": [
-        "vampire"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "life-is-strange",
-      "ids": {
-        "rawg_id": 3439,
-        "steam_appid": 319630,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "Life is Strange",
-      "year": 2015,
-      "by": "DONTNOD Entertainment",
-      "fmt": "Game",
-      "rating": 8.3,
-      "vibe": "A photography student finds she can rewind time, just as her best friend comes back into her life.",
-      "moods": [
-        "psych",
-        "dark_romance",
-        "twists"
-      ],
-      "m": {
-        "v": 4,
-        "l": 5,
-        "b": 2,
-        "g": 3,
-        "s": 2
-      },
-      "tw": [
-        "Suicide",
-        "Sexual exploitation",
-        "Drugging"
-      ],
-      "rel": [],
-      "tags": [
-        "time-travel",
-        "romance"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "dragon-age-origins",
-      "ids": {
-        "rawg_id": 4639,
-        "steam_appid": 47810,
-        "fame": "famous"
-      },
-      "w": "game",
-      "title": "Dragon Age: Origins",
-      "year": 2009,
-      "by": "BioWare",
-      "fmt": "Game",
-      "rating": 9.1,
-      "vibe": "A newly recruited Grey Warden must unite a divided kingdom before a demonic horde overruns it.",
-      "moods": [
-        "dark_fantasy",
-        "dark_romance"
-      ],
-      "m": {
-        "v": 7,
-        "l": 5,
-        "b": 5,
-        "g": 6,
-        "s": 5
-      },
-      "tw": [
-        "Violence",
-        "Sexual content"
-      ],
-      "rel": [],
-      "tags": [
-        "war"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "ladykiller-in-a-bind",
-      "ids": {
-        "rawg_id": 14176,
-        "steam_appid": 560000,
-        "fame": "gem"
-      },
-      "w": "game",
-      "title": "Ladykiller in a Bind",
-      "year": 2017,
-      "by": "Love Conquers All Games",
-      "fmt": "Game",
-      "rating": 7.3,
-      "vibe": "Forced to pose as her twin brother on a week-long cruise, a woman gets entangled with his rivals.",
-      "moods": [
-        "dark_romance",
-        "raunchy",
-        "bold"
-      ],
-      "m": {
-        "v": 1,
-        "l": 6,
-        "b": 10,
-        "g": 1,
-        "s": 10
-      },
-      "tw": [
-        "Explicit sex",
-        "Non-consent themes"
-      ],
-      "rel": [],
-      "tags": [
-        "romance"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "blasphemous",
-      "ids": {
-        "rawg_id": 258322,
-        "steam_appid": 774361,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Blasphemous",
-      "year": 2019,
-      "by": "The Game Kitchen",
-      "fmt": "Game",
-      "rating": 7.8,
-      "vibe": "A silent penitent with a sword fights through a land cursed by a twisted, sorrowful religion.",
-      "moods": [
-        "dark_fantasy",
-        "gore"
-      ],
-      "m": {
-        "v": 8,
-        "l": 2,
-        "b": 2,
-        "g": 9,
-        "s": 1
-      },
-      "tw": [
-        "Gore",
-        "Religious imagery",
-        "Self-flagellation"
-      ],
-      "rel": [],
-      "tags": [],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "monster-prom",
-      "ids": {
-        "rawg_id": 60658,
-        "steam_appid": 743450,
-        "fame": "known"
-      },
-      "w": "game",
-      "title": "Monster Prom",
-      "year": 2018,
-      "by": "Beautiful Glitch",
-      "fmt": "Game",
-      "rating": 7.3,
-      "vibe": "Three weeks to find a date for the monster high school prom, and most of your classmates are trouble.",
-      "moods": [
-        "raunchy",
-        "dark_comedy"
-      ],
-      "m": {
-        "v": 2,
-        "l": 7,
-        "b": 6,
-        "g": 2,
-        "s": 5
-      },
-      "tw": [
-        "Sexual humour"
-      ],
-      "rel": [],
-      "tags": [
-        "romance"
-      ],
-      "where": {
-        "*": [
-          {
-            "p": "Steam",
-            "t": "buy"
-          }
-        ]
-      }
     }
   ]
 }

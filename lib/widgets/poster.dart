@@ -80,11 +80,7 @@ class Poster extends StatelessWidget {
                   ? generated
                   : Stack(
                       fit: StackFit.expand,
-                      children: [
-                        image,
-                        if (work.world == World.game) shade,
-                        _overlay(t, withTitle: work.world == World.game),
-                      ],
+                      children: [image, _overlay(t, withTitle: false)],
                     ),
             ),
     );

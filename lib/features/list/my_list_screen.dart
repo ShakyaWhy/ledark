@@ -5,6 +5,7 @@ import '../../core/models.dart';
 import '../../core/theme.dart';
 import '../../widgets/bits.dart';
 import '../search/search_screen.dart' show WorkRow;
+import '../deck/taste_dna.dart';
 
 /// One list for all four worlds.
 class MyListScreen extends StatefulWidget {
@@ -31,7 +32,16 @@ class _MyListScreenState extends State<MyListScreen> {
     int count(ListStatus st) => s.list.values.where((v) => v == st).length;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('My List')),
+      appBar: AppBar(
+        title: const Text('My List'),
+        actions: [
+          TextButton.icon(
+            onPressed: () => TasteDnaScreen.open(context),
+            icon: const Icon(Icons.fingerprint_rounded, size: 18),
+            label: const Text('Your dark DNA'),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(

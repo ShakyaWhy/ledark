@@ -15,7 +15,7 @@ class AppState extends ChangeNotifier {
   }
 
   final SharedPreferences _prefs;
-  final Catalog catalog;
+  Catalog catalog;
 
   // Onboarding and safety
   bool ageVerified = false;
@@ -27,6 +27,9 @@ class AppState extends ChangeNotifier {
   Map<Bar, int> comfort = {for (final b in Bar.values) b: 10};
   bool triggersOn = true;
   bool hideMature = false;
+
+  /// Prefer little-known, highly rated titles over the famous ones.
+  bool gemsFirst = true;
   String? _pinHash;
   String? _pinSalt;
 
@@ -53,12 +56,16 @@ class AppState extends ChangeNotifier {
     onboarded = p.getBool('onboarded') ?? false;
     country = Country.fromCode(p.getString('country') ?? 'US');
     services = (p.getStringList('services') ?? const []).toSet();
-    moods = {for (final id in p.getStringList('moods') ?? const <String>[]) ?Mood.tryId(id)};
+    moods = {
+      for (final id in p.getStringList('moods') ?? const <String>[])
+        ?Mood.tryId(id),
+    };
     for (final b in Bar.values) {
       comfort[b] = p.getInt('comfort_${b.key}') ?? 10;
     }
     triggersOn = p.getBool('triggersOn') ?? true;
     hideMature = p.getBool('hideMature') ?? false;
+    gemsFirst = p.getBool('gemsFirst') ?? true;
     _pinHash = p.getString('pinHash');
     _pinSalt = p.getString('pinSalt');
     locked = pinEnabled;
@@ -67,7 +74,8 @@ class AppState extends ChangeNotifier {
       final m = jsonDecode(rawList) as Map<String, dynamic>;
       list = {
         for (final e in m.entries)
-          if (catalog.byId(e.key) != null) e.key: ListStatus.fromId(e.value as String),
+          if (catalog.byId(e.key) != null)
+            e.key: ListStatus.fromId(e.value as String),
       };
     }
   }
@@ -83,12 +91,33 @@ class AppState extends ChangeNotifier {
     return true;
   }
 
-  List<Work> worksIn(World world, {Mood? mood}) => catalog.works
-      .where((w) => w.world == world && visible(w) && (mood == null || w.moods.contains(mood)))
-      .toList()
-    ..sort((a, b) => b.rating.compareTo(a.rating));
+  /// [format]: 'Series' or 'Movie' to narrow TV & Movies; null for all.
+  List<Work> worksIn(World world, {Mood? mood, String? format}) =>
+      catalog.works
+          .where(
+            (w) =>
+                w.world == world &&
+                visible(w) &&
+                (mood == null || w.moods.contains(mood)) &&
+                (format == null ||
+                    (format == 'Movie' ? w.isMovie : !w.isMovie)),
+          )
+          .toList()
+        ..sort((a, b) {
+          if (gemsFirst && a.isGem != b.isGem) return a.isGem ? -1 : 1;
+          return (b.details?.score ?? b.score10).compareTo(
+            a.details?.score ?? a.score10,
+          );
+        });
 
-  Map<World, Work> get tonight => catalog.picks(moods, visible, shuffleSeed);
+  Map<World, Work> get tonight =>
+      catalog.picks(moods, visible, shuffleSeed, gemsFirst: gemsFirst);
+
+  Future<void> setGemsFirst(bool v) async {
+    gemsFirst = v;
+    await _prefs.setBool('gemsFirst', v);
+    notifyListeners();
+  }
 
   void shuffle() {
     shuffleSeed = Random().nextInt(1 << 30);
@@ -102,7 +131,10 @@ class AppState extends ChangeNotifier {
   Future<bool> submitBirthDate(DateTime dob, {DateTime? now}) async {
     final today = now ?? DateTime.now();
     var age = today.year - dob.year;
-    if (today.month < dob.month || (today.month == dob.month && today.day < dob.day)) age--;
+    if (today.month < dob.month ||
+        (today.month == dob.month && today.day < dob.day)) {
+      age--;
+    }
     if (age >= 18) {
       ageVerified = true;
       await _prefs.setBool('ageVerified', true);
@@ -167,7 +199,8 @@ class AppState extends ChangeNotifier {
 
   // ---- PIN --------------------------------------------------------------
 
-  String _hash(String pin, String salt) => sha256.convert(utf8.encode('$salt:$pin')).toString();
+  String _hash(String pin, String salt) =>
+      sha256.convert(utf8.encode('$salt:$pin')).toString();
 
   Future<void> setPin(String pin) async {
     final rnd = Random.secure();
@@ -209,7 +242,20 @@ class AppState extends ChangeNotifier {
     } else {
       list[w.id] = s;
     }
-    await _prefs.setString('myList', jsonEncode({for (final e in list.entries) e.key: e.value.id}));
+    await _prefs.setString(
+      'myList',
+      jsonEncode({for (final e in list.entries) e.key: e.value.id}),
+    );
+    notifyListeners();
+  }
+
+  // ---- Catalogue ------------------------------------------------------
+
+  /// Swaps in a newer catalogue downloaded in the background.
+  void replaceCatalog(Catalog fresh) {
+    catalog = fresh;
+    // Drop list entries for titles that were unpublished.
+    list.removeWhere((id, _) => fresh.byId(id) == null);
     notifyListeners();
   }
 
@@ -231,7 +277,7 @@ class AppState extends ChangeNotifier {
 /// Makes [AppState] available below it and rebuilds dependents on change.
 class AppScope extends InheritedNotifier<AppState> {
   const AppScope({super.key, required AppState state, required super.child})
-      : super(notifier: state);
+    : super(notifier: state);
 
   static AppState of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;

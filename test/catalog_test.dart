@@ -5,13 +5,16 @@ import 'package:ledark/core/app_state.dart';
 import 'package:ledark/core/catalog.dart';
 import 'package:ledark/core/links.dart';
 import 'package:ledark/core/models.dart';
+import 'package:ledark/core/query.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   late Catalog catalog;
 
   setUpAll(() {
-    catalog = Catalog.parse(File('assets/data/catalog.json').readAsStringSync());
+    catalog = Catalog.parse(
+      File('assets/data/catalog.json').readAsStringSync(),
+    );
   });
 
   Future<AppState> freshState([Map<String, Object> values = const {}]) async {
@@ -20,12 +23,15 @@ void main() {
   }
 
   group('seed catalogue', () {
-    test('has the plan.md seed list across all four worlds', () {
-      final count = {for (final w in World.values) w: catalog.works.where((x) => x.world == w).length};
-      expect(count[World.tv], 15);
-      expect(count[World.manga], 12);
-      expect(count[World.book], 12);
-      expect(count[World.game], 12);
+    test('has the seed list plus hidden-gem movies and series', () {
+      final count = {
+        for (final w in World.values)
+          w: catalog.works.where((x) => x.world == w).length,
+      };
+      expect(count[World.tv], 108);
+      expect(count[World.manga], 57);
+      expect(count[World.book], 60);
+      expect(count[World.game], 54);
     });
 
     test('ids are unique and every related id exists', () {
@@ -43,7 +49,11 @@ void main() {
         expect(w.moods, isNotEmpty, reason: w.id);
         expect(w.vibe.length, inInclusiveRange(20, 120), reason: w.id);
         for (final b in Bar.values) {
-          expect(w.level(b), inInclusiveRange(1, 10), reason: '${w.id} ${b.key}');
+          expect(
+            w.level(b),
+            inInclusiveRange(1, 10),
+            reason: '${w.id} ${b.key}',
+          );
         }
       }
     });
@@ -51,7 +61,10 @@ void main() {
     test('Mirzapur is geo-filtered out of the UAE but streams in India', () {
       final m = catalog.byId('mirzapur')!;
       expect(m.offersIn(Country.uae), isEmpty);
-      expect(m.offersIn(Country.india).map((o) => o.provider), contains('Prime Video'));
+      expect(
+        m.offersIn(Country.india).map((o) => o.provider),
+        contains('Prime Video'),
+      );
     });
 
     test('every provider gets an https link', () {
@@ -70,11 +83,17 @@ void main() {
 
     test('18 today passes, one day short is blocked', () async {
       final ok = await freshState();
-      expect(await ok.submitBirthDate(DateTime(2008, 12, 8), now: today), isTrue);
+      expect(
+        await ok.submitBirthDate(DateTime(2008, 12, 8), now: today),
+        isTrue,
+      );
       expect(ok.ageVerified, isTrue);
 
       final young = await freshState();
-      expect(await young.submitBirthDate(DateTime(2008, 12, 9), now: today), isFalse);
+      expect(
+        await young.submitBirthDate(DateTime(2008, 12, 9), now: today),
+        isFalse,
+      );
       expect(young.ageBlocked, isTrue);
       expect(young.ageVerified, isFalse);
     });
@@ -137,7 +156,10 @@ void main() {
       expect(s.checkPin('0000'), isFalse);
 
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getKeys().any((k) => prefs.get(k).toString().contains('4821')), isFalse);
+      expect(
+        prefs.getKeys().any((k) => prefs.get(k).toString().contains('4821')),
+        isFalse,
+      );
 
       final again = AppState(prefs, catalog);
       expect(again.locked, isTrue);
@@ -152,7 +174,10 @@ void main() {
       await s.setStatus(catalog.byId('berserk')!, null);
 
       final again = AppState(await SharedPreferences.getInstance(), catalog);
-      expect(again.list, {'dark': ListStatus.active, 'elden-ring': ListStatus.done});
+      expect(again.list, {
+        'dark': ListStatus.active,
+        'elden-ring': ListStatus.done,
+      });
     });
 
     test('reset keeps the age check but clears the rest', () async {
@@ -164,6 +189,113 @@ void main() {
       expect(s.onboarded, isFalse);
       expect(s.pinEnabled, isFalse);
       expect(s.list, isEmpty);
+    });
+  });
+
+  group('remote catalogue format', () {
+    test('parses synced details, direct links and prices without presets', () {
+      final c = Catalog.parse('''
+        {"version": 1765180800, "titles": [{
+          "id": "elden-ring", "w": "game", "title": "Elden Ring", "year": 2022, "by": "FromSoftware",
+          "fmt": "Game", "rating": 9.6, "vibe": "A shattered kingdom and gods that hit very hard.",
+          "moods": ["dark_fantasy"], "m": {"v": 8, "l": 2, "b": 2, "g": 8, "s": 1},
+          "where": {"IN": [{"p": "Steam", "t": "buy", "url": "https://store.steampowered.com/app/1245620/", "price": "₹ 3,599"}]},
+          "details": {"source": "rawg", "poster": "https://media.rawg.io/x.jpg", "genres": ["Action", "RPG"],
+                      "people": ["FromSoftware"], "score": 9.4, "status": "Released 2022-02-25",
+                      "extra": {"platforms": ["PC", "PlayStation 5"]}}
+        }]}
+      ''');
+      final w = c.byId('elden-ring')!;
+      expect(c.version, 1765180800);
+      final steam = w.offersIn(Country.india).single;
+      expect(steam.price, '₹ 3,599');
+      expect(steam.url, startsWith('https://store.steampowered.com/'));
+      expect(w.offersIn(Country.us), isEmpty);
+      expect(w.details!.sourceLabel, 'RAWG');
+      expect(w.details!.score, 9.4);
+      expect(w.details!.extra['platforms'], contains('PC'));
+    });
+
+    test('an empty catalogue is rejected so the app keeps its old one', () {
+      expect(
+        () => Catalog.parse('{"version": 5, "titles": []}'),
+        throwsFormatException,
+      );
+    });
+  });
+
+  group('hidden gems', () {
+    test('movies are in the TV & Movies world and can be filtered', () async {
+      final s = await freshState();
+      final movies = s.worksIn(World.tv, format: 'Movie');
+      expect(movies.length, 61);
+      expect(movies.every((w) => w.isMovie), isTrue);
+      expect(
+        s.worksIn(World.tv, format: 'Series').any((w) => w.isMovie),
+        isFalse,
+      );
+    });
+
+    test('a hand-set fame label is used until the backend sends one', () {
+      // TV & movies: no hand-set labels; fame comes from TMDB vote counts only.
+      expect(
+        catalog.works
+            .where((w) => w.world == World.tv)
+            .every((w) => w.curatedFame == Fame.unknown),
+        isTrue,
+      );
+      expect(catalog.byId('last-house-needless')!.isGem, isTrue);
+    });
+  });
+
+  group('typed search', () {
+    Future<List<Work>> search(String q) async {
+      final s = await freshState();
+      return Query.parse(q).run(catalog.works.where(s.visible));
+    }
+
+    test('every mood has at least 10 titles in every world', () {
+      for (final m in Mood.values) {
+        for (final w in World.values) {
+          final n = catalog.works
+              .where((x) => x.world == w && x.moods.contains(m))
+              .length;
+          expect(n, greaterThanOrEqualTo(10), reason: '${m.id} in ${w.id}');
+        }
+      }
+    });
+
+    test(
+      '"raunchy and dark comedies" puts titles that are both first',
+      () async {
+        final q = Query.parse('raunchy and dark comedies');
+        expect(q.understood, containsAll(['Raunchy', 'Dark comedy']));
+        final r = await search('raunchy and dark comedies');
+        expect(r.length, greaterThan(20));
+        final top = r.take(5);
+        expect(
+          top.every(
+            (w) =>
+                w.moods.contains(Mood.raunchy) &&
+                w.moods.contains(Mood.darkComedy),
+          ),
+          isTrue,
+        );
+      },
+    );
+
+    test('"dark horror slasher" leads with slashers', () async {
+      final r = await search('dark horror slasher');
+      expect(r.take(8).every((w) => w.tags.contains('slasher')), isTrue);
+    });
+
+    test('world, format and gem filters', () async {
+      expect(
+        (await search('horror manga')).every((w) => w.world == World.manga),
+        isTrue,
+      );
+      expect((await search('raunchy movies')).every((w) => w.isMovie), isTrue);
+      expect(Query.parse('show me horror').filters.format, isNull);
     });
   });
 }

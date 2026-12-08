@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/app_state.dart';
 import '../core/models.dart';
 import '../core/theme.dart';
 
@@ -10,18 +11,35 @@ class Wordmark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text.rich(
-      TextSpan(children: [
-        TextSpan(text: 'Le', style: TextStyle(color: Palette.muted, fontWeight: FontWeight.w300)),
-        const TextSpan(text: 'Dark', style: TextStyle(color: Palette.text, fontWeight: FontWeight.w900)),
-        const TextSpan(text: '.', style: TextStyle(color: Palette.blood, fontWeight: FontWeight.w900)),
-      ]),
+      TextSpan(
+        children: [
+          TextSpan(
+            text: 'Le',
+            style: TextStyle(color: Palette.muted, fontWeight: FontWeight.w300),
+          ),
+          const TextSpan(
+            text: 'Dark',
+            style: TextStyle(color: Palette.text, fontWeight: FontWeight.w900),
+          ),
+          const TextSpan(
+            text: '.',
+            style: TextStyle(color: Palette.blood, fontWeight: FontWeight.w900),
+          ),
+        ],
+      ),
       style: TextStyle(fontSize: size, letterSpacing: -1.0, height: 1),
     );
   }
 }
 
 class MoodChip extends StatelessWidget {
-  const MoodChip(this.mood, {super.key, this.selected = false, this.onTap, this.dense = false});
+  const MoodChip(
+    this.mood, {
+    super.key,
+    this.selected = false,
+    this.onTap,
+    this.dense = false,
+  });
   final Mood mood;
   final bool selected;
   final VoidCallback? onTap;
@@ -31,11 +49,19 @@ class MoodChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final chip = AnimatedContainer(
       duration: const Duration(milliseconds: 180),
-      padding: EdgeInsets.symmetric(horizontal: dense ? 10 : 14, vertical: dense ? 6 : 10),
+      padding: EdgeInsets.symmetric(
+        horizontal: dense ? 10 : 14,
+        vertical: dense ? 6 : 10,
+      ),
       decoration: BoxDecoration(
-        color: selected ? Palette.blood.withValues(alpha: 0.16) : Palette.surface,
+        color: selected
+            ? Palette.blood.withValues(alpha: 0.16)
+            : Palette.surface,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: selected ? Palette.blood : Palette.line, width: selected ? 1.4 : 1),
+        border: Border.all(
+          color: selected ? Palette.blood : Palette.line,
+          width: selected ? 1.4 : 1,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -57,7 +83,11 @@ class MoodChip extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      child: GestureDetector(onTap: onTap, behavior: HitTestBehavior.opaque, child: chip),
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: chip,
+      ),
     );
   }
 }
@@ -81,7 +111,13 @@ class MaturityBars extends StatelessWidget {
                 children: [
                   SizedBox(
                     width: 96,
-                    child: Text(b.label, style: const TextStyle(color: Palette.muted, fontWeight: FontWeight.w600)),
+                    child: Text(
+                      b.label,
+                      style: const TextStyle(
+                        color: Palette.muted,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                   Expanded(child: _Segments(work.level(b))),
                   SizedBox(
@@ -89,7 +125,10 @@ class MaturityBars extends StatelessWidget {
                     child: Text(
                       '${work.level(b)}',
                       textAlign: TextAlign.right,
-                      style: TextStyle(fontWeight: FontWeight.w900, color: Palette.level(work.level(b))),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w900,
+                        color: Palette.level(work.level(b)),
+                      ),
                     ),
                   ),
                 ],
@@ -142,7 +181,12 @@ class HeatPill extends StatelessWidget {
       ),
       child: Text(
         'HEAT ${work.peak}',
-        style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w900, letterSpacing: 1, color: c),
+        style: TextStyle(
+          fontSize: 10.5,
+          fontWeight: FontWeight.w900,
+          letterSpacing: 1,
+          color: c,
+        ),
       ),
     );
   }
@@ -162,7 +206,8 @@ class SectionLabel extends StatelessWidget {
           Expanded(
             child: Text(
               text.toUpperCase(),
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Palette.muted),
+              style: Theme.of(context).textTheme.labelSmall
+                  ?.copyWith(color: Palette.muted),
             ),
           ),
           ?trailing,
@@ -173,7 +218,13 @@ class SectionLabel extends StatelessWidget {
 }
 
 class EmptyNote extends StatelessWidget {
-  const EmptyNote({super.key, required this.icon, required this.title, required this.body, this.action});
+  const EmptyNote({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.body,
+    this.action,
+  });
   final IconData icon;
   final String title;
   final String body;
@@ -191,9 +242,94 @@ class EmptyNote extends StatelessWidget {
           const SizedBox(height: 14),
           Text(title, style: t.titleMedium, textAlign: TextAlign.center),
           const SizedBox(height: 6),
-          Text(body, style: t.bodyMedium?.copyWith(color: Palette.muted), textAlign: TextAlign.center),
+          Text(
+            body,
+            style: t.bodyMedium?.copyWith(color: Palette.muted),
+            textAlign: TextAlign.center,
+          ),
           if (action != null) ...[const SizedBox(height: 18), action!],
         ],
+      ),
+    );
+  }
+}
+
+/// TV & movies: the official age rating from TMDB, for the user's country or
+/// the US rating marked "US". Other worlds still show LeDark's editorial heat.
+class RatingBadge extends StatelessWidget {
+  const RatingBadge(this.work, {super.key});
+  final Work work;
+
+  @override
+  Widget build(BuildContext context) {
+    if (work.world != World.tv) return HeatPill(work);
+    final country = AppScope.of(context).country;
+    final r = work.officialRating(country);
+    if (r == null) return const SizedBox.shrink();
+    return CertBadge(
+      r.label,
+      country: r.country == country.code ? null : r.country,
+    );
+  }
+}
+
+class CertBadge extends StatelessWidget {
+  const CertBadge(this.label, {super.key, this.country});
+  final String label;
+
+  /// Set when the rating is from another country than the user's.
+  final String? country;
+
+  static const _adult = {
+    'TV-MA',
+    'R',
+    'NC-17',
+    'A',
+    '18',
+    '18+',
+    '18A',
+    'R18+',
+    'X',
+    'R21',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final c = _adult.contains(label) ? Palette.blood : Palette.muted;
+    return Semantics(
+      label: 'Rated $label${country != null ? ' in $country' : ''}',
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(5),
+          border: Border.all(color: c, width: 1.4),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 0.4,
+                color: c,
+              ),
+            ),
+            if (country != null) ...[
+              const SizedBox(width: 4),
+              Text(
+                country!,
+                style: const TextStyle(
+                  fontSize: 9,
+                  fontWeight: FontWeight.w700,
+                  color: Palette.faint,
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }

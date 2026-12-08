@@ -9,7 +9,8 @@ import '../../widgets/poster.dart';
 import '../home/home_screen.dart' show ChainLink;
 
 void openWork(BuildContext context, Work w) {
-  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DetailScreen(w)));
+  Navigator.of(context)
+      .push(MaterialPageRoute<void>(builder: (_) => DetailScreen(w)));
 }
 
 class DetailScreen extends StatelessWidget {
@@ -43,7 +44,11 @@ class DetailScreen extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Color(0x66000000), Color(0x00000000), Palette.bg],
+                        colors: [
+                          Color(0x66000000),
+                          Color(0x00000000),
+                          Palette.bg,
+                        ],
                         stops: [0, 0.4, 1],
                       ),
                     ),
@@ -58,7 +63,11 @@ class DetailScreen extends StatelessWidget {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(22),
                             boxShadow: [
-                              BoxShadow(color: w.world.color.withValues(alpha: 0.35), blurRadius: 40, spreadRadius: 2),
+                              BoxShadow(
+                                color: w.world.color.withValues(alpha: 0.35),
+                                blurRadius: 40,
+                                spreadRadius: 2,
+                              ),
                             ],
                           ),
                           child: Poster(w, big: true),
@@ -85,23 +94,90 @@ class DetailScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      const Icon(Icons.star_rounded, size: 18, color: Color(0xFFF4C152)),
+                      const Icon(
+                        Icons.star_rounded,
+                        size: 18,
+                        color: Color(0xFFF4C152),
+                      ),
                       const SizedBox(width: 4),
-                      Text(w.ratingLabel, style: const TextStyle(fontWeight: FontWeight.w800)),
+                      Text(
+                        w.details?.score != null
+                            ? '${w.details!.score!.toStringAsFixed(1)} / 10'
+                            : w.ratingLabel,
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                      if (w.details?.score != null) ...[
+                        const SizedBox(width: 4),
+                        Text(
+                          w.details!.sourceLabel,
+                          style: const TextStyle(
+                            color: Palette.faint,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
                       const SizedBox(width: 12),
-                      HeatPill(w),
+                      RatingBadge(w),
                     ],
                   ),
+                  if (w.officialRatings.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      'Official ratings: ${[for (final c in Country.values)
+                        if (w.officialRatings[c.code] case final r?) '${c.flag} $r'].join('  ·  ')}',
+                      style: const TextStyle(
+                        color: Palette.muted,
+                        fontSize: 12.5,
+                      ),
+                    ),
+                  ],
+                  if (w.isGem) ...[
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        const GemTag(),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            w.details?.scoreCount != null
+                                ? 'Rated high, but only ${_compact(w.details!.scoreCount!)} ratings on ${w.details!.sourceLabel}.'
+                                : 'Rated high, seen by few.',
+                            style: const TextStyle(
+                              color: Palette.muted,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                   const SizedBox(height: 16),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
-                    children: [for (final m in w.moods) MoodChip(m, dense: true, selected: s.moods.contains(m))],
+                    children: [
+                      for (final m in w.moods)
+                        MoodChip(m, dense: true, selected: s.moods.contains(m)),
+                    ],
                   ),
                   const SizedBox(height: 22),
                   _VibeCard(w),
                   const SizedBox(height: 16),
                   _ListButton(w),
+                  if (w.details?.trailer case final trailer?) ...[
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: () => openUrl(trailer),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(48),
+                      ),
+                      icon: const Icon(Icons.play_circle_outline_rounded),
+                      label: const Text(
+                        'Watch the trailer',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -109,13 +185,32 @@ class DetailScreen extends StatelessWidget {
           SliverToBoxAdapter(
             child: SectionLabel(
               '${w.world.verb} it in ${s.country.label}',
-              trailing: Text(s.country.flag, style: const TextStyle(fontSize: 16)),
+              trailing: Text(
+                s.country.flag,
+                style: const TextStyle(fontSize: 16),
+              ),
             ),
           ),
           SliverToBoxAdapter(child: _WhereToGet(w)),
-          const SliverToBoxAdapter(child: SectionLabel('Maturity')),
+          if (w.details case final d?) ...[
+            const SliverToBoxAdapter(child: SectionLabel('About')),
+            SliverToBoxAdapter(child: _About(w, d)),
+          ],
+          const SliverToBoxAdapter(child: SectionLabel('LeDark content guide')),
+          const SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text(
+                'Our editorial estimate, 1–10 per category. Not an official rating.',
+                style: TextStyle(color: Palette.faint, fontSize: 12.5),
+              ),
+            ),
+          ),
           SliverToBoxAdapter(
-            child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: MaturityBars(w)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: MaturityBars(w),
+            ),
           ),
           const SliverToBoxAdapter(child: SectionLabel('Trigger warnings')),
           SliverToBoxAdapter(child: _Triggers(w)),
@@ -139,8 +234,12 @@ class DetailScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 32, 20, 40),
               child: Text(
                 'LeDark links out to official sources only. We never host video, chapters or books. '
-                'Availability changes often: check the store before you pay.',
-                style: t.bodySmall?.copyWith(color: Palette.faint, height: 1.45),
+                'Availability changes often: check the store before you pay.'
+                '${_credits(w)}',
+                style: t.bodySmall?.copyWith(
+                  color: Palette.faint,
+                  height: 1.45,
+                ),
               ),
             ),
           ),
@@ -158,7 +257,9 @@ class _RoundBack extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8),
       child: IconButton.filled(
-        style: IconButton.styleFrom(backgroundColor: Colors.black.withValues(alpha: 0.5)),
+        style: IconButton.styleFrom(
+          backgroundColor: Colors.black.withValues(alpha: 0.5),
+        ),
         onPressed: () => Navigator.of(context).maybePop(),
         icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
         tooltip: 'Back',
@@ -186,17 +287,33 @@ class _VibeCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text('THE VIBE', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Palette.muted)),
+              Text(
+                'THE VIBE',
+                style: Theme.of(context).textTheme.labelSmall
+                    ?.copyWith(color: Palette.muted),
+              ),
               const Spacer(),
-              const Icon(Icons.visibility_off_outlined, size: 13, color: Palette.faint),
+              const Icon(
+                Icons.visibility_off_outlined,
+                size: 13,
+                color: Palette.faint,
+              ),
               const SizedBox(width: 4),
-              const Text('No spoilers', style: TextStyle(fontSize: 11, color: Palette.faint)),
+              const Text(
+                'No spoilers',
+                style: TextStyle(fontSize: 11, color: Palette.faint),
+              ),
             ],
           ),
           const SizedBox(height: 10),
           Text(
             work.vibe,
-            style: const TextStyle(fontSize: 18, height: 1.4, fontStyle: FontStyle.italic, fontWeight: FontWeight.w500),
+            style: const TextStyle(
+              fontSize: 18,
+              height: 1.4,
+              fontStyle: FontStyle.italic,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ],
       ),
@@ -225,7 +342,14 @@ class _ListButton extends StatelessWidget {
           child: SegmentedButton<ListStatus>(
             segments: [
               for (final st in ListStatus.values)
-                ButtonSegment(value: st, label: Text(st.activeLabel(work.world), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                ButtonSegment(
+                  value: st,
+                  label: Text(
+                    st.activeLabel(work.world),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
             ],
             selected: {status},
             showSelectedIcon: false,
@@ -233,7 +357,10 @@ class _ListButton extends StatelessWidget {
               selectedBackgroundColor: Palette.blood.withValues(alpha: 0.2),
               selectedForegroundColor: Palette.text,
               side: const BorderSide(color: Palette.line),
-              textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5),
+              textStyle: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 12.5,
+              ),
             ),
             onSelectionChanged: (v) => s.setStatus(work, v.first),
           ),
@@ -241,7 +368,10 @@ class _ListButton extends StatelessWidget {
         IconButton(
           tooltip: 'Remove from My List',
           onPressed: () => s.setStatus(work, null),
-          icon: const Icon(Icons.bookmark_remove_outlined, color: Palette.muted),
+          icon: const Icon(
+            Icons.bookmark_remove_outlined,
+            color: Palette.muted,
+          ),
         ),
       ],
     );
@@ -256,10 +386,17 @@ class _WhereToGet extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final offers = [...work.offersIn(s.country)]
-      ..sort((a, b) => (s.services.contains(b.provider) ? 1 : 0) - (s.services.contains(a.provider) ? 1 : 0));
+      ..sort(
+        (a, b) =>
+            (s.services.contains(b.provider) ? 1 : 0) -
+            (s.services.contains(a.provider) ? 1 : 0),
+      );
 
     if (offers.isEmpty) {
-      final elsewhere = Country.values.where((c) => work.offersIn(c).isNotEmpty).map((c) => c.flag).join('  ');
+      final elsewhere = Country.values
+          .where((c) => work.offersIn(c).isNotEmpty)
+          .map((c) => c.flag)
+          .join('  ');
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Container(
@@ -277,11 +414,19 @@ class _WhereToGet extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Not available in ${s.country.label} right now',
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                    Text(
+                      'Not available in ${s.country.label} right now',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
                     if (elsewhere.isNotEmpty) ...[
                       const SizedBox(height: 4),
-                      Text('Available in  $elsewhere', style: const TextStyle(color: Palette.muted, fontSize: 13)),
+                      Text(
+                        'Available in  $elsewhere',
+                        style: const TextStyle(
+                          color: Palette.muted,
+                          fontSize: 13,
+                        ),
+                      ),
                     ],
                   ],
                 ),
@@ -304,7 +449,11 @@ class _WhereToGet extends StatelessWidget {
           children: [
             for (var i = 0; i < offers.length; i++) ...[
               if (i > 0) const Divider(indent: 68),
-              _OfferTile(work, offers[i], mine: s.services.contains(offers[i].provider)),
+              _OfferTile(
+                work,
+                offers[i],
+                mine: s.services.contains(offers[i].provider),
+              ),
             ],
           ],
         ),
@@ -332,23 +481,58 @@ class _OfferTile extends StatelessWidget {
       leading: CircleAvatar(
         backgroundColor: Palette.raised,
         foregroundColor: Palette.text,
-        child: Text(offer.provider.characters.first, style: const TextStyle(fontWeight: FontWeight.w900)),
+        child: Text(
+          offer.provider.characters.first,
+          style: const TextStyle(fontWeight: FontWeight.w900),
+        ),
       ),
-      title: Text(offer.provider, style: const TextStyle(fontWeight: FontWeight.w700)),
+      title: Text(
+        offer.provider,
+        style: const TextStyle(fontWeight: FontWeight.w700),
+      ),
       subtitle: Row(
         children: [
-          Text(offer.access.label, style: TextStyle(color: accessColor, fontSize: 12.5)),
+          Text(
+            offer.access.label,
+            style: TextStyle(color: accessColor, fontSize: 12.5),
+          ),
+          if (offer.price != null) ...[
+            const SizedBox(width: 8),
+            Text(
+              offer.price!,
+              style: const TextStyle(
+                color: Palette.text,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
           if (mine) ...[
             const SizedBox(width: 8),
-            const Icon(Icons.check_circle_rounded, size: 13, color: Palette.blood),
+            const Icon(
+              Icons.check_circle_rounded,
+              size: 13,
+              color: Palette.blood,
+            ),
             const SizedBox(width: 3),
-            const Text('You have it', style: TextStyle(color: Palette.blood, fontSize: 12.5, fontWeight: FontWeight.w700)),
+            const Text(
+              'You have it',
+              style: TextStyle(
+                color: Palette.blood,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ],
         ],
       ),
-      trailing: const Icon(Icons.open_in_new_rounded, size: 20, color: Palette.muted),
+      trailing: const Icon(
+        Icons.open_in_new_rounded,
+        size: 20,
+        color: Palette.muted,
+      ),
       onTap: () async {
-        final ok = await openProvider(offer.provider, work, s.country);
+        final ok = await openOffer(offer, work, s.country);
         if (!ok && context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text('Couldn’t open ${offer.provider}.')),
@@ -407,9 +591,19 @@ class _TriggersState extends State<_Triggers> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.warning_amber_rounded, size: 14, color: Color(0xFFF4A259)),
+                  const Icon(
+                    Icons.warning_amber_rounded,
+                    size: 14,
+                    color: Color(0xFFF4A259),
+                  ),
                   const SizedBox(width: 6),
-                  Text(tw, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                  Text(
+                    tw,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -418,3 +612,114 @@ class _TriggersState extends State<_Triggers> {
     );
   }
 }
+
+String _credits(Work w) {
+  final d = w.details;
+  if (d == null) return '';
+  return switch (d.source) {
+    'tmdb' =>
+      '\n\nDetails and images from TMDB. This product uses the TMDB API but is not endorsed or '
+          'certified by TMDB. Where-to-watch data by JustWatch.',
+    'anilist' => '\n\nManga details from AniList.',
+    'openlibrary' => '\n\nBook details from Open Library.',
+    'rawg' => '\n\nGame details from RAWG (rawg.io). Prices from Steam.',
+    _ => '',
+  };
+}
+
+
+/// Facts from the source API, plus the official synopsis behind a spoiler tap.
+class _About extends StatefulWidget {
+  const _About(this.work, this.details);
+  final Work work;
+  final WorkDetails details;
+
+  @override
+  State<_About> createState() => _AboutState();
+}
+
+class _AboutState extends State<_About> {
+  bool _showSynopsis = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final d = widget.details;
+    final w = widget.work;
+    final peopleLabel = switch (w.world) {
+      World.tv => 'Creators & cast',
+      World.manga => 'Made by',
+      World.book => 'Author',
+      World.game => 'Developer',
+    };
+    final rows = <(String, String)>[
+      if (d.status != null) ('Status', _status(d.status!)),
+      if (d.genres.isNotEmpty) ('Genres', d.genres.join(', ')),
+      if (d.people.isNotEmpty) (peopleLabel, d.people.take(6).join(', ')),
+      if (d.extra['platforms'] case final List p when p.isNotEmpty)
+        ('Platforms', p.join(', ')),
+      if (d.extra['esrb'] case final String esrb) ('ESRB', esrb),
+      if (d.extra['networks'] case final List n when n.isNotEmpty)
+        ('Network', n.join(', ')),
+      if (d.extra['adaptations'] case final List a when a.isNotEmpty)
+        ('Adapted as', a.join(', ')),
+      if (d.extra['playtime_hours'] case final num h)
+        ('Average playtime', '$h hours'),
+    ];
+    final overview = d.overview?.trim();
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (label, value) in rows)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 110,
+                    child: Text(
+                      label,
+                      style: const TextStyle(
+                        color: Palette.muted,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(value, style: const TextStyle(height: 1.35)),
+                  ),
+                ],
+              ),
+            ),
+          if (overview != null && overview.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            if (_showSynopsis)
+              Text(
+                overview,
+                style: const TextStyle(color: Palette.muted, height: 1.5),
+              )
+            else
+              OutlinedButton.icon(
+                onPressed: () => setState(() => _showSynopsis = true),
+                icon: const Icon(Icons.visibility_outlined, size: 18),
+                label: const Text('Official synopsis — may contain spoilers'),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  static String _status(String s) => s
+      .replaceAll('RELEASING', 'Ongoing')
+      .replaceAll('FINISHED', 'Finished')
+      .replaceAll('HIATUS', 'On hiatus')
+      .replaceAll('NOT_YET_RELEASED', 'Not yet released')
+      .replaceAll('CANCELLED', 'Cancelled');
+}
+
+String _compact(int n) =>
+    n >= 1000 ? '${(n / 1000).toStringAsFixed(n >= 10000 ? 0 : 1)}k' : '$n';

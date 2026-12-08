@@ -19,10 +19,14 @@ class PinScreen extends StatefulWidget {
   final PinMode mode;
 
   static Future<bool> ask(BuildContext context, PinMode mode) async {
-    final ok = await Navigator.of(context).push<bool>(MaterialPageRoute(
-      fullscreenDialog: true,
-      builder: (_) => mode == PinMode.create ? const PinScreen.create() : const PinScreen.verify(),
-    ));
+    final ok = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (_) => mode == PinMode.create
+            ? const PinScreen.create()
+            : const PinScreen.verify(),
+      ),
+    );
     return ok ?? false;
   }
 
@@ -47,13 +51,15 @@ class _PinScreenState extends State<PinScreen> {
     super.dispose();
   }
 
-  bool get _waiting => _waitUntil != null && DateTime.now().isBefore(_waitUntil!);
+  bool get _waiting =>
+      _waitUntil != null && DateTime.now().isBefore(_waitUntil!);
 
   String get _title => switch (widget.mode) {
-        PinMode.unlock => 'Enter your PIN',
-        PinMode.verify => 'Confirm with your PIN',
-        PinMode.create => _first == null ? 'Choose a 4-digit PIN' : 'Enter it again',
-      };
+    PinMode.unlock => 'Enter your PIN',
+    PinMode.verify => 'Confirm with your PIN',
+    PinMode.create =>
+      _first == null ? 'Choose a 4-digit PIN' : 'Enter it again',
+  };
 
   void _tap(String d) {
     if (_waiting || _entry.length >= _len) return;
@@ -62,7 +68,9 @@ class _PinScreenState extends State<PinScreen> {
       _entry += d;
       _error = null;
     });
-    if (_entry.length == _len) Future.delayed(const Duration(milliseconds: 120), _submit);
+    if (_entry.length == _len) {
+      Future.delayed(const Duration(milliseconds: 120), _submit);
+    }
   }
 
   void _delete() {
@@ -127,10 +135,16 @@ class _PinScreenState extends State<PinScreen> {
           'The only way back in is to reset LeDark. This clears your PIN, My List and preferences on this phone.',
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Reset LeDark', style: TextStyle(color: Palette.blood)),
+            child: const Text(
+              'Reset LeDark',
+              style: TextStyle(color: Palette.blood),
+            ),
           ),
         ],
       ),
@@ -141,16 +155,27 @@ class _PinScreenState extends State<PinScreen> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    final wait = _waiting ? _waitUntil!.difference(DateTime.now()).inSeconds + 1 : 0;
+    final wait = _waiting
+        ? _waitUntil!.difference(DateTime.now()).inSeconds + 1
+        : 0;
 
     return Scaffold(
-      appBar: widget.mode == PinMode.unlock ? null : AppBar(leading: const CloseButton()),
+      appBar: widget.mode == PinMode.unlock
+          ? null
+          : AppBar(leading: const CloseButton()),
       body: SafeArea(
         child: Column(
           children: [
             const Spacer(),
-            if (widget.mode == PinMode.unlock) ...[const Wordmark(size: 32), const SizedBox(height: 36)],
-            const Icon(Icons.lock_outline_rounded, color: Palette.blood, size: 30),
+            if (widget.mode == PinMode.unlock) ...[
+              const Wordmark(size: 32),
+              const SizedBox(height: 36),
+            ],
+            const Icon(
+              Icons.lock_outline_rounded,
+              color: Palette.blood,
+              size: 30,
+            ),
             const SizedBox(height: 16),
             Text(_title, style: t.titleLarge),
             const SizedBox(height: 24),
@@ -167,8 +192,15 @@ class _PinScreenState extends State<PinScreen> {
                       margin: const EdgeInsets.symmetric(horizontal: 10),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: i < _entry.length ? Palette.blood : Colors.transparent,
-                        border: Border.all(color: i < _entry.length ? Palette.blood : Palette.faint, width: 2),
+                        color: i < _entry.length
+                            ? Palette.blood
+                            : Colors.transparent,
+                        border: Border.all(
+                          color: i < _entry.length
+                              ? Palette.blood
+                              : Palette.faint,
+                          width: 2,
+                        ),
                       ),
                     ),
                 ],
@@ -179,7 +211,10 @@ class _PinScreenState extends State<PinScreen> {
               child: Center(
                 child: Text(
                   _waiting ? 'Too many tries. Wait ${wait}s.' : (_error ?? ''),
-                  style: const TextStyle(color: Color(0xFFFF6B6B), fontWeight: FontWeight.w600),
+                  style: const TextStyle(
+                    color: Color(0xFFFF6B6B),
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
@@ -189,7 +224,13 @@ class _PinScreenState extends State<PinScreen> {
             SizedBox(
               height: 48,
               child: widget.mode == PinMode.unlock
-                  ? TextButton(onPressed: _forgot, child: const Text('Forgot PIN?', style: TextStyle(color: Palette.muted)))
+                  ? TextButton(
+                      onPressed: _forgot,
+                      child: const Text(
+                        'Forgot PIN?',
+                        style: TextStyle(color: Palette.muted),
+                      ),
+                    )
                   : null,
             ),
             const SizedBox(height: 12),
@@ -208,10 +249,13 @@ class _Pad extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget key(String d) => _Key(
-          onTap: () => onDigit(d),
-          label: d,
-          child: Text(d, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w600)),
-        );
+      onTap: () => onDigit(d),
+      label: d,
+      child: Text(
+        d,
+        style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w600),
+      ),
+    );
     return Column(
       children: [
         for (final row in const [
@@ -219,13 +263,20 @@ class _Pad extends StatelessWidget {
           ['4', '5', '6'],
           ['7', '8', '9'],
         ])
-          Row(mainAxisAlignment: MainAxisAlignment.center, children: [for (final d in row) key(d)]),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [for (final d in row) key(d)],
+          ),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const SizedBox(width: 96, height: 76),
             key('0'),
-            _Key(onTap: onDelete, label: 'Delete', child: const Icon(Icons.backspace_outlined, color: Palette.muted)),
+            _Key(
+              onTap: onDelete,
+              label: 'Delete',
+              child: const Icon(Icons.backspace_outlined, color: Palette.muted),
+            ),
           ],
         ),
       ],

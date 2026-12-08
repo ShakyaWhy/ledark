@@ -38,18 +38,38 @@ ThemeData buildTheme() {
     outlineVariant: Palette.line,
     error: Color(0xFFFF6B6B),
   );
-  final base = ThemeData(useMaterial3: true, colorScheme: scheme, brightness: Brightness.dark);
+  final base = ThemeData(
+    useMaterial3: true,
+    colorScheme: scheme,
+    brightness: Brightness.dark,
+  );
   final t = base.textTheme;
   return base.copyWith(
     scaffoldBackgroundColor: Palette.bg,
     splashFactory: InkSparkle.splashFactory,
     textTheme: t.copyWith(
-      displaySmall: t.displaySmall?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -1.2, height: 1.0),
-      headlineMedium: t.headlineMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.8),
-      headlineSmall: t.headlineSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5),
-      titleLarge: t.titleLarge?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.3),
+      displaySmall: t.displaySmall?.copyWith(
+        fontWeight: FontWeight.w900,
+        letterSpacing: -1.2,
+        height: 1.0,
+      ),
+      headlineMedium: t.headlineMedium?.copyWith(
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.8,
+      ),
+      headlineSmall: t.headlineSmall?.copyWith(
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.5,
+      ),
+      titleLarge: t.titleLarge?.copyWith(
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.3,
+      ),
       titleMedium: t.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-      labelSmall: t.labelSmall?.copyWith(letterSpacing: 1.4, fontWeight: FontWeight.w700),
+      labelSmall: t.labelSmall?.copyWith(
+        letterSpacing: 1.4,
+        fontWeight: FontWeight.w700,
+      ),
     ),
     appBarTheme: const AppBarTheme(
       backgroundColor: Palette.bg,
@@ -62,9 +82,15 @@ ThemeData buildTheme() {
       backgroundColor: Palette.surface,
       indicatorColor: Palette.blood.withValues(alpha: 0.18),
       surfaceTintColor: Colors.transparent,
-      labelTextStyle: WidgetStatePropertyAll(t.labelSmall?.copyWith(fontWeight: FontWeight.w600)),
+      labelTextStyle: WidgetStatePropertyAll(
+        t.labelSmall?.copyWith(fontWeight: FontWeight.w600),
+      ),
       iconTheme: WidgetStateProperty.resolveWith(
-        (s) => IconThemeData(color: s.contains(WidgetState.selected) ? Palette.blood : Palette.muted),
+        (s) => IconThemeData(
+          color: s.contains(WidgetState.selected)
+              ? Palette.blood
+              : Palette.muted,
+        ),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
@@ -74,7 +100,11 @@ ThemeData buildTheme() {
         disabledBackgroundColor: Palette.raised,
         minimumSize: const Size.fromHeight(54),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16, letterSpacing: 0.2),
+        textStyle: const TextStyle(
+          fontWeight: FontWeight.w800,
+          fontSize: 16,
+          letterSpacing: 0.2,
+        ),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -88,7 +118,10 @@ ThemeData buildTheme() {
       backgroundColor: Palette.surface,
       selectedColor: Palette.blood.withValues(alpha: 0.2),
       side: const BorderSide(color: Palette.line),
-      labelStyle: const TextStyle(color: Palette.text, fontWeight: FontWeight.w600),
+      labelStyle: const TextStyle(
+        color: Palette.text,
+        fontWeight: FontWeight.w600,
+      ),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
       checkmarkColor: Palette.blood,
     ),
@@ -101,12 +134,17 @@ ThemeData buildTheme() {
     ),
     switchTheme: SwitchThemeData(
       trackColor: WidgetStateProperty.resolveWith(
-        (s) => s.contains(WidgetState.selected) ? Palette.blood : Palette.raised,
+        (s) =>
+            s.contains(WidgetState.selected) ? Palette.blood : Palette.raised,
       ),
       thumbColor: const WidgetStatePropertyAll(Palette.text),
       trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
     ),
-    dividerTheme: const DividerThemeData(color: Palette.line, space: 1, thickness: 1),
+    dividerTheme: const DividerThemeData(
+      color: Palette.line,
+      space: 1,
+      thickness: 1,
+    ),
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: Palette.surface,
       surfaceTintColor: Colors.transparent,
@@ -120,7 +158,10 @@ ThemeData buildTheme() {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: Palette.surface,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide.none,
+      ),
       hintStyle: const TextStyle(color: Palette.faint),
     ),
   );

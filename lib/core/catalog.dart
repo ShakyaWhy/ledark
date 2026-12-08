@@ -7,9 +7,13 @@ import 'models.dart';
 
 /// The bundled, hand-curated catalogue (V1: app-only, no backend).
 class Catalog {
-  Catalog._(this.works) : _byId = {for (final w in works) w.id: w};
+  Catalog._(this.works, this.version)
+    : _byId = {for (final w in works) w.id: w};
 
   final List<Work> works;
+
+  /// Bundled catalogue: 1. Remote: seconds since epoch of its last change.
+  final int version;
   final Map<String, Work> _byId;
 
   static Future<Catalog> load() async {
@@ -19,39 +23,60 @@ class Catalog {
 
   factory Catalog.parse(String raw) {
     final json = jsonDecode(raw) as Map<String, dynamic>;
-    final presets = (json['presets'] as Map<String, dynamic>)
-        .map((k, v) => MapEntry(k, _parseWhere(v as Map<String, dynamic>)));
+    final presets = (json['presets'] as Map<String, dynamic>? ?? const {}).map(
+      (k, v) => MapEntry(k, _parseWhere(v as Map<String, dynamic>)),
+    );
     final works = <Work>[];
     for (final t in json['titles'] as List) {
       final m = t as Map<String, dynamic>;
       final where = m['where'];
-      works.add(Work(
-        id: m['id'] as String,
-        world: World.fromId(m['w'] as String),
-        title: m['title'] as String,
-        year: m['year'] as int,
-        by: m['by'] as String,
-        format: m['fmt'] as String,
-        rating: (m['rating'] as num).toDouble(),
-        vibe: m['vibe'] as String,
-        moods: [for (final id in m['moods'] as List) ?Mood.tryId(id as String)],
-        maturity: {
-          for (final b in Bar.values) b: ((m['m'] as Map<String, dynamic>)[b.key] as num? ?? 1).toInt(),
-        },
-        triggers: [for (final x in m['tw'] as List? ?? const []) x as String],
-        related: [for (final x in m['rel'] as List? ?? const []) x as String],
-        where: where is String ? presets[where]! : _parseWhere(where as Map<String, dynamic>),
-      ));
+      works.add(
+        Work(
+          id: m['id'] as String,
+          world: World.fromId(m['w'] as String),
+          title: m['title'] as String,
+          year: m['year'] as int,
+          by: m['by'] as String,
+          format: m['fmt'] as String,
+          rating: (m['rating'] as num).toDouble(),
+          vibe: m['vibe'] as String,
+          moods: [
+            for (final id in m['moods'] as List) ?Mood.tryId(id as String),
+          ],
+          maturity: {
+            for (final b in Bar.values)
+              b: ((m['m'] as Map<String, dynamic>)[b.key] as num? ?? 1).toInt(),
+          },
+          triggers: [for (final x in m['tw'] as List? ?? const []) x as String],
+          related: [for (final x in m['rel'] as List? ?? const []) x as String],
+          curatedTags: [
+            for (final x in m['tags'] as List? ?? const []) x as String,
+          ],
+          where: where is String
+              ? presets[where]!
+              : _parseWhere(where as Map<String, dynamic>? ?? const {}),
+          details: m['details'] == null
+              ? null
+              : WorkDetails.fromJson(m['details'] as Map<String, dynamic>),
+          curatedFame: Fame.from((m['ids'] as Map?)?['fame']),
+        ),
+      );
     }
-    return Catalog._(works);
+    if (works.isEmpty) throw const FormatException('Catalogue has no titles');
+    return Catalog._(works, (json['version'] as num? ?? 0).toInt());
   }
 
   static Map<String, List<Offer>> _parseWhere(Map<String, dynamic> m) => m.map(
-        (country, offers) => MapEntry(country, [
-          for (final o in offers as List)
-            Offer((o as Map<String, dynamic>)['p'] as String, Access.fromId(o['t'] as String)),
-        ]),
-      );
+    (country, offers) => MapEntry(country, [
+      for (final o in offers as List)
+        Offer(
+          (o as Map<String, dynamic>)['p'] as String,
+          Access.fromId(o['t'] as String),
+          url: o['url'] as String?,
+          price: o['price'] as String?,
+        ),
+    ]),
+  );
 
   Work? byId(String id) => _byId[id];
 
@@ -74,23 +99,50 @@ class Catalog {
 
   static int _overlap(Work a, Work b) => a.moods.where(b.moods.contains).length;
 
-  /// Tonight's picks: one per world, weighted toward the chosen moods.
-  Map<World, Work> picks(Set<Mood> moods, bool Function(Work) visible, int seed) {
+  /// Tonight's picks: one per world. Mood match always wins; among equal
+  /// matches, [gemsFirst] favours gems over famous titles. Weighted toward the chosen moods and,
+  /// with [gemsFirst], away from the titles everyone already knows.
+  Map<World, Work> picks(
+    Set<Mood> moods,
+    bool Function(Work) visible,
+    int seed, {
+    bool gemsFirst = false,
+  }) {
     final rnd = Random(seed);
     final out = <World, Work>{};
     for (final world in World.values) {
       final pool = works.where((w) => w.world == world && visible(w)).toList();
       if (pool.isEmpty) continue;
-      int score(Work w) => moods.isEmpty ? 1 : w.moods.where(moods.contains).length;
+      int score(Work w) =>
+          (moods.isEmpty ? 1 : w.moods.where(moods.contains).length) * 4 +
+          (gemsFirst ? _fameBonus(w.fame) : 0);
       final best = pool.map(score).reduce(max);
       final top = pool.where((w) => score(w) == best).toList();
       // Mix in near misses so a shuffle has somewhere to go.
-      final near = best > 1 ? pool.where((w) => score(w) == best - 1).toList() : <Work>[];
+      final near = best > 1
+          ? pool
+                .where((w) => score(w) == best - 1 || score(w) == best - 2)
+                .toList()
+          : <Work>[];
       final choices = [...top, ...top, ...near];
       out[world] = choices[rnd.nextInt(choices.length)];
     }
     return out;
   }
+
+  static int _fameBonus(Fame f) => switch (f) {
+    Fame.gem => 1,
+    Fame.famous => -1,
+    _ => 0,
+  };
+
+  /// Little-known, highly rated titles, best first.
+  List<Work> gems(bool Function(Work) visible) =>
+      works.where((w) => w.isGem && visible(w)).toList()..sort(
+        (a, b) => (b.details?.score ?? b.score10).compareTo(
+          a.details?.score ?? a.score10,
+        ),
+      );
 
   List<Work> search(String q, bool Function(Work) visible) {
     final s = q.trim().toLowerCase();
@@ -101,11 +153,10 @@ class Catalog {
           w.by.toLowerCase().contains(s) ||
           w.format.toLowerCase().contains(s) ||
           w.moods.any((m) => m.label.toLowerCase().contains(s));
-    }).toList()
-      ..sort((a, b) {
-        final ap = a.title.toLowerCase().startsWith(s) ? 0 : 1;
-        final bp = b.title.toLowerCase().startsWith(s) ? 0 : 1;
-        return ap != bp ? ap - bp : b.rating.compareTo(a.rating);
-      });
+    }).toList()..sort((a, b) {
+      final ap = a.title.toLowerCase().startsWith(s) ? 0 : 1;
+      final bp = b.title.toLowerCase().startsWith(s) ? 0 : 1;
+      return ap != bp ? ap - bp : b.rating.compareTo(a.rating);
+    });
   }
 }

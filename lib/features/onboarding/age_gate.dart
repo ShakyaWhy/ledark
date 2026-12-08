@@ -51,20 +51,34 @@ class _AgeGateState extends State<AgeGate> {
                       shape: BoxShape.circle,
                       border: Border.all(color: Palette.blood, width: 3),
                     ),
-                    child: const Text('18+', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
+                    child: const Text(
+                      '18+',
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 28),
-                  Text('What to watch, read and play tonight.', style: t.displaySmall),
+                  Text(
+                    'What to watch, read and play tonight.',
+                    style: t.displaySmall,
+                  ),
                   const SizedBox(height: 14),
                   Text(
                     'One mood. Four worlds. TV, manga, books and games with dark, bold and intense themes. '
                     'For grown-ups only.',
-                    style: t.bodyLarge?.copyWith(color: Palette.muted, height: 1.45),
+                    style: t.bodyLarge?.copyWith(
+                      color: Palette.muted,
+                      height: 1.45,
+                    ),
                   ),
                   const Spacer(flex: 3),
                   OutlinedButton.icon(
                     onPressed: _pick,
-                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(54)),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(54),
+                    ),
                     icon: const Icon(Icons.cake_outlined, size: 20),
                     label: Text(
                       dob == null
@@ -75,7 +89,9 @@ class _AgeGateState extends State<AgeGate> {
                   ),
                   const SizedBox(height: 12),
                   FilledButton(
-                    onPressed: dob == null ? null : () => AppScope.read(context).submitBirthDate(dob),
+                    onPressed: dob == null
+                        ? null
+                        : () => AppScope.read(context).submitBirthDate(dob),
                     child: const Text('I am 18 or older — enter'),
                   ),
                   const SizedBox(height: 14),
@@ -117,7 +133,10 @@ class BlockedScreen extends StatelessWidget {
               Text(
                 'Everything here is picked for mature audiences, so we can’t let you in. '
                 'Come back when you’re 18.',
-                style: t.bodyLarge?.copyWith(color: Palette.muted, height: 1.45),
+                style: t.bodyLarge?.copyWith(
+                  color: Palette.muted,
+                  height: 1.45,
+                ),
               ),
             ],
           ),
@@ -142,7 +161,9 @@ class _Glow extends StatelessWidget {
           height: 460,
           decoration: const BoxDecoration(
             shape: BoxShape.circle,
-            gradient: RadialGradient(colors: [Color(0x55E5383B), Color(0x00E5383B)]),
+            gradient: RadialGradient(
+              colors: [Color(0x55E5383B), Color(0x00E5383B)],
+            ),
           ),
         ),
       ),

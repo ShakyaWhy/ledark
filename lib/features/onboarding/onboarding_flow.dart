@@ -24,13 +24,21 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       return;
     }
     setState(() => _step++);
-    _pages.animateToPage(_step, duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+    _pages.animateToPage(
+      _step,
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   void _back() {
     if (_step == 0) return;
     setState(() => _step--);
-    _pages.animateToPage(_step, duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+    _pages.animateToPage(
+      _step,
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   @override
@@ -70,7 +78,9 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                               height: 4,
                               margin: const EdgeInsets.symmetric(horizontal: 3),
                               decoration: BoxDecoration(
-                                color: i <= _step ? Palette.blood : Palette.raised,
+                                color: i <= _step
+                                    ? Palette.blood
+                                    : Palette.raised,
                                 borderRadius: BorderRadius.circular(2),
                               ),
                             ),
@@ -92,7 +102,9 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
               padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
               child: FilledButton(
                 onPressed: canGo ? _next : null,
-                child: Text(_step == _steps - 1 ? 'Show me tonight’s picks' : 'Continue'),
+                child: Text(
+                  _step == _steps - 1 ? 'Show me tonight’s picks' : 'Continue',
+                ),
               ),
             ),
           ],
@@ -116,11 +128,17 @@ class _StepHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(kicker.toUpperCase(), style: t.labelSmall?.copyWith(color: Palette.blood)),
+          Text(
+            kicker.toUpperCase(),
+            style: t.labelSmall?.copyWith(color: Palette.blood),
+          ),
           const SizedBox(height: 10),
           Text(title, style: t.headlineMedium),
           const SizedBox(height: 8),
-          Text(body, style: t.bodyMedium?.copyWith(color: Palette.muted, height: 1.4)),
+          Text(
+            body,
+            style: t.bodyMedium?.copyWith(color: Palette.muted, height: 1.4),
+          ),
         ],
       ),
     );
@@ -136,8 +154,11 @@ class _CountryStep extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.only(bottom: 12),
       children: [
-        const _StepHeader('Step 1 of 3', 'Where are you watching from?',
-            'We show where to get each title in your country, and hide what isn’t there.'),
+        const _StepHeader(
+          'Step 1 of 3',
+          'Where are you watching from?',
+          'We show where to get each title in your country, and hide what isn’t there.',
+        ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: GridView.count(
@@ -163,7 +184,11 @@ class _CountryStep extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.shield_outlined, size: 18, color: Palette.muted),
+                const Icon(
+                  Icons.shield_outlined,
+                  size: 18,
+                  color: Palette.muted,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -213,9 +238,14 @@ class _CountryCard extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           decoration: BoxDecoration(
-            color: selected ? Palette.blood.withValues(alpha: 0.14) : Palette.surface,
+            color: selected
+                ? Palette.blood.withValues(alpha: 0.14)
+                : Palette.surface,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: selected ? Palette.blood : Palette.line, width: selected ? 1.5 : 1),
+            border: Border.all(
+              color: selected ? Palette.blood : Palette.line,
+              width: selected ? 1.5 : 1,
+            ),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -227,7 +257,11 @@ class _CountryCard extends StatelessWidget {
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: selected ? Palette.text : Palette.muted),
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: selected ? Palette.text : Palette.muted,
+                ),
               ),
             ],
           ),
@@ -245,15 +279,23 @@ class _MoodStep extends StatelessWidget {
     final s = AppScope.of(context);
     return ListView(
       children: [
-        _StepHeader('Step 2 of 3', 'What are you in the mood for?',
-            'Pick up to three. Moods, not genres: we match across all four worlds. (${s.moods.length}/3)'),
+        _StepHeader(
+          'Step 2 of 3',
+          'What are you in the mood for?',
+          'Pick up to three. Moods, not genres: we match across all four worlds. (${s.moods.length}/3)',
+        ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Wrap(
             spacing: 10,
             runSpacing: 12,
             children: [
-              for (final m in Mood.values) MoodChip(m, selected: s.moods.contains(m), onTap: () => s.toggleMood(m)),
+              for (final m in Mood.values)
+                MoodChip(
+                  m,
+                  selected: s.moods.contains(m),
+                  onTap: () => s.toggleMood(m),
+                ),
             ],
           ),
         ),
@@ -269,8 +311,11 @@ class _ComfortStep extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
-        _StepHeader('Step 3 of 3', 'How far do you want to go?',
-            'Set your limits. Anything rated above them stays out of your picks. 10 means no limit.'),
+        _StepHeader(
+          'Step 3 of 3',
+          'How far do you want to go?',
+          'Set your limits. Anything rated above them stays out of your picks. 10 means no limit.',
+        ),
         ComfortSliders(),
       ],
     );
@@ -304,14 +349,29 @@ class ComfortSliders extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(b.label, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-                          Text(_hints[b]!, style: const TextStyle(color: Palette.muted, fontSize: 13)),
+                          Text(
+                            b.label,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 16,
+                            ),
+                          ),
+                          Text(
+                            _hints[b]!,
+                            style: const TextStyle(
+                              color: Palette.muted,
+                              fontSize: 13,
+                            ),
+                          ),
                         ],
                       ),
                     ),
                     Text(
                       s.comfort[b] == 10 ? 'No limit' : 'Up to ${s.comfort[b]}',
-                      style: TextStyle(fontWeight: FontWeight.w900, color: Palette.level(s.comfort[b]!)),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w900,
+                        color: Palette.level(s.comfort[b]!),
+                      ),
                     ),
                   ],
                 ),

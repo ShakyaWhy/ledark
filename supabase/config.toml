@@ -1,0 +1,8 @@
+# Minimal Supabase project config for LeDark.
+# The CLI is blocked on the dev PC (Smart App Control), so deploys go through
+# tool/supabase_deploy.py and the Management API instead.
+
+[functions.sync]
+# The function checks the caller itself (secret key only), so the gateway
+# must not require a JWT: the new sb_secret_ / sb_publishable_ keys are not JWTs.
+verify_jwt = false

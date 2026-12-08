@@ -19,24 +19,34 @@ class SettingsScreen extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 40),
         children: [
           const SectionLabel('Region'),
-          _Group(children: [
-            ListTile(
-              leading: Text(s.country.flag, style: const TextStyle(fontSize: 22)),
-              title: const Text('Country'),
-              subtitle: Text(s.country.label),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => _pickCountry(context),
-            ),
-            const Divider(indent: 16),
-            ListTile(
-              leading: const Icon(Icons.subscriptions_outlined),
-              title: const Text('Your services'),
-              subtitle: Text(s.services.isEmpty ? 'None chosen' : (s.services.toList()..sort()).join(', '),
-                  maxLines: 2, overflow: TextOverflow.ellipsis),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => _pickServices(context),
-            ),
-          ]),
+          _Group(
+            children: [
+              ListTile(
+                leading: Text(
+                  s.country.flag,
+                  style: const TextStyle(fontSize: 22),
+                ),
+                title: const Text('Country'),
+                subtitle: Text(s.country.label),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => _pickCountry(context),
+              ),
+              const Divider(indent: 16),
+              ListTile(
+                leading: const Icon(Icons.subscriptions_outlined),
+                title: const Text('Your services'),
+                subtitle: Text(
+                  s.services.isEmpty
+                      ? 'None chosen'
+                      : (s.services.toList()..sort()).join(', '),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => _pickServices(context),
+              ),
+            ],
+          ),
           const SectionLabel('Moods (up to 3)'),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -45,89 +55,141 @@ class SettingsScreen extends StatelessWidget {
               runSpacing: 10,
               children: [
                 for (final m in Mood.values)
-                  MoodChip(m, dense: true, selected: s.moods.contains(m), onTap: () => s.toggleMood(m)),
+                  MoodChip(
+                    m,
+                    dense: true,
+                    selected: s.moods.contains(m),
+                    onTap: () => s.toggleMood(m),
+                  ),
               ],
             ),
+          ),
+          const SectionLabel('Discovery'),
+          _Group(
+            children: [
+              SwitchListTile(
+                secondary: const Icon(Icons.diamond_outlined),
+                title: const Text('Hidden gems first'),
+                subtitle: const Text(
+                  'Favour little-known, highly rated titles over the ones everyone has already seen',
+                ),
+                value: s.gemsFirst,
+                onChanged: s.setGemsFirst,
+              ),
+            ],
           ),
           const SectionLabel('Comfort limits'),
           const ComfortSliders(),
           const SectionLabel('Safety'),
-          _Group(children: [
-            SwitchListTile(
-              secondary: const Icon(Icons.warning_amber_rounded),
-              title: const Text('Trigger warnings'),
-              subtitle: const Text('Show them on every title page'),
-              value: s.triggersOn,
-              onChanged: s.setTriggersOn,
-            ),
-            const Divider(indent: 16),
-            SwitchListTile(
-              secondary: const Icon(Icons.visibility_off_outlined),
-              title: const Text('Hide mature content'),
-              subtitle: const Text('Hides anything rated 8 or more on any bar. For shared phones.'),
-              value: s.hideMature,
-              onChanged: (v) async {
-                // Turning protection off needs the PIN, if there is one.
-                if (!v && s.pinEnabled && !await PinScreen.ask(context, PinMode.verify)) return;
-                await s.setHideMature(v);
-              },
-            ),
-            const Divider(indent: 16),
-            SwitchListTile(
-              secondary: const Icon(Icons.lock_outline_rounded),
-              title: const Text('PIN lock'),
-              subtitle: const Text('Ask for a PIN when LeDark opens'),
-              value: s.pinEnabled,
-              onChanged: (v) async {
-                if (v) {
-                  if (await PinScreen.ask(context, PinMode.create) && context.mounted) {
-                    _toast(context, 'PIN set. LeDark will ask for it when it opens.');
-                  }
-                } else if (await PinScreen.ask(context, PinMode.verify)) {
-                  await s.removePin();
-                }
-              },
-            ),
-            if (s.pinEnabled) ...[
+          _Group(
+            children: [
+              SwitchListTile(
+                secondary: const Icon(Icons.warning_amber_rounded),
+                title: const Text('Trigger warnings'),
+                subtitle: const Text('Show them on every title page'),
+                value: s.triggersOn,
+                onChanged: s.setTriggersOn,
+              ),
               const Divider(indent: 16),
-              ListTile(
-                leading: const Icon(Icons.password_rounded),
-                title: const Text('Change PIN'),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () async {
-                  if (!await PinScreen.ask(context, PinMode.verify) || !context.mounted) return;
-                  if (await PinScreen.ask(context, PinMode.create) && context.mounted) _toast(context, 'PIN changed.');
+              SwitchListTile(
+                secondary: const Icon(Icons.visibility_off_outlined),
+                title: const Text('Hide mature content'),
+                subtitle: const Text(
+                  'Hides anything rated 8 or more on any bar. For shared phones.',
+                ),
+                value: s.hideMature,
+                onChanged: (v) async {
+                  // Turning protection off needs the PIN, if there is one.
+                  if (!v &&
+                      s.pinEnabled &&
+                      !await PinScreen.ask(context, PinMode.verify)) {
+                    return;
+                  }
+                  await s.setHideMature(v);
                 },
               ),
-            ],
-          ]),
-          const SectionLabel('About'),
-          _Group(children: [
-            const ListTile(
-              leading: Icon(Icons.privacy_tip_outlined),
-              title: Text('Your data stays on this phone'),
-              subtitle: Text(
-                'No account. Country, moods, limits, PIN (hashed) and My List are stored only on this device. '
-                'We never store your birth date.',
+              const Divider(indent: 16),
+              SwitchListTile(
+                secondary: const Icon(Icons.lock_outline_rounded),
+                title: const Text('PIN lock'),
+                subtitle: const Text('Ask for a PIN when LeDark opens'),
+                value: s.pinEnabled,
+                onChanged: (v) async {
+                  if (v) {
+                    if (await PinScreen.ask(context, PinMode.create) &&
+                        context.mounted) {
+                      _toast(
+                        context,
+                        'PIN set. LeDark will ask for it when it opens.',
+                      );
+                    }
+                  } else if (await PinScreen.ask(context, PinMode.verify)) {
+                    await s.removePin();
+                  }
+                },
               ),
-            ),
-            const Divider(indent: 16),
-            const ListTile(
-              leading: Icon(Icons.link_rounded),
-              title: Text('Link-out only'),
-              subtitle: Text('LeDark points you to official services. It never hosts video, chapters or books.'),
-            ),
-            const Divider(indent: 16),
-            ListTile(
-              leading: const Icon(Icons.restart_alt_rounded, color: Palette.blood),
-              title: const Text('Reset LeDark', style: TextStyle(color: Palette.blood)),
-              subtitle: const Text('Clear preferences, PIN and My List'),
-              onTap: () => _reset(context),
-            ),
-          ]),
+              if (s.pinEnabled) ...[
+                const Divider(indent: 16),
+                ListTile(
+                  leading: const Icon(Icons.password_rounded),
+                  title: const Text('Change PIN'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () async {
+                    if (!await PinScreen.ask(context, PinMode.verify) ||
+                        !context.mounted) {
+                      return;
+                    }
+                    if (await PinScreen.ask(context, PinMode.create) &&
+                        context.mounted) {
+                      _toast(context, 'PIN changed.');
+                    }
+                  },
+                ),
+              ],
+            ],
+          ),
+          const SectionLabel('About'),
+          _Group(
+            children: [
+              const ListTile(
+                leading: Icon(Icons.privacy_tip_outlined),
+                title: Text('Your data stays on this phone'),
+                subtitle: Text(
+                  'No account. Country, moods, limits, PIN (hashed) and My List are stored only on this device. '
+                  'We never store your birth date.',
+                ),
+              ),
+              const Divider(indent: 16),
+              const ListTile(
+                leading: Icon(Icons.link_rounded),
+                title: Text('Link-out only'),
+                subtitle: Text(
+                  'LeDark points you to official services. It never hosts video, chapters or books.',
+                ),
+              ),
+              const Divider(indent: 16),
+              ListTile(
+                leading: const Icon(
+                  Icons.restart_alt_rounded,
+                  color: Palette.blood,
+                ),
+                title: const Text(
+                  'Reset LeDark',
+                  style: TextStyle(color: Palette.blood),
+                ),
+                subtitle: const Text('Clear preferences, PIN and My List'),
+                onTap: () => _reset(context),
+              ),
+            ],
+          ),
           const Padding(
             padding: EdgeInsets.only(top: 24),
-            child: Center(child: Text('LeDark 1.0.0 · 18+', style: TextStyle(color: Palette.faint, fontSize: 12))),
+            child: Center(
+              child: Text(
+                'LeDark 1.0.0 · 18+',
+                style: TextStyle(color: Palette.faint, fontSize: 12),
+              ),
+            ),
           ),
         ],
       ),
@@ -138,30 +200,33 @@ class SettingsScreen extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
 
   Future<void> _pickCountry(BuildContext context) => showModalBottomSheet<void>(
-        context: context,
-        builder: (ctx) {
-          final s = AppScope.of(ctx);
-          return SafeArea(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final c in Country.values)
-                  ListTile(
-                    leading: Text(c.flag, style: const TextStyle(fontSize: 22)),
-                    title: Text(c.label),
-                    trailing: s.country == c ? const Icon(Icons.check_rounded, color: Palette.blood) : null,
-                    onTap: () {
-                      s.setCountry(c);
-                      Navigator.pop(ctx);
-                    },
-                  ),
-              ],
-            ),
-          );
-        },
+    context: context,
+    builder: (ctx) {
+      final s = AppScope.of(ctx);
+      return SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final c in Country.values)
+              ListTile(
+                leading: Text(c.flag, style: const TextStyle(fontSize: 22)),
+                title: Text(c.label),
+                trailing: s.country == c
+                    ? const Icon(Icons.check_rounded, color: Palette.blood)
+                    : null,
+                onTap: () {
+                  s.setCountry(c);
+                  Navigator.pop(ctx);
+                },
+              ),
+          ],
+        ),
       );
+    },
+  );
 
-  Future<void> _pickServices(BuildContext context) => showModalBottomSheet<void>(
+  Future<void> _pickServices(BuildContext context) =>
+      showModalBottomSheet<void>(
         context: context,
         isScrollControlled: true,
         builder: (ctx) {
@@ -173,9 +238,15 @@ class SettingsScreen extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Your services', style: Theme.of(ctx).textTheme.titleLarge),
+                  Text(
+                    'Your services',
+                    style: Theme.of(ctx).textTheme.titleLarge,
+                  ),
                   const SizedBox(height: 4),
-                  const Text('These show first, marked “You have it”.', style: TextStyle(color: Palette.muted)),
+                  const Text(
+                    'These show first, marked “You have it”.',
+                    style: TextStyle(color: Palette.muted),
+                  ),
                   const SizedBox(height: 16),
                   Wrap(
                     spacing: 8,
@@ -202,9 +273,14 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Reset LeDark?'),
-        content: const Text('This clears your preferences, PIN and My List on this phone. It can’t be undone.'),
+        content: const Text(
+          'This clears your preferences, PIN and My List on this phone. It can’t be undone.',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text('Reset', style: TextStyle(color: Palette.blood)),
@@ -213,7 +289,11 @@ class SettingsScreen extends StatelessWidget {
       ),
     );
     if (yes != true) return;
-    if (s.pinEnabled && context.mounted && !await PinScreen.ask(context, PinMode.verify)) return;
+    if (s.pinEnabled &&
+        context.mounted &&
+        !await PinScreen.ask(context, PinMode.verify)) {
+      return;
+    }
     if (context.mounted) Navigator.of(context).popUntil((r) => r.isFirst);
     await s.reset();
   }

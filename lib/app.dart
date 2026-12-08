@@ -36,7 +36,9 @@ class _LeDarkAppState extends State<LeDarkApp> {
       onHide: () => _hiddenAt = DateTime.now(),
       onShow: () {
         final at = _hiddenAt;
-        if (at != null && DateTime.now().difference(at) > _relockAfter) widget.state.lock();
+        if (at != null && DateTime.now().difference(at) > _relockAfter) {
+          widget.state.lock();
+        }
       },
     );
   }
@@ -72,7 +74,11 @@ class _LeDarkAppState extends State<LeDarkApp> {
           children: [
             child!,
             if (AppScope.of(context).locked && AppScope.of(context).onboarded)
-              Navigator(onGenerateRoute: (_) => MaterialPageRoute<void>(builder: (_) => const PinScreen.unlock())),
+              Navigator(
+                onGenerateRoute: (_) => MaterialPageRoute<void>(
+                  builder: (_) => const PinScreen.unlock(),
+                ),
+              ),
           ],
         ),
       ),
@@ -97,7 +103,10 @@ class _Gate extends StatelessWidget {
     } else {
       child = const Shell();
     }
-    return AnimatedSwitcher(duration: const Duration(milliseconds: 350), child: child);
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 350),
+      child: child,
+    );
   }
 }
 
@@ -111,7 +120,12 @@ class Shell extends StatefulWidget {
 class _ShellState extends State<Shell> {
   int _tab = 0;
 
-  static const _pages = [HomeScreen(), BrowseScreen(), SearchScreen(), MyListScreen()];
+  static const _pages = [
+    HomeScreen(),
+    BrowseScreen(),
+    SearchScreen(),
+    MyListScreen(),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +147,10 @@ class _ShellState extends State<Shell> {
             selectedIcon: Icon(Icons.grid_view_rounded),
             label: 'Worlds',
           ),
-          const NavigationDestination(icon: Icon(Icons.search_rounded), label: 'Search'),
+          const NavigationDestination(
+            icon: Icon(Icons.search_rounded),
+            label: 'Search',
+          ),
           NavigationDestination(
             icon: Badge(
               isLabelVisible: listCount > 0,

@@ -11,7 +11,9 @@ void main() {
   late Catalog catalog;
 
   setUpAll(() {
-    catalog = Catalog.parse(File('assets/data/catalog.json').readAsStringSync());
+    catalog = Catalog.parse(
+      File('assets/data/catalog.json').readAsStringSync(),
+    );
   });
 
   Future<AppState> state(Map<String, Object> values) async {
@@ -48,7 +50,14 @@ void main() {
   });
 
   testWidgets('home shows four picks and opens a title page', (tester) async {
-    await pumpApp(tester, await state({'ageVerified': true, 'onboarded': true, 'moods': ['dark_fantasy']}));
+    await pumpApp(
+      tester,
+      await state({
+        'ageVerified': true,
+        'onboarded': true,
+        'moods': ['dark_fantasy'],
+      }),
+    );
     expect(find.text('Tonight.'), findsOneWidget);
     for (final verb in ['WATCH', 'READ', 'PLAY']) {
       expect(find.text(verb), findsWidgets);

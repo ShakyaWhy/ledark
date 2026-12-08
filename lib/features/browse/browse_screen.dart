@@ -39,7 +39,9 @@ class BrowseScreen extends StatelessWidget {
             ],
           ),
         ),
-        body: TabBarView(children: [for (final w in World.values) _WorldTab(w)]),
+        body: TabBarView(
+          children: [for (final w in World.values) _WorldTab(w)],
+        ),
       ),
     );
   }
@@ -53,8 +55,12 @@ class _WorldTab extends StatefulWidget {
   State<_WorldTab> createState() => _WorldTabState();
 }
 
-class _WorldTabState extends State<_WorldTab> with AutomaticKeepAliveClientMixin {
+class _WorldTabState extends State<_WorldTab>
+    with AutomaticKeepAliveClientMixin {
   Mood? _mood;
+
+  /// TV & Movies only: null = all, 'Series' or 'Movie'.
+  String? _format;
 
   @override
   bool get wantKeepAlive => true;
@@ -63,11 +69,36 @@ class _WorldTabState extends State<_WorldTab> with AutomaticKeepAliveClientMixin
   Widget build(BuildContext context) {
     super.build(context);
     final s = AppScope.of(context);
-    final works = s.worksIn(widget.world, mood: _mood);
-    final hidden = s.catalog.works.where((w) => w.world == widget.world && !s.visible(w)).length;
+    final works = s.worksIn(widget.world, mood: _mood, format: _format);
+    final hidden = s.catalog.works
+        .where((w) => w.world == widget.world && !s.visible(w))
+        .length;
 
     return CustomScrollView(
       slivers: [
+        if (widget.world == World.tv)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: SegmentedButton<String>(
+                segments: const [
+                  ButtonSegment(value: 'all', label: Text('All')),
+                  ButtonSegment(value: 'Series', label: Text('Series')),
+                  ButtonSegment(value: 'Movie', label: Text('Movies')),
+                ],
+                selected: {_format ?? 'all'},
+                showSelectedIcon: false,
+                style: SegmentedButton.styleFrom(
+                  selectedBackgroundColor: Palette.blood.withValues(alpha: 0.2),
+                  selectedForegroundColor: Palette.text,
+                  side: const BorderSide(color: Palette.line),
+                  textStyle: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                onSelectionChanged: (v) =>
+                    setState(() => _format = v.first == 'all' ? null : v.first),
+              ),
+            ),
+          ),
         SliverToBoxAdapter(
           child: SizedBox(
             height: 60,
@@ -110,7 +141,10 @@ class _WorldTabState extends State<_WorldTab> with AutomaticKeepAliveClientMixin
                 childAspectRatio: 2 / 3,
               ),
               itemCount: works.length,
-              itemBuilder: (_, i) => PosterTile(works[i], onTap: () => openWork(context, works[i])),
+              itemBuilder: (_, i) => PosterTile(
+                works[i],
+                onTap: () => openWork(context, works[i]),
+              ),
             ),
           ),
         if (hidden > 0)
@@ -119,12 +153,19 @@ class _WorldTabState extends State<_WorldTab> with AutomaticKeepAliveClientMixin
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
               child: Row(
                 children: [
-                  const Icon(Icons.shield_outlined, size: 16, color: Palette.faint),
+                  const Icon(
+                    Icons.shield_outlined,
+                    size: 16,
+                    color: Palette.faint,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       '$hidden hidden by your comfort limits',
-                      style: const TextStyle(color: Palette.faint, fontSize: 13),
+                      style: const TextStyle(
+                        color: Palette.faint,
+                        fontSize: 13,
+                      ),
                     ),
                   ),
                 ],

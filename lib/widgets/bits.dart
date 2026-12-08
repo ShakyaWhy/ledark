@@ -1,0 +1,200 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../core/models.dart';
+import '../core/theme.dart';
+
+class Wordmark extends StatelessWidget {
+  const Wordmark({super.key, this.size = 26});
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text.rich(
+      TextSpan(children: [
+        TextSpan(text: 'Le', style: TextStyle(color: Palette.muted, fontWeight: FontWeight.w300)),
+        const TextSpan(text: 'Dark', style: TextStyle(color: Palette.text, fontWeight: FontWeight.w900)),
+        const TextSpan(text: '.', style: TextStyle(color: Palette.blood, fontWeight: FontWeight.w900)),
+      ]),
+      style: TextStyle(fontSize: size, letterSpacing: -1.0, height: 1),
+    );
+  }
+}
+
+class MoodChip extends StatelessWidget {
+  const MoodChip(this.mood, {super.key, this.selected = false, this.onTap, this.dense = false});
+  final Mood mood;
+  final bool selected;
+  final VoidCallback? onTap;
+  final bool dense;
+
+  @override
+  Widget build(BuildContext context) {
+    final chip = AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      padding: EdgeInsets.symmetric(horizontal: dense ? 10 : 14, vertical: dense ? 6 : 10),
+      decoration: BoxDecoration(
+        color: selected ? Palette.blood.withValues(alpha: 0.16) : Palette.surface,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: selected ? Palette.blood : Palette.line, width: selected ? 1.4 : 1),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(mood.emoji, style: TextStyle(fontSize: dense ? 12 : 15)),
+          SizedBox(width: dense ? 5 : 7),
+          Text(
+            mood.label,
+            style: TextStyle(
+              fontSize: dense ? 12 : 14,
+              fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+              color: selected ? Palette.text : Palette.muted,
+            ),
+          ),
+        ],
+      ),
+    );
+    if (onTap == null) return chip;
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: GestureDetector(onTap: onTap, behavior: HitTestBehavior.opaque, child: chip),
+    );
+  }
+}
+
+/// Five-bar maturity readout, each 1-10.
+class MaturityBars extends StatelessWidget {
+  const MaturityBars(this.work, {super.key});
+  final Work work;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        for (final b in Bar.values)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Semantics(
+              label: '${b.label} ${work.level(b)} out of 10',
+              excludeSemantics: true,
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 96,
+                    child: Text(b.label, style: const TextStyle(color: Palette.muted, fontWeight: FontWeight.w600)),
+                  ),
+                  Expanded(child: _Segments(work.level(b))),
+                  SizedBox(
+                    width: 34,
+                    child: Text(
+                      '${work.level(b)}',
+                      textAlign: TextAlign.right,
+                      style: TextStyle(fontWeight: FontWeight.w900, color: Palette.level(work.level(b))),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _Segments extends StatelessWidget {
+  const _Segments(this.value);
+  final int value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        for (var i = 1; i <= 10; i++)
+          Expanded(
+            child: Container(
+              height: 10,
+              margin: const EdgeInsets.symmetric(horizontal: 1.5),
+              decoration: BoxDecoration(
+                color: i <= value ? Palette.level(value) : Palette.raised,
+                borderRadius: BorderRadius.circular(3),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Compact peak-level pill, e.g. "18+ · 9".
+class HeatPill extends StatelessWidget {
+  const HeatPill(this.work, {super.key});
+  final Work work;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Palette.level(work.peak);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: c.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: c.withValues(alpha: 0.5)),
+      ),
+      child: Text(
+        'HEAT ${work.peak}',
+        style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w900, letterSpacing: 1, color: c),
+      ),
+    );
+  }
+}
+
+class SectionLabel extends StatelessWidget {
+  const SectionLabel(this.text, {super.key, this.trailing});
+  final String text;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              text.toUpperCase(),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Palette.muted),
+            ),
+          ),
+          ?trailing,
+        ],
+      ),
+    );
+  }
+}
+
+class EmptyNote extends StatelessWidget {
+  const EmptyNote({super.key, required this.icon, required this.title, required this.body, this.action});
+  final IconData icon;
+  final String title;
+  final String body;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 40, color: Palette.faint),
+          const SizedBox(height: 14),
+          Text(title, style: t.titleMedium, textAlign: TextAlign.center),
+          const SizedBox(height: 6),
+          Text(body, style: t.bodyMedium?.copyWith(color: Palette.muted), textAlign: TextAlign.center),
+          if (action != null) ...[const SizedBox(height: 18), action!],
+        ],
+      ),
+    );
+  }
+}

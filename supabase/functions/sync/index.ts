@@ -635,19 +635,48 @@ async function tmdbChanges(db: SupabaseClient): Promise<number> {
   return (r.data as number) ?? 0;
 }
 
-Deno.serve(async (req) => {
-  const key = req.headers.get("apikey") ?? req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
-  if (!key) return Response.json({ error: "Forbidden: call with the secret key" }, { status: 403 });
-  const url = Deno.env.get("SUPABASE_URL")!;
-  const db = createClient(url, key, { auth: { persistSession: false } });
+/// Constant-time string compare, so the token can't be guessed by timing.
+function sameSecret(a: string, b: string): boolean {
+  if (!a || !b || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
 
-  // Only the secret key may run a sync.
-  const who = await db.rpc("caller_role");
-  if (who.error || who.data !== "service_role") {
-    return Response.json({ error: "Forbidden: call with the secret key" }, { status: 403 });
+Deno.serve(async (req) => {
+  const url = Deno.env.get("SUPABASE_URL")!;
+  const params = new URL(req.url).searchParams;
+  const forbidden = () => Response.json({ error: "Forbidden" }, { status: 403 });
+
+  // Ways in (a third, the scheduler's one-time code, is handled first below):
+  //  1. A scheduler sends the crawl-only token (x-crawl-token). It can start a
+  //     normal crawl and nothing else; the function writes with its own key.
+  //  2. The owner's tool sends the secret key, which can also force `full`.
+  const crawlToken = req.headers.get("x-crawl-token") ?? "";
+  const crawlNonce = req.headers.get("x-crawl-nonce") ?? "";
+  let db: SupabaseClient;
+  if (crawlNonce) {
+    // 3. The database's own scheduler: a one-time code it just generated.
+    const ownKey = Deno.env.get("LEDARK_SECRET_KEY");
+    if (!ownKey || params.get("full") === "1") return forbidden();
+    db = createClient(url, ownKey, { auth: { persistSession: false } });
+    const burned = await db.rpc("consume_crawl_nonce", { p_nonce: crawlNonce });
+    if (burned.error || burned.data !== true) return forbidden();
+  } else if (crawlToken) {
+    const ownKey = Deno.env.get("LEDARK_SECRET_KEY");
+    if (!ownKey || !sameSecret(crawlToken, Deno.env.get("CRAWL_TOKEN") ?? "")) return forbidden();
+    if (params.get("full") === "1") return Response.json({ error: "full refresh needs the secret key" }, { status: 403 });
+    db = createClient(url, ownKey, { auth: { persistSession: false } });
+  } else {
+    const key = req.headers.get("apikey") ?? req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
+    if (!key) return forbidden();
+    db = createClient(url, key, { auth: { persistSession: false } });
   }
 
-  const params = new URL(req.url).searchParams;
+  // Whatever the way in, the database must see the service role.
+  const who = await db.rpc("caller_role");
+  if (who.error || who.data !== "service_role") return forbidden();
+
   const mode = params.get("mode") ?? "work";
   const budget = Math.min(Number(params.get("budget") ?? 100_000), 140_000);
   const only = params.get("source") as Source | null;

@@ -68,6 +68,27 @@ class SettingsScreen extends StatelessWidget {
           _Group(
             children: [
               SwitchListTile(
+                secondary: const Icon(Icons.notifications_none_rounded),
+                title: const Text('Weekly gems reminder'),
+                subtitle: const Text(
+                  'Monday evening: the 4 new hidden gems for the week',
+                ),
+                value: s.weeklyReminder,
+                onChanged: (v) async {
+                  final ok = await s.setWeeklyReminder(v);
+                  if (!ok && context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Notifications are off for LeDark in your phone settings.',
+                        ),
+                      ),
+                    );
+                  }
+                },
+              ),
+              const Divider(indent: 16),
+              SwitchListTile(
                 secondary: const Icon(Icons.diamond_outlined),
                 title: const Text('Hidden gems first'),
                 subtitle: const Text(

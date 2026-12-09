@@ -11,8 +11,6 @@ import 'trailer_bouquet.dart';
 import '../tonight/check_in.dart';
 import '../deck/gem_deck.dart';
 
-import 'dart:math';
-
 import '../tonight/reveal_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -604,28 +602,6 @@ class _CheckInCard extends StatelessWidget {
   }
 }
 
-/// Monday-to-Sunday set of gems: 2 to watch, 2 to read. Same all week.
-({DateTime monday, List<Work> works}) weeklyDrop(AppState s, {DateTime? now}) {
-  final today = now ?? DateTime.now();
-  final monday = DateTime(
-    today.year,
-    today.month,
-    today.day,
-  ).subtract(Duration(days: today.weekday - 1));
-  final week = monday.difference(DateTime(2026)).inDays ~/ 7;
-  List<Work> pick(Realm r) {
-    final pool =
-        s.catalog.works
-            .where((w) => w.isGem && w.world.realm == r && s.visible(w))
-            .toList()
-          ..sort((a, b) => a.id.compareTo(b.id)); // stable before shuffling
-    pool.shuffle(Random(week * 31 + r.index));
-    return pool.take(2).toList();
-  }
-
-  return (monday: monday, works: [...pick(Realm.screen), ...pick(Realm.read)]);
-}
-
 class _WeeklyDrop extends StatelessWidget {
   const _WeeklyDrop();
 
@@ -646,7 +622,8 @@ class _WeeklyDrop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final drop = weeklyDrop(AppScope.of(context));
+    final s = AppScope.of(context);
+    final drop = s.weeklyDrop();
     if (drop.works.isEmpty) return const SizedBox.shrink();
     final m = drop.monday;
     return Column(

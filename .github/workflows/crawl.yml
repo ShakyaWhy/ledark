@@ -1,0 +1,28 @@
+# Backup way to run the LeDark crawler: the main schedule is pg_cron inside
+# Supabase (see supabase/manual/schedule_crawler.sql). Manual only, so it never
+# fails on a timer when the secrets below are not set.
+#
+# Setup (once): GitHub repo > Settings > Secrets and variables > Actions >
+#   New repository secret:  SUPABASE_URL         (https://<ref>.supabase.co)
+#   New repository secret:  CRAWL_TOKEN          (same value as the CRAWL_TOKEN Edge Function secret)
+name: crawl
+
+on:
+  workflow_dispatch: {}     # Actions tab > crawl > "Run workflow"
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run one crawler pass
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          CRAWL_TOKEN: ${{ secrets.CRAWL_TOKEN }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$CRAWL_TOKEN" ]; then
+            echo "Add SUPABASE_URL and CRAWL_TOKEN as repository secrets."; exit 1
+          fi
+          curl -sS --fail-with-body -m 170 -X POST "$SUPABASE_URL/functions/v1/sync?mode=all" \
+            -H "x-crawl-token: $CRAWL_TOKEN" -H "Content-Type: application/json" -d '{}' \
+            | python3 -c "import json,sys; r=json.load(sys.stdin); print({k: r.get(k) for k in ('ok','failed','seconds','tmdb_changed','enqueued')}); sys.exit(1 if r.get('failed') else 0)"

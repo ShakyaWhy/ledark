@@ -26,6 +26,9 @@ Future<void> main() async {
   final state = AppState(prefs, remote.cachedOr(results[1] as Catalog));
   runApp(LeDarkApp(state: state));
 
+  // Keep the weekly reminder pointing at the coming week's titles.
+  state.planWeeklyReminder().ignore();
+
   // Fresh data from the backend, without blocking start-up.
   debugPrint(
     'Catalogue: ${state.catalog.works.length} titles on device, stale=${remote.isStale}',

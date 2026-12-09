@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "note": "Hand-curated seed. Moods, maturity, triggers and vibe lines are LeDark's own curation. Availability is a starting point and must be verified per country before launch (LEDARK-18).",
   "presets": {
     "NETFLIX": {
@@ -4071,6 +4071,726 @@
       "where": {}
     },
     {
+      "id": "rosemarys-baby-1968",
+      "ids": {
+        "tmdb_id": 805,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Rosemary's Baby",
+      "year": 1968,
+      "by": "Roman Polanski",
+      "fmt": "Movie",
+      "rating": 7.8,
+      "vibe": "A young wife in a grand old New York building starts to suspect her pregnancy matters a lot to the neighbours.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 3,
+        "s": 6,
+        "g": 2
+      },
+      "tw": [
+        "Sexual assault",
+        "Cults",
+        "Pregnancy horror"
+      ],
+      "rel": [],
+      "tags": [
+        "folk-horror",
+        "supernatural"
+      ],
+      "where": {}
+    },
+    {
+      "id": "deep-red",
+      "ids": {
+        "tmdb_id": 20126,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Deep Red",
+      "year": 1975,
+      "by": "Dario Argento",
+      "fmt": "Movie",
+      "rating": 7.7,
+      "vibe": "A pianist sees a psychic murdered in Turin, and can't stop thinking about a painting that vanished from the hall.",
+      "moods": [
+        "horror",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 8,
+        "s": 2,
+        "g": 8
+      },
+      "tw": [
+        "Graphic murder"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "slasher"
+      ],
+      "where": {}
+    },
+    {
+      "id": "suspiria-1977",
+      "ids": {
+        "tmdb_id": 11906,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Suspiria",
+      "year": 1977,
+      "by": "Dario Argento",
+      "fmt": "Movie",
+      "rating": 7.4,
+      "vibe": "An American dancer arrives at a famous German ballet academy on the night a student is murdered.",
+      "moods": [
+        "horror",
+        "dark_fantasy"
+      ],
+      "m": {
+        "v": 8,
+        "s": 2,
+        "g": 8
+      },
+      "tw": [
+        "Graphic violence"
+      ],
+      "rel": [],
+      "tags": [
+        "folk-horror",
+        "supernatural"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-omen-1976",
+      "ids": {
+        "tmdb_id": 794,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Omen",
+      "year": 1976,
+      "by": "Richard Donner",
+      "fmt": "Movie",
+      "rating": 7.4,
+      "vibe": "An American diplomat secretly adopts a newborn after his own son dies. Strange deaths follow the boy.",
+      "moods": [
+        "horror"
+      ],
+      "m": {
+        "v": 7,
+        "s": 1,
+        "g": 7
+      },
+      "tw": [
+        "Child death",
+        "Animal attacks",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural"
+      ],
+      "where": {}
+    },
+    {
+      "id": "jacobs-ladder",
+      "ids": {
+        "tmdb_id": 2291,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Jacob's Ladder",
+      "year": 1990,
+      "by": "Adrian Lyne",
+      "fmt": "Movie",
+      "rating": 7.4,
+      "vibe": "A Vietnam veteran working as a postman in New York starts seeing things that can't be there.",
+      "moods": [
+        "mind_bending",
+        "horror"
+      ],
+      "m": {
+        "v": 6,
+        "s": 4,
+        "g": 5
+      },
+      "tw": [
+        "War trauma",
+        "Child death",
+        "Drug experiments"
+      ],
+      "rel": [],
+      "tags": [
+        "war"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-wicker-man-1973",
+      "ids": {
+        "tmdb_id": 16307,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Wicker Man",
+      "year": 1973,
+      "by": "Robin Hardy",
+      "fmt": "Movie",
+      "rating": 7.3,
+      "vibe": "A devout police sergeant flies to a remote Scottish island to find a missing girl. The islanders say she never existed.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 4,
+        "s": 6,
+        "g": 2
+      },
+      "tw": [
+        "Cults",
+        "Nudity",
+        "Animal sacrifice"
+      ],
+      "rel": [],
+      "tags": [
+        "folk-horror"
+      ],
+      "where": {}
+    },
+    {
+      "id": "shutter-2004",
+      "ids": {
+        "tmdb_id": 17111,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Shutter",
+      "year": 2004,
+      "by": "Parkpoom Wongpoom & Banjong Pisanthanakun",
+      "fmt": "Movie",
+      "rating": 7.3,
+      "vibe": "After a hit-and-run, a young photographer finds a pale shape appearing in his pictures.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 5,
+        "s": 3,
+        "g": 4
+      },
+      "tw": [
+        "Sexual assault",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural"
+      ],
+      "where": {}
+    },
+    {
+      "id": "funny-games-1997",
+      "ids": {
+        "tmdb_id": 10234,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Funny Games",
+      "year": 1997,
+      "by": "Michael Haneke",
+      "fmt": "Movie",
+      "rating": 7.3,
+      "vibe": "Two polite young men in white gloves ask a family on holiday if they can borrow some eggs.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 8,
+        "s": 1,
+        "g": 5
+      },
+      "tw": [
+        "Home invasion",
+        "Torture",
+        "Child death"
+      ],
+      "rel": [],
+      "tags": [
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "martyrs-2008",
+      "ids": {
+        "tmdb_id": 9539,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Martyrs",
+      "year": 2008,
+      "by": "Pascal Laugier",
+      "fmt": "Movie",
+      "rating": 7.3,
+      "vibe": "Fifteen years after escaping captivity, a young woman finds the family she believes was responsible.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 10,
+        "s": 1,
+        "g": 10
+      },
+      "tw": [
+        "Torture",
+        "Child abuse",
+        "Extreme violence"
+      ],
+      "rel": [],
+      "tags": [
+        "body-horror",
+        "revenge"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-orphanage",
+      "ids": {
+        "tmdb_id": 6537,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Orphanage",
+      "year": 2007,
+      "by": "J. A. Bayona",
+      "fmt": "Movie",
+      "rating": 7.2,
+      "vibe": "A woman reopens the orphanage she grew up in, and her son starts making new invisible friends.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 4,
+        "s": 1,
+        "g": 4
+      },
+      "tw": [
+        "Child disappearance",
+        "Grief"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural"
+      ],
+      "where": {}
+    },
+    {
+      "id": "possession-1981",
+      "ids": {
+        "tmdb_id": 21484,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Possession",
+      "year": 1981,
+      "by": "Andrzej Żuławski",
+      "fmt": "Movie",
+      "rating": 7.3,
+      "vibe": "A spy comes home to West Berlin to find his wife wants a divorce, and won't say who for.",
+      "moods": [
+        "horror",
+        "dark_romance",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 8,
+        "s": 7,
+        "g": 8
+      },
+      "tw": [
+        "Domestic violence",
+        "Body horror",
+        "Self-harm"
+      ],
+      "rel": [],
+      "tags": [
+        "body-horror"
+      ],
+      "where": {}
+    },
+    {
+      "id": "braindead",
+      "ids": {
+        "tmdb_id": 763,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Braindead",
+      "year": 1992,
+      "by": "Peter Jackson",
+      "fmt": "Movie",
+      "rating": 7.4,
+      "vibe": "A mama's boy in 1950s New Zealand tries to hide that his mother was bitten by a Sumatran rat-monkey.",
+      "moods": [
+        "wicked_comedy",
+        "horror"
+      ],
+      "m": {
+        "v": 9,
+        "s": 3,
+        "g": 10
+      },
+      "tw": [
+        "Extreme gore"
+      ],
+      "rel": [],
+      "tags": [
+        "dark-comedy",
+        "gore",
+        "zombie"
+      ],
+      "where": {}
+    },
+    {
+      "id": "dog-day-afternoon",
+      "ids": {
+        "tmdb_id": 968,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Dog Day Afternoon",
+      "year": 1975,
+      "by": "Sidney Lumet",
+      "fmt": "Movie",
+      "rating": 7.9,
+      "vibe": "A Brooklyn bank robbery that should take ten minutes turns into a live-TV standoff on the hottest day of summer.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 4,
+        "s": 3,
+        "g": 2
+      },
+      "tw": [
+        "Hostage situation"
+      ],
+      "rel": [],
+      "tags": [
+        "heist",
+        "true-story"
+      ],
+      "where": {}
+    },
+    {
+      "id": "primal-fear",
+      "ids": {
+        "tmdb_id": 1592,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Primal Fear",
+      "year": 1996,
+      "by": "Gregory Hoblit",
+      "fmt": "Movie",
+      "rating": 7.7,
+      "vibe": "A showboating Chicago lawyer takes the case of a stammering altar boy accused of killing an archbishop.",
+      "moods": [
+        "mind_bending",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 6,
+        "s": 4,
+        "g": 4
+      },
+      "tw": [
+        "Sexual abuse",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "line-of-duty",
+      "ids": {
+        "tmdb_id": 43982,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Line of Duty",
+      "year": 2012,
+      "by": "Jed Mercurio",
+      "fmt": "Series",
+      "rating": 8.2,
+      "vibe": "An anti-corruption unit investigates fellow police officers, and every interview is a duel.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 6,
+        "s": 2,
+        "g": 4
+      },
+      "tw": [
+        "Police corruption",
+        "Violence"
+      ],
+      "rel": [],
+      "tags": [
+        "police"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-shield",
+      "ids": {
+        "tmdb_id": 1414,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "The Shield",
+      "year": 2002,
+      "by": "Shawn Ryan",
+      "fmt": "Series",
+      "rating": 8.2,
+      "vibe": "An LA detective runs a street unit that cleans up the neighbourhood, and helps itself along the way.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 8,
+        "s": 5,
+        "g": 6
+      },
+      "tw": [
+        "Police brutality",
+        "Drug trade"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster",
+        "police"
+      ],
+      "where": {}
+    },
+    {
+      "id": "mare-of-easttown",
+      "ids": {
+        "tmdb_id": 115004,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Mare of Easttown",
+      "year": 2021,
+      "by": "Brad Ingelsby",
+      "fmt": "Series",
+      "rating": 8.2,
+      "vibe": "A small-town Pennsylvania detective investigates a young mother's murder while her own life comes apart.",
+      "moods": [
+        "slow_crime"
+      ],
+      "m": {
+        "v": 5,
+        "s": 3,
+        "g": 3
+      },
+      "tw": [
+        "Murder",
+        "Suicide",
+        "Addiction"
+      ],
+      "rel": [],
+      "tags": [
+        "police"
+      ],
+      "where": {}
+    },
+    {
+      "id": "my-name",
+      "ids": {
+        "tmdb_id": 110356,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "My Name",
+      "year": 2021,
+      "by": "Kim Jin-min & Kim Ba-da",
+      "fmt": "Series",
+      "rating": 8.2,
+      "vibe": "A woman whose father was murdered joins a drug ring, which sends her undercover into the police.",
+      "moods": [
+        "dark_addictive",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 9,
+        "s": 3,
+        "g": 7
+      },
+      "tw": [
+        "Violence",
+        "Drug trade"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster",
+        "police",
+        "revenge"
+      ],
+      "where": {}
+    },
+    {
+      "id": "el-marginal",
+      "ids": {
+        "tmdb_id": 67166,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "El marginal",
+      "year": 2016,
+      "by": "Sebastián Ortega & Adrián Caetano",
+      "fmt": "Series",
+      "rating": 8.2,
+      "vibe": "An ex-cop goes into a brutal Buenos Aires prison as a fake inmate to find a judge's kidnapped daughter.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 8,
+        "s": 4,
+        "g": 6
+      },
+      "tw": [
+        "Prison violence",
+        "Kidnapping"
+      ],
+      "rel": [],
+      "tags": [
+        "prison"
+      ],
+      "where": {}
+    },
+    {
+      "id": "brassic",
+      "ids": {
+        "tmdb_id": 92621,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Brassic",
+      "year": 2019,
+      "by": "Daniel Brocklehurst & Joseph Gilgun",
+      "fmt": "Series",
+      "rating": 8.3,
+      "vibe": "A gang of mates in a northern English town pull small scams to stay one step ahead of the local gangsters.",
+      "moods": [
+        "wicked_comedy",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 4,
+        "s": 6,
+        "g": 2
+      },
+      "tw": [
+        "Drug use",
+        "Sexual content"
+      ],
+      "rel": [],
+      "tags": [
+        "heist",
+        "raunchy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "vincenzo",
+      "ids": {
+        "tmdb_id": 117376,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Vincenzo",
+      "year": 2021,
+      "by": "Park Jae-bum",
+      "fmt": "Series",
+      "rating": 8.5,
+      "vibe": "A Korean-Italian mafia lawyer comes back to Seoul for hidden gold, and fights a conglomerate the mafia way.",
+      "moods": [
+        "wicked_comedy",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 6,
+        "s": 2,
+        "g": 5
+      },
+      "tw": [
+        "Violence"
+      ],
+      "rel": [],
+      "tags": [
+        "dark-comedy",
+        "gangster",
+        "revenge"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-bureau",
+      "ids": {
+        "tmdb_id": 62476,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "The Bureau",
+      "year": 2015,
+      "by": "Éric Rochant",
+      "fmt": "Series",
+      "rating": 8.2,
+      "vibe": "A French spy back from six years undercover in Damascus can't quite let go of the man he pretended to be.",
+      "moods": [
+        "slow_crime",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 6,
+        "s": 4,
+        "g": 4
+      },
+      "tw": [
+        "Torture",
+        "Violence"
+      ],
+      "rel": [],
+      "tags": [
+        "war"
+      ],
+      "where": {}
+    },
+    {
       "id": "berserk",
       "ids": {
         "anilist_id": 30002
@@ -6514,6 +7234,598 @@
       }
     },
     {
+      "id": "made-in-abyss",
+      "ids": {
+        "anilist_id": 86551
+      },
+      "w": "manga",
+      "title": "Made in Abyss",
+      "year": 2012,
+      "by": "Akihito Tsukushi",
+      "fmt": "Manga",
+      "rating": 8.5,
+      "vibe": "A girl and a robot boy climb down into a bottomless pit where every descent costs more to come back from.",
+      "moods": [
+        "dark_fantasy",
+        "horror",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 7,
+        "s": 3,
+        "g": 8
+      },
+      "tw": [
+        "Child endangerment",
+        "Body horror",
+        "Torture"
+      ],
+      "rel": [],
+      "tags": [
+        "body-horror",
+        "survival"
+      ],
+      "where": {
+        "*": [
+          {
+            "p": "Kindle",
+            "t": "buy"
+          },
+          {
+            "p": "BookWalker",
+            "t": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "akira",
+      "ids": {
+        "anilist_id": 30664
+      },
+      "w": "manga",
+      "title": "Akira",
+      "year": 1982,
+      "by": "Katsuhiro Otomo",
+      "fmt": "Manga",
+      "rating": 8.4,
+      "vibe": "Neo-Tokyo, 2019: a biker's best friend is taken by the military, and comes back with power nobody can hold.",
+      "moods": [
+        "mind_bending",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 8,
+        "s": 2,
+        "g": 7
+      },
+      "tw": [
+        "Violence",
+        "Body horror",
+        "Drug use"
+      ],
+      "rel": [],
+      "tags": [
+        "body-horror",
+        "dystopia"
+      ],
+      "where": {
+        "*": [
+          {
+            "p": "Kindle",
+            "t": "buy"
+          },
+          {
+            "p": "BookWalker",
+            "t": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alice-in-borderland",
+      "ids": {
+        "anilist_id": 63031
+      },
+      "w": "manga",
+      "title": "Alice in Borderland",
+      "year": 2010,
+      "by": "Haro Aso",
+      "fmt": "Manga",
+      "rating": 8.2,
+      "vibe": "Three slackers wake in an empty Tokyo where staying alive means winning games, and losing means dying.",
+      "moods": [
+        "mind_bending",
+        "horror",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 8,
+        "s": 3,
+        "g": 7
+      },
+      "tw": [
+        "Death games",
+        "Suicide",
+        "Violence"
+      ],
+      "rel": [],
+      "tags": [
+        "dystopia",
+        "survival"
+      ],
+      "where": {
+        "*": [
+          {
+            "p": "Kindle",
+            "t": "buy"
+          },
+          {
+            "p": "BookWalker",
+            "t": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "devilman",
+      "ids": {
+        "anilist_id": 31474
+      },
+      "w": "manga",
+      "title": "Devilman",
+      "year": 1972,
+      "by": "Go Nagai",
+      "fmt": "Manga",
+      "rating": 8.0,
+      "vibe": "A gentle teenager merges with a demon to fight a demon invasion, and learns what people do when they're afraid.",
+      "moods": [
+        "horror",
+        "dark_fantasy"
+      ],
+      "m": {
+        "v": 9,
+        "s": 5,
+        "g": 9
+      },
+      "tw": [
+        "Mass death",
+        "Gore",
+        "Sexual violence"
+      ],
+      "rel": [],
+      "tags": [
+        "body-horror",
+        "creature"
+      ],
+      "where": {
+        "*": [
+          {
+            "p": "Kindle",
+            "t": "buy"
+          },
+          {
+            "p": "BookWalker",
+            "t": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hellsing",
+      "ids": {
+        "anilist_id": 30267
+      },
+      "w": "manga",
+      "title": "Hellsing",
+      "year": 1997,
+      "by": "Kouta Hirano",
+      "fmt": "Manga",
+      "rating": 8.0,
+      "vibe": "Britain's secret vampire-hunting order has one weapon: a vampire older and hungrier than anything it hunts.",
+      "moods": [
+        "horror",
+        "dark_fantasy"
+      ],
+      "m": {
+        "v": 10,
+        "s": 3,
+        "g": 10
+      },
+      "tw": [
+        "Extreme gore",
+        "War violence"
+      ],
+      "rel": [],
+      "tags": [
+        "gore",
+        "vampire"
+      ],
+      "where": {
+        "*": [
+          {
+            "p": "Kindle",
+            "t": "buy"
+          },
+          {
+            "p": "BookWalker",
+            "t": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shiver-junji-ito",
+      "ids": {
+        "anilist_id": 100758
+      },
+      "w": "manga",
+      "title": "Shiver: Junji Ito Selected Stories",
+      "year": 2015,
+      "by": "Junji Ito",
+      "fmt": "Manga",
+      "rating": 7.9,
+      "vibe": "Nine short nightmares, each built around one wrong detail you won't stop noticing.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 6,
+        "s": 1,
+        "g": 8
+      },
+      "tw": [
+        "Body horror",
+        "Death"
+      ],
+      "rel": [],
+      "tags": [
+        "body-horror",
+        "supernatural"
+      ],
+      "where": {
+        "*": [
+          {
+            "p": "Kindle",
+            "t": "buy"
+          },
+          {
+            "p": "BookWalker",
+            "t": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadows-house",
+      "ids": {
+        "anilist_id": 104063
+      },
+      "w": "manga",
+      "title": "Shadows House",
+      "year": 2018,
+      "by": "Soumatou",
+      "fmt": "Manga",
+      "rating": 8.2,
+      "vibe": "In a mansion of faceless shadow nobles, each one has a living doll who must be its face.",
+      "moods": [
+        "mind_bending",
+        "dark_fantasy"
+      ],
+      "m": {
+        "v": 3,
+        "s": 1,
+        "g": 2
+      },
+      "tw": [
+        "Abuse of servants",
+        "Body horror"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural"
+      ],
+      "where": {
+        "*": [
+          {
+            "p": "Kindle",
+            "t": "buy"
+          },
+          {
+            "p": "BookWalker",
+            "t": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ajin",
+      "ids": {
+        "anilist_id": 79865
+      },
+      "w": "manga",
+      "title": "Ajin: Demi-Human",
+      "year": 2012,
+      "by": "Gamon Sakurai & Tsuina Miura",
+      "fmt": "Manga",
+      "rating": 8.0,
+      "vibe": "A student dies in a road accident and stands back up, and the government wants to know how many times he can.",
+      "moods": [
+        "horror",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 8,
+        "s": 2,
+        "g": 8
+      },
+      "tw": [
+        "Torture",
+        "Violence"
+      ],
+      "rel": [],
+      "tags": [
+        "creature"
+      ],
+      "where": {
+        "*": [
+          {
+            "p": "Kindle",
+            "t": "buy"
+          },
+          {
+            "p": "BookWalker",
+            "t": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "this-monster-wants-to-eat-me",
+      "ids": {
+        "anilist_id": 123777
+      },
+      "w": "manga",
+      "title": "This Monster Wants to Eat Me",
+      "year": 2020,
+      "by": "Sai Naekawa",
+      "fmt": "Manga",
+      "rating": 8.0,
+      "vibe": "A grieving girl who wants to disappear meets a sea creature who promises to eat her when she's most delicious.",
+      "moods": [
+        "dark_romance",
+        "horror"
+      ],
+      "m": {
+        "v": 3,
+        "s": 2,
+        "g": 3
+      },
+      "tw": [
+        "Suicidal ideation",
+        "Grief"
+      ],
+      "rel": [],
+      "tags": [
+        "romance",
+        "supernatural"
+      ],
+      "where": {
+        "*": [
+          {
+            "p": "Kindle",
+            "t": "buy"
+          },
+          {
+            "p": "BookWalker",
+            "t": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "surviving-romance",
+      "ids": {
+        "anilist_id": 128963
+      },
+      "w": "manga",
+      "title": "Surviving Romance",
+      "year": 2021,
+      "by": "Yeon Lee",
+      "fmt": "Webtoon",
+      "rating": 8.1,
+      "vibe": "A class wakes up inside a romance webtoon, and the only way to survive is to play the clichés perfectly.",
+      "moods": [
+        "mind_bending",
+        "wicked_comedy",
+        "horror"
+      ],
+      "m": {
+        "v": 6,
+        "s": 2,
+        "g": 5
+      },
+      "tw": [
+        "Violence",
+        "Death"
+      ],
+      "rel": [],
+      "tags": [
+        "satire",
+        "survival"
+      ],
+      "where": {
+        "*": [
+          {
+            "p": "WEBTOON",
+            "t": "free"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inuyashiki",
+      "ids": {
+        "anilist_id": 85226
+      },
+      "w": "manga",
+      "title": "Inuyashiki",
+      "year": 2014,
+      "by": "Hiroya Oku",
+      "fmt": "Manga",
+      "rating": 7.4,
+      "vibe": "An old man and a teenage boy are rebuilt as machines in the same accident. Only one of them wants to save people.",
+      "moods": [
+        "dark_addictive",
+        "horror"
+      ],
+      "m": {
+        "v": 9,
+        "s": 2,
+        "g": 8
+      },
+      "tw": [
+        "Mass murder",
+        "Violence"
+      ],
+      "rel": [],
+      "tags": [],
+      "where": {
+        "*": [
+          {
+            "p": "Kindle",
+            "t": "buy"
+          },
+          {
+            "p": "BookWalker",
+            "t": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "look-back",
+      "ids": {
+        "anilist_id": 136807
+      },
+      "w": "manga",
+      "title": "Look Back",
+      "year": 2021,
+      "by": "Tatsuki Fujimoto",
+      "fmt": "Manga",
+      "rating": 8.6,
+      "vibe": "Two girls who draw manga, one confident and one shut away at home, become rivals, then partners.",
+      "moods": [
+        "mind_bending"
+      ],
+      "m": {
+        "v": 4,
+        "s": 1,
+        "g": 3
+      },
+      "tw": [
+        "Violence",
+        "Grief",
+        "Death"
+      ],
+      "rel": [],
+      "tags": [],
+      "where": {
+        "*": [
+          {
+            "p": "Kindle",
+            "t": "buy"
+          },
+          {
+            "p": "BookWalker",
+            "t": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "goodbye-eri",
+      "ids": {
+        "anilist_id": 146983
+      },
+      "w": "manga",
+      "title": "Goodbye, Eri",
+      "year": 2022,
+      "by": "Tatsuki Fujimoto",
+      "fmt": "Manga",
+      "rating": 8.5,
+      "vibe": "A boy films his dying mother for a school project, and a strange girl wants him to make another film.",
+      "moods": [
+        "mind_bending",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 3,
+        "s": 1,
+        "g": 2
+      },
+      "tw": [
+        "Terminal illness",
+        "Death of a parent"
+      ],
+      "rel": [],
+      "tags": [],
+      "where": {
+        "*": [
+          {
+            "p": "Kindle",
+            "t": "buy"
+          },
+          {
+            "p": "BookWalker",
+            "t": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kowloon-generic-romance",
+      "ids": {
+        "anilist_id": 112544
+      },
+      "w": "manga",
+      "title": "Kowloon Generic Romance",
+      "year": 2019,
+      "by": "Jun Mayuzuki",
+      "fmt": "Manga",
+      "rating": 7.7,
+      "vibe": "In a nostalgic, crumbling Kowloon, an estate agent falls for a coworker who says she's not the woman he remembers.",
+      "moods": [
+        "dark_romance",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 1,
+        "s": 3,
+        "g": 1
+      },
+      "tw": [
+        "Identity crisis"
+      ],
+      "rel": [],
+      "tags": [
+        "romance"
+      ],
+      "where": {
+        "*": [
+          {
+            "p": "Kindle",
+            "t": "buy"
+          },
+          {
+            "p": "BookWalker",
+            "t": "buy"
+          }
+        ]
+      }
+    },
+    {
       "id": "gone-girl",
       "ids": {
         "openlibrary_id": "OL16239762W",
@@ -8627,6 +9939,454 @@
         "psychological",
         "revenge",
         "romance"
+      ],
+      "where": "BOOK"
+    },
+    {
+      "id": "the-secret-history",
+      "ids": {
+        "openlibrary_id": "OL4321141W",
+        "fame": "famous"
+      },
+      "w": "book",
+      "title": "The Secret History",
+      "year": 1992,
+      "by": "Donna Tartt",
+      "fmt": "Novel",
+      "rating": 4.1,
+      "vibe": "A scholarship boy joins an elite clique of classics students in Vermont, and the first page tells you one of them dies.",
+      "moods": [
+        "mind_bending",
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 5,
+        "s": 3,
+        "g": 3
+      },
+      "tw": [
+        "Murder",
+        "Drug use",
+        "Implied incest"
+      ],
+      "rel": [],
+      "tags": [],
+      "where": "BOOK"
+    },
+    {
+      "id": "we-have-always-lived-in-the-castle",
+      "ids": {
+        "openlibrary_id": "OL3171087W",
+        "fame": "known"
+      },
+      "w": "book",
+      "title": "We Have Always Lived in the Castle",
+      "year": 1962,
+      "by": "Shirley Jackson",
+      "fmt": "Novel",
+      "rating": 4.2,
+      "vibe": "Two sisters and their uncle live shut away in the family house since the night the rest of the family was poisoned.",
+      "moods": [
+        "mind_bending",
+        "horror"
+      ],
+      "m": {
+        "v": 3,
+        "s": 1,
+        "g": 1
+      },
+      "tw": [
+        "Poisoning",
+        "Mob violence"
+      ],
+      "rel": [],
+      "tags": [],
+      "where": "BOOK"
+    },
+    {
+      "id": "bird-box",
+      "ids": {
+        "openlibrary_id": "OL19976661W",
+        "fame": "known"
+      },
+      "w": "book",
+      "title": "Bird Box",
+      "year": 2014,
+      "by": "Josh Malerman",
+      "fmt": "Novel",
+      "rating": 4.6,
+      "vibe": "Something outside drives anyone who sees it to violence, so a mother rows her children downriver blindfolded.",
+      "moods": [
+        "horror"
+      ],
+      "m": {
+        "v": 6,
+        "s": 2,
+        "g": 5
+      },
+      "tw": [
+        "Suicide",
+        "Child endangerment"
+      ],
+      "rel": [],
+      "tags": [
+        "dystopia",
+        "survival"
+      ],
+      "where": "BOOK"
+    },
+    {
+      "id": "misery",
+      "ids": {
+        "openlibrary_id": "OL81634W",
+        "fame": "famous"
+      },
+      "w": "book",
+      "title": "Misery",
+      "year": 1987,
+      "by": "Stephen King",
+      "fmt": "Novel",
+      "rating": 4.2,
+      "vibe": "A bestselling novelist wakes after a car crash in the home of his number one fan.",
+      "moods": [
+        "horror",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 8,
+        "s": 1,
+        "g": 8
+      },
+      "tw": [
+        "Captivity",
+        "Torture",
+        "Addiction"
+      ],
+      "rel": [],
+      "tags": [],
+      "where": "BOOK"
+    },
+    {
+      "id": "dark-places",
+      "ids": {
+        "openlibrary_id": "OL5842017W",
+        "fame": "known"
+      },
+      "w": "book",
+      "title": "Dark Places",
+      "year": 2009,
+      "by": "Gillian Flynn",
+      "fmt": "Novel",
+      "rating": 4.0,
+      "vibe": "The sole survivor of her family's massacre, broke at 31, agrees to revisit the night her brother was convicted.",
+      "moods": [
+        "slow_crime",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 7,
+        "s": 4,
+        "g": 6
+      },
+      "tw": [
+        "Family murder",
+        "Satanic panic",
+        "Poverty"
+      ],
+      "rel": [],
+      "tags": [],
+      "where": "BOOK"
+    },
+    {
+      "id": "the-collector",
+      "ids": {
+        "openlibrary_id": "OL15008W",
+        "fame": "known"
+      },
+      "w": "book",
+      "title": "The Collector",
+      "year": 1963,
+      "by": "John Fowles",
+      "fmt": "Novel",
+      "rating": 4.0,
+      "vibe": "A lonely clerk who collects butterflies wins the pools, and decides to collect the art student he has watched for years.",
+      "moods": [
+        "mind_bending",
+        "dark_romance"
+      ],
+      "m": {
+        "v": 4,
+        "s": 2,
+        "g": 1
+      },
+      "tw": [
+        "Kidnapping",
+        "Captivity"
+      ],
+      "rel": [],
+      "tags": [],
+      "where": "BOOK"
+    },
+    {
+      "id": "never-let-me-go",
+      "ids": {
+        "openlibrary_id": "OL59038W",
+        "fame": "famous"
+      },
+      "w": "book",
+      "title": "Never Let Me Go",
+      "year": 2005,
+      "by": "Kazuo Ishiguro",
+      "fmt": "Novel",
+      "rating": 3.9,
+      "vibe": "Three friends look back on a boarding school where the teachers never quite told them why they were special.",
+      "moods": [
+        "mind_bending",
+        "dark_romance"
+      ],
+      "m": {
+        "v": 1,
+        "s": 3,
+        "g": 1
+      },
+      "tw": [
+        "Terminal illness",
+        "Grief"
+      ],
+      "rel": [],
+      "tags": [
+        "dystopia"
+      ],
+      "where": "BOOK"
+    },
+    {
+      "id": "mexican-gothic",
+      "ids": {
+        "openlibrary_id": "OL20759125W",
+        "fame": "known"
+      },
+      "w": "book",
+      "title": "Mexican Gothic",
+      "year": 2020,
+      "by": "Silvia Moreno-Garcia",
+      "fmt": "Novel",
+      "rating": 4.0,
+      "vibe": "1950: a socialite heads to a decaying mansion in the Mexican hills after a frantic letter from her newly married cousin.",
+      "moods": [
+        "horror",
+        "dark_fantasy"
+      ],
+      "m": {
+        "v": 6,
+        "s": 4,
+        "g": 6
+      },
+      "tw": [
+        "Incest",
+        "Body horror",
+        "Eugenics"
+      ],
+      "rel": [],
+      "tags": [
+        "body-horror",
+        "supernatural"
+      ],
+      "where": "BOOK"
+    },
+    {
+      "id": "and-then-there-were-none",
+      "ids": {
+        "openlibrary_id": "OL471565W",
+        "fame": "famous"
+      },
+      "w": "book",
+      "title": "And Then There Were None",
+      "year": 1939,
+      "by": "Agatha Christie",
+      "fmt": "Novel",
+      "rating": 4.2,
+      "vibe": "Ten strangers are invited to an island, and a recording accuses each of them of murder.",
+      "moods": [
+        "mind_bending",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 5,
+        "s": 1,
+        "g": 3
+      },
+      "tw": [
+        "Murder",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "twists"
+      ],
+      "where": "BOOK"
+    },
+    {
+      "id": "perfume",
+      "ids": {
+        "openlibrary_id": "OL24895764W",
+        "fame": "famous"
+      },
+      "w": "book",
+      "title": "Perfume",
+      "year": 1985,
+      "by": "Patrick Süskind",
+      "fmt": "Novel",
+      "rating": 4.3,
+      "vibe": "In 18th-century France, a man with no smell of his own and a perfect nose sets out to capture the ultimate scent.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 6,
+        "s": 5,
+        "g": 5
+      },
+      "tw": [
+        "Serial murder",
+        "Child neglect"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer"
+      ],
+      "where": "BOOK"
+    },
+    {
+      "id": "the-road",
+      "ids": {
+        "openlibrary_id": "OL40873W",
+        "fame": "famous"
+      },
+      "w": "book",
+      "title": "The Road",
+      "year": 2006,
+      "by": "Cormac McCarthy",
+      "fmt": "Novel",
+      "rating": 3.9,
+      "vibe": "A father and son walk south through a burned America with a pistol and two bullets.",
+      "moods": [
+        "dark_addictive",
+        "horror"
+      ],
+      "m": {
+        "v": 7,
+        "s": 1,
+        "g": 7
+      },
+      "tw": [
+        "Cannibalism",
+        "Suicide",
+        "Starvation"
+      ],
+      "rel": [],
+      "tags": [
+        "dystopia",
+        "survival"
+      ],
+      "where": "BOOK"
+    },
+    {
+      "id": "blood-meridian",
+      "ids": {
+        "openlibrary_id": "OL40879W",
+        "fame": "known"
+      },
+      "w": "book",
+      "title": "Blood Meridian",
+      "year": 1985,
+      "by": "Cormac McCarthy",
+      "fmt": "Novel",
+      "rating": 3.9,
+      "vibe": "A runaway teenager rides with a gang of scalp hunters on the Texas-Mexico border, led by a man who never sleeps.",
+      "moods": [
+        "horror",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 10,
+        "s": 3,
+        "g": 10
+      },
+      "tw": [
+        "Scalping",
+        "Massacres",
+        "Violence against children"
+      ],
+      "rel": [],
+      "tags": [
+        "war"
+      ],
+      "where": "BOOK"
+    },
+    {
+      "id": "shutter-island",
+      "ids": {
+        "openlibrary_id": "OL17200W",
+        "fame": "known"
+      },
+      "w": "book",
+      "title": "Shutter Island",
+      "year": 2003,
+      "by": "Dennis Lehane",
+      "fmt": "Novel",
+      "rating": 4.0,
+      "vibe": "1954: two US marshals search an island hospital for a patient who escaped from a locked room.",
+      "moods": [
+        "mind_bending",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 5,
+        "s": 1,
+        "g": 3
+      },
+      "tw": [
+        "Mental illness",
+        "Grief"
+      ],
+      "rel": [],
+      "tags": [
+        "police",
+        "twists"
+      ],
+      "where": "BOOK"
+    },
+    {
+      "id": "mystic-river",
+      "ids": {
+        "openlibrary_id": "OL17211W",
+        "fame": "known"
+      },
+      "w": "book",
+      "title": "Mystic River",
+      "year": 2001,
+      "by": "Dennis Lehane",
+      "fmt": "Novel",
+      "rating": 4.2,
+      "vibe": "Three Boston boys were split apart by one afternoon in 1975. A murder brings them back together as men.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 6,
+        "s": 2,
+        "g": 4
+      },
+      "tw": [
+        "Child sexual abuse",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "police"
       ],
       "where": "BOOK"
     }

@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'catalog.dart';
 import 'models.dart';
 import 'taste.dart';
+import 'weekly_notify.dart';
 
 /// Everything the user chooses, kept on the device only.
 class AppState extends ChangeNotifier {
@@ -56,6 +57,9 @@ class AppState extends ChangeNotifier {
   /// Send searches that find nothing (words only) so the catalogue grows.
   bool shareMisses = true;
 
+  /// Monday-evening notification with the week's gems (opt-in).
+  bool weeklyReminder = false;
+
   // Tonight's check-in (cleared each new day).
   Mood? checkInMood;
   String? checkInTime; // episode | movie | binge | read
@@ -95,6 +99,7 @@ class AppState extends ChangeNotifier {
     servicesFirst = p.getBool('servicesFirst') ?? true;
     onlyAvailable = p.getBool('onlyAvailable') ?? false;
     shareMisses = p.getBool('shareMisses') ?? true;
+    weeklyReminder = p.getBool('weeklyReminder') ?? false;
     final rawReactions = p.getString('reactions');
     reactions = rawReactions == null
         ? {}
@@ -225,6 +230,58 @@ class AppState extends ChangeNotifier {
     servicesFirst = v;
     await _prefs.setBool('servicesFirst', v);
     notifyListeners();
+  }
+
+  /// Turns the weekly reminder on (asking the system for permission) or off.
+  /// Returns false when the phone refuses notifications.
+  Future<bool> setWeeklyReminder(bool on) async {
+    if (on && !await WeeklyNotifier.instance.requestPermission()) return false;
+    weeklyReminder = on;
+    await _prefs.setBool('weeklyReminder', on);
+    await planWeeklyReminder();
+    notifyListeners();
+    return true;
+  }
+
+  /// (Re)plans next Monday's reminder with that week's titles.
+  Future<void> planWeeklyReminder() async {
+    if (!weeklyReminder) {
+      await WeeklyNotifier.instance.cancel();
+      return;
+    }
+    await WeeklyNotifier.instance.ensureReady();
+    final monday = WeeklyNotifier.nextMondayEvening();
+    final drop = weeklyDrop(
+      now: DateTime(monday.year, monday.month, monday.day),
+    );
+    await WeeklyNotifier.instance.schedule([
+      for (final w in drop.works) w.title,
+    ]);
+  }
+
+  /// Monday-to-Sunday set of gems: 2 to watch, 2 to read. Same all week.
+  ({DateTime monday, List<Work> works}) weeklyDrop({DateTime? now}) {
+    final today = now ?? DateTime.now();
+    final monday = DateTime(
+      today.year,
+      today.month,
+      today.day,
+    ).subtract(Duration(days: today.weekday - 1));
+    final week = monday.difference(DateTime(2026)).inDays ~/ 7;
+    List<Work> pick(Realm r) {
+      final pool =
+          catalog.works
+              .where((w) => w.isGem && w.world.realm == r && visible(w))
+              .toList()
+            ..sort((a, b) => a.id.compareTo(b.id)); // stable before shuffling
+      pool.shuffle(Random(week * 31 + r.index));
+      return pool.take(2).toList();
+    }
+
+    return (
+      monday: monday,
+      works: [...pick(Realm.screen), ...pick(Realm.read)],
+    );
   }
 
   Future<void> setShareMisses(bool v) async {

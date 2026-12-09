@@ -226,10 +226,19 @@ class WorldTag extends StatelessWidget {
 
 /// A tappable poster with a fixed 2:3 shape.
 class PosterTile extends StatelessWidget {
-  const PosterTile(this.work, {super.key, required this.onTap, this.width});
+  const PosterTile(
+    this.work, {
+    super.key,
+    required this.onTap,
+    this.width,
+    this.showMeta = true,
+  });
   final Work work;
   final VoidCallback onTap;
   final double? width;
+
+  /// Off for small tiles, where the world and gem tags don't fit.
+  final bool showMeta;
 
   @override
   Widget build(BuildContext context) {
@@ -240,7 +249,7 @@ class PosterTile extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Poster(work),
+            Poster(work, showMeta: showMeta),
             Positioned.fill(
               child: Material(
                 color: Colors.transparent,

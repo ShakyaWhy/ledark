@@ -65,6 +65,7 @@ class Catalog {
               ? null
               : WorkDetails.fromJson(m['details'] as Map<String, dynamic>),
           curatedFame: Fame.from((m['ids'] as Map?)?['fame']),
+          facts: (m['facts'] as Map?)?.cast<String, dynamic>() ?? const {},
         ),
       );
     }

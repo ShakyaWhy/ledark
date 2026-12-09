@@ -129,7 +129,7 @@ def seed():
             "vibe": t["vibe"], "moods": t.get("moods", []), "maturity": t["m"],
             "triggers": t.get("tw", []), "related": t.get("rel", []), "tags": t.get("tags", []),
             "curated_where": presets[where] if isinstance(where, str) else where,
-            "ext": t.get("ids", {}), "published": True,
+            "ext": t.get("ids", {}), "facts": t.get("facts", {}), "published": True,
         })
     s, r = call("POST", f"{URL}/rest/v1/titles?on_conflict=id", rows,
                 rest_headers({"Prefer": "resolution=merge-duplicates,return=minimal"}))

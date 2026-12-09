@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'catalog.dart';
 import 'models.dart';
 import 'taste.dart';
+import 'warnings.dart';
 import 'weekly_notify.dart';
 
 /// Everything the user chooses, kept on the device only.
@@ -27,6 +28,12 @@ class AppState extends ChangeNotifier {
   Set<String> services = {};
   Set<Mood> moods = {};
   Map<Bar, int> comfort = {for (final b in Bar.values) b: 10};
+
+  /// "Dark, but not that": content groups to keep out entirely.
+  Set<Avoid> avoid = {};
+
+  /// Countries whose stories the user has opened in the Dark Atlas.
+  Set<String> atlasVisited = {};
   bool triggersOn = true;
   bool hideMature = false;
 
@@ -96,6 +103,11 @@ class AppState extends ChangeNotifier {
     hideMature = p.getBool('hideMature') ?? false;
     gemsFirst = p.getBool('gemsFirst') ?? true;
     deckCoached = p.getBool('deckCoached') ?? false;
+    avoid = {
+      for (final id in p.getStringList('avoid') ?? const <String>[])
+        ?Avoid.tryId(id),
+    };
+    atlasVisited = (p.getStringList('atlasVisited') ?? const []).toSet();
     _pinHash = p.getString('pinHash');
     _pinSalt = p.getString('pinSalt');
     locked = pinEnabled;
@@ -139,7 +151,25 @@ class AppState extends ChangeNotifier {
     for (final b in Bar.values) {
       if (w.level(b) > (comfort[b] ?? 10)) return false;
     }
+    if (avoid.isNotEmpty && avoidsIn(w).any(avoid.contains)) return false;
     return true;
+  }
+
+  /// The avoided groups [w] contains (for a "you asked to avoid" note when
+  /// someone reaches it through a link).
+  Set<Avoid> avoidedIn(Work w) =>
+      avoid.isEmpty ? const {} : avoidsIn(w).intersection(avoid);
+
+  Future<void> setAvoid(Avoid a, bool on) async {
+    on ? avoid.add(a) : avoid.remove(a);
+    await _prefs.setStringList('avoid', [for (final x in avoid) x.id]);
+    notifyListeners();
+  }
+
+  Future<void> visitAtlas(String country) async {
+    if (!atlasVisited.add(country)) return;
+    await _prefs.setStringList('atlasVisited', atlasVisited.toList());
+    notifyListeners();
   }
 
   /// Not yet reacted to (or loved, when seen titles are shown): what a

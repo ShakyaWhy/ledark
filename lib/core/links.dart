@@ -15,8 +15,30 @@ Uri providerLink(
     'Netflix' => 'https://www.netflix.com/search?q=$q',
     'Prime Video' =>
       'https://www.primevideo.com/search/ref=atv_nb_sug?phrase=$q',
-    'HBO Max' => 'https://www.hbomax.com/search?q=$q',
+    'Apple TV' || 'Apple TV+' => 'https://tv.apple.com/search?term=$q',
+    'YouTube' => 'https://www.youtube.com/results?search_query=$q',
+    'Google Play' => 'https://play.google.com/store/search?q=$q&c=movies',
+    'HBO Max' => 'https://play.hbomax.com/search?q=$q',
+    'Disney+' => 'https://www.disneyplus.com/search?q=$q',
+    'Hulu' => 'https://www.hulu.com/search?q=$q',
+    'Paramount+' ||
+    'Paramount Plus Premium' => 'https://www.paramountplus.com/search/?q=$q',
+    'Peacock' => 'https://www.peacocktv.com/search?q=$q',
     'JioHotstar' => 'https://www.hotstar.com/in/explore?searchQuery=$q',
+    'Zee5' => 'https://www.zee5.com/search?q=$q',
+    'Shudder' => 'https://www.shudder.com/search?q=$q',
+    'MUBI' => 'https://mubi.com/en/search/films?query=$q',
+    'Tubi' || 'Tubi TV' => 'https://tubitv.com/search/$q',
+    'Plex' => 'https://watch.plex.tv/search?q=$q',
+    'Pluto TV' => 'https://pluto.tv/search/details?query=$q',
+    'Crunchyroll' => 'https://www.crunchyroll.com/search?q=$q',
+    'Rakuten Viki' => 'https://www.viki.com/search?q=$q',
+    'BBC iPlayer' => 'https://www.bbc.co.uk/iplayer/search?q=$q',
+    'Channel 4' => 'https://www.channel4.com/search?q=$q',
+    'BritBox' => 'https://www.britbox.com/search?q=$q',
+    'Criterion Channel' => 'https://www.criterionchannel.com/search?q=$q',
+    'Fandango At Home' =>
+      'https://athome.fandango.com/content/browse/search?searchString=$q',
     'NOW' => 'https://www.nowtv.com/watch/search?q=$q',
     'Sky' => 'https://www.sky.com/watch/search?term=$q',
     'Crave' => 'https://www.crave.ca/en/search?q=$q',
@@ -43,19 +65,45 @@ Uri providerLink(
   return Uri.parse(raw);
 }
 
-/// Opens the source's own link when it has one, else a search on the provider.
+/// Opens the provider's own app when it is installed, else its website.
+/// Uses the source's link when it goes straight to the provider (e.g.
+/// AniList's reading links), else a search for the title on the provider.
 Future<bool> openOffer(
   Offer o,
   Work w,
   Country c, {
   Map<String, dynamic> config = const {},
-}) {
+}) async {
   final direct = o.url == null ? null : Uri.tryParse(o.url!);
-  final uri = direct != null && direct.scheme == 'https'
+  final web =
+      direct != null && direct.scheme == 'https' && !_isAggregator(direct)
       ? direct
       : providerLink(o.provider, w, c, config: config);
-  return launchUrl(uri, mode: LaunchMode.externalApplication);
+  final app = direct == null ? _appLink(o.provider, w) ?? web : web;
+  try {
+    // Only succeeds when a non-browser app (Netflix, Prime Video,
+    // JioHotstar…) claims the link, so there is no "open with" prompt.
+    if (await launchUrl(app, mode: LaunchMode.externalNonBrowserApplication)) {
+      return true;
+    }
+  } catch (_) {
+    // No app for it: fall through to the browser.
+  }
+  return launchUrl(web, mode: LaunchMode.externalApplication);
 }
+
+/// Links some apps claim where their website's search link is not.
+Uri? _appLink(String provider, Work w) {
+  final q = Uri.encodeQueryComponent(w.title);
+  return switch (provider) {
+    'Prime Video' => Uri.parse('https://app.primevideo.com/search?phrase=$q'),
+    _ => null,
+  };
+}
+
+/// TMDB's watch page only forwards to JustWatch; people want the service.
+bool _isAggregator(Uri u) =>
+    u.host.endsWith('themoviedb.org') || u.host.endsWith('justwatch.com');
 
 Future<bool> openUrl(String url) {
   final uri = Uri.tryParse(url);

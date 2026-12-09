@@ -9,7 +9,11 @@ import '../detail/detail_screen.dart';
 import '../settings/settings_screen.dart';
 import 'trailer_bouquet.dart';
 import '../tonight/check_in.dart';
+import '../atlas/dark_atlas.dart';
+import '../banned/banned_screen.dart';
 import '../deck/gem_deck.dart';
+import '../descent/descent_screen.dart';
+import '../duo/duo_screen.dart';
 
 import '../tonight/reveal_screen.dart';
 
@@ -77,6 +81,7 @@ class HomeScreen extends StatelessWidget {
             const SliverToBoxAdapter(child: _CheckInCard()),
             // The heart of LeDark: little-known, highly rated titles, ranked for you.
             const SliverToBoxAdapter(child: _GemsRow()),
+            const SliverToBoxAdapter(child: _ExploreRow()),
             SliverToBoxAdapter(
               child: SizedBox(
                 height: 64,
@@ -769,6 +774,112 @@ class _WeeklyDrop extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Ways in besides the feed: pick with someone, go deeper, go elsewhere.
+class _ExploreRow extends StatelessWidget {
+  const _ExploreRow();
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 132,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+        children: [
+          _ExploreCard(
+            icon: Icons.people_alt_rounded,
+            title: 'Dark Night for Two',
+            body: 'Swipe together. Only what you both can handle.',
+            color: const Color(0xFFE5484D),
+            onTap: () => DuoScreen.open(context),
+          ),
+          _ExploreCard(
+            icon: Icons.stairs_rounded,
+            title: 'The Descent',
+            body: 'Ten levels, mild to extreme. How far down?',
+            color: const Color(0xFF9B6BFF),
+            onTap: () => DescentScreen.open(context),
+          ),
+          _ExploreCard(
+            icon: Icons.public_rounded,
+            title: 'Dark Atlas',
+            body: 'Every country does darkness its own way.',
+            color: const Color(0xFF3FB6C9),
+            onTap: () => DarkAtlasScreen.open(context),
+          ),
+          _ExploreCard(
+            icon: Icons.gavel_rounded,
+            title: 'Banned Somewhere',
+            body: 'Once too much for a government. Sourced.',
+            color: const Color(0xFFF4A259),
+            onTap: () => BannedScreen.open(context),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ExploreCard extends StatelessWidget {
+  const _ExploreCard({
+    required this.icon,
+    required this.title,
+    required this.body,
+    required this.color,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String title;
+  final String body;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 10),
+      child: Material(
+        color: color.withValues(alpha: 0.12),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(color: color.withValues(alpha: 0.45)),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: onTap,
+          child: SizedBox(
+            width: 200,
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(icon, color: color, size: 24),
+                  const Spacer(),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    body,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Palette.muted, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

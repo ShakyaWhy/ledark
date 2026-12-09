@@ -32,6 +32,9 @@ class AppState extends ChangeNotifier {
 
   /// Prefer little-known, highly rated titles over the famous ones.
   bool gemsFirst = true;
+
+  /// The gem deck has shown its swipe demo once.
+  bool deckCoached = false;
   String? _pinHash;
   String? _pinSalt;
 
@@ -92,6 +95,7 @@ class AppState extends ChangeNotifier {
     triggersOn = p.getBool('triggersOn') ?? true;
     hideMature = p.getBool('hideMature') ?? false;
     gemsFirst = p.getBool('gemsFirst') ?? true;
+    deckCoached = p.getBool('deckCoached') ?? false;
     _pinHash = p.getString('pinHash');
     _pinSalt = p.getString('pinSalt');
     locked = pinEnabled;
@@ -321,6 +325,11 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> markDeckCoached() async {
+    deckCoached = true;
+    await _prefs.setBool('deckCoached', true);
+  }
+
   Future<void> setGemsFirst(bool v) async {
     gemsFirst = v;
     await _prefs.setBool('gemsFirst', v);
@@ -358,6 +367,8 @@ class AppState extends ChangeNotifier {
 
   Future<void> setCountry(Country c, {bool applyStrictDefault = false}) async {
     country = c;
+    // New country, new night: what's watchable changed, so re-deal the picks.
+    shuffleSeed = Random().nextInt(1 << 30);
     await _prefs.setString('country', c.code);
     if (applyStrictDefault) await setHideMature(c.strict);
     notifyListeners();

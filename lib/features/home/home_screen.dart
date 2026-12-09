@@ -75,6 +75,8 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             const SliverToBoxAdapter(child: _CheckInCard()),
+            // The heart of LeDark: little-known, highly rated titles, ranked for you.
+            const SliverToBoxAdapter(child: _GemsRow()),
             SliverToBoxAdapter(
               child: SizedBox(
                 height: 64,
@@ -159,7 +161,6 @@ class HomeScreen extends StatelessWidget {
               ),
               const SliverToBoxAdapter(child: TrailerBouquet()),
               const SliverToBoxAdapter(child: _WeeklyDrop()),
-              const SliverToBoxAdapter(child: _GemsRow()),
               if (picks[World.tv] case final anchor?)
                 SliverToBoxAdapter(child: _Chain(anchor)),
               for (final m in s.moods) ...[
@@ -470,36 +471,157 @@ class _GemsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    final gems = s.catalog.gems(s.visible).take(15).toList();
+    // Ranked for you (mood, taste, services), not just by score; nothing you've seen.
+    final gems = s
+        .recommender()
+        .rank(
+          s.catalog.works.where(
+            (w) =>
+                w.isGem && s.visible(w) && s.fresh(w) && s.list[w.id] == null,
+          ),
+        )
+        .take(15)
+        .toList();
     if (gems.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionLabel(
-          '◆  Hidden gems — rated high, seen by few',
-          trailing: TextButton.icon(
-            onPressed: () => GemDeckScreen.open(context),
-            icon: const Icon(Icons.swipe_rounded, size: 16),
-            label: const Text('Swipe the deck'),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(20, 26, 20, 4),
+          child: Text(
+            '◆  Hidden gems',
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w900,
+              letterSpacing: -0.4,
+            ),
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
+          child: Text(
+            'Rated high, seen by few. Picked for you.',
+            style: TextStyle(color: Palette.muted, fontSize: 13.5),
           ),
         ),
         SizedBox(
-          height: 190,
+          height: 318,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            itemCount: gems.length,
+            itemCount: gems.length + 1,
             separatorBuilder: (_, _) => const SizedBox(width: 12),
-            itemBuilder: (_, i) => PosterTile(
-              gems[i],
-              width: 126,
-              onTap: () => openWork(context, gems[i]),
-            ),
+            itemBuilder: (_, i) =>
+                i == 0 ? const _DeckCta() : _GemCard(gems[i - 1]),
           ),
         ),
       ],
     );
   }
+}
+
+/// First card in the row: the way into the swipe deck.
+class _DeckCta extends StatelessWidget {
+  const _DeckCta();
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 150,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => GemDeckScreen.open(context),
+          child: Ink(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF123A44), Color(0xFF0B0F14)],
+              ),
+              border: Border.all(color: GemTag.color.withValues(alpha: 0.6)),
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.swipe_rounded, color: GemTag.color, size: 30),
+                Spacer(),
+                Text(
+                  'Swipe the gem deck',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    height: 1.1,
+                  ),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  'Keep, skip or mark seen. It learns your taste.',
+                  style: TextStyle(color: Palette.muted, fontSize: 12.5),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A larger gem card: poster, title, and the real number that makes it a gem.
+class _GemCard extends StatelessWidget {
+  const _GemCard(this.work);
+  final Work work;
+
+  @override
+  Widget build(BuildContext context) {
+    final d = work.details;
+    // Open Library counts are too sparse to quote; TMDB and AniList counts are.
+    final count = d?.scoreCount != null && d!.source != 'openlibrary'
+        ? '${d.score?.toStringAsFixed(1) ?? ''} by only ${_compact(d.scoreCount!)} on ${d.sourceLabel}'
+        : work.world.label;
+    return SizedBox(
+      width: 160,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          PosterTile(work, width: 160, onTap: () => openWork(context, work)),
+          const SizedBox(height: 8),
+          Text(
+            work.title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5),
+          ),
+          const SizedBox(height: 2),
+          Row(
+            children: [
+              const Icon(
+                Icons.star_rounded,
+                size: 14,
+                color: Color(0xFFF4C152),
+              ),
+              const SizedBox(width: 3),
+              Expanded(
+                child: Text(
+                  count,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Palette.muted, fontSize: 12),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  static String _compact(int n) =>
+      n >= 1000 ? '${(n / 1000).toStringAsFixed(n >= 10000 ? 0 : 1)}k' : '$n';
 }
 
 /// The way into tonight: check in, or see tonight's reveal again.

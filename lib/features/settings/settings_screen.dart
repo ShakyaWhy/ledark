@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_state.dart';
 import '../../core/models.dart';
 import '../../core/theme.dart';
+import '../../widgets/avoid_picker.dart';
 import '../../widgets/bits.dart';
 import '../onboarding/onboarding_flow.dart' show ComfortSliders;
 import 'pin_screen.dart';
@@ -149,6 +150,8 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SectionLabel('Comfort limits'),
           const ComfortSliders(),
+          const SectionLabel('Dark, but not that'),
+          const AvoidPicker(),
           const SectionLabel('Safety'),
           _Group(
             children: [
@@ -225,7 +228,8 @@ class SettingsScreen extends StatelessWidget {
                 title: Text('Your data stays on this phone'),
                 subtitle: Text(
                   'No account. Country, moods, limits, PIN (hashed), My List and your reactions are stored only on this device. '
-                  'We never store your birth date. The one exception is below.',
+                  'We never store your birth date. Two exceptions: searches that find nothing, if you allow it above, '
+                  'and Dark Night for Two, which keeps the first name you type, your services and your swipes on our server for 24 hours.',
                 ),
               ),
               const Divider(indent: 16),

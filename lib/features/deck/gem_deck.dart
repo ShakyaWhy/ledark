@@ -531,33 +531,32 @@ class _CoachLayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (IconData arrow, String head, String body, Color color) =
-        switch (step) {
-          _Swipe.keep => (
-            Icons.arrow_forward_rounded,
-            'Swipe right to keep',
-            'It goes to My List for later.',
-            const Color(0xFF5CCB8A),
-          ),
-          _Swipe.nope => (
-            Icons.arrow_back_rounded,
-            'Swipe left if it’s not for you',
-            'You’ll see fewer picks like it.',
-            Palette.blood,
-          ),
-          _Swipe.seen => (
-            Icons.arrow_upward_rounded,
-            'Swipe up if you’ve seen it',
-            'We skip it and learn your taste.',
-            const Color(0xFF7FD6E8),
-          ),
-          null => (
-            Icons.swipe_rounded,
-            'Swipe the card',
-            '',
-            Palette.muted,
-          ),
-        };
+    final (
+      IconData arrow,
+      String head,
+      String body,
+      Color color,
+    ) = switch (step) {
+      _Swipe.keep => (
+        Icons.arrow_forward_rounded,
+        'Swipe right to keep',
+        'It goes to My List for later.',
+        const Color(0xFF5CCB8A),
+      ),
+      _Swipe.nope => (
+        Icons.arrow_back_rounded,
+        'Swipe left if it’s not for you',
+        'You’ll see fewer picks like it.',
+        Palette.blood,
+      ),
+      _Swipe.seen => (
+        Icons.arrow_upward_rounded,
+        'Swipe up if you’ve seen it',
+        'We skip it and learn your taste.',
+        const Color(0xFF7FD6E8),
+      ),
+      null => (Icons.swipe_rounded, 'Swipe the card', '', Palette.muted),
+    };
     return Stack(
       children: [
         // The finger rides along with the card.

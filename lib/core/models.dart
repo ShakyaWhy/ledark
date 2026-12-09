@@ -246,6 +246,7 @@ class Work {
     required this.where,
     this.details,
     this.curatedFame = Fame.unknown,
+    this.facts = const {},
   });
 
   final String id;
@@ -272,6 +273,21 @@ class Work {
 
   /// Hand-set label from the catalogue, used until the backend sends its own.
   final Fame curatedFame;
+
+  /// Curated, sourced facts: `bridge` (screen <-> page links) and `bans`
+  /// (censorship history). Each entry names its source.
+  final Map<String, dynamic> facts;
+
+  List<Map<String, dynamic>> factList(String key) => [
+    for (final x in facts[key] as List? ?? const [])
+      if (x is Map) x.cast<String, dynamic>(),
+  ];
+
+  /// Country codes of origin (e.g. KR, JP), without the language codes.
+  Set<String> get originCountries => {
+    for (final o in origin)
+      if (o.length == 2 && o == o.toUpperCase()) o,
+  };
 
   Fame get fame {
     final synced = Fame.from(details?.extra['fame']);

@@ -4,10 +4,12 @@ import '../../core/app_state.dart';
 import '../../core/links.dart';
 import '../../core/models.dart';
 import '../../core/theme.dart';
+import '../../core/warnings.dart';
 import '../../widgets/bits.dart';
 import '../../widgets/poster.dart';
 import '../../widgets/reactions.dart';
 import '../../widgets/trailer.dart';
+import '../banned/banned_screen.dart' show BanList;
 import '../home/home_screen.dart' show ChainLink;
 
 void openWork(BuildContext context, Work w) {
@@ -122,6 +124,10 @@ class DetailScreen extends StatelessWidget {
                       RatingBadge(w),
                     ],
                   ),
+                  if (s.avoidedIn(w) case final hit when hit.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    _AvoidBanner(hit.map((a) => a.label).join(', ')),
+                  ],
                   const SizedBox(height: 12),
                   WhyLine(s.why(w)),
                   if (w.officialRatings.isNotEmpty) ...[
@@ -178,6 +184,16 @@ class DetailScreen extends StatelessWidget {
             ),
           ),
           SliverToBoxAdapter(child: _WhereToGet(w)),
+          if (w.factList('bridge').isNotEmpty) ...[
+            SliverToBoxAdapter(
+              child: SectionLabel(
+                w.world == World.tv
+                    ? 'The story on the page'
+                    : 'The story on screen',
+              ),
+            ),
+            SliverToBoxAdapter(child: _Bridge(w)),
+          ],
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
@@ -218,6 +234,15 @@ class DetailScreen extends StatelessWidget {
               child: MaturityBars(w),
             ),
           ),
+          if (w.factList('bans').isNotEmpty) ...[
+            const SliverToBoxAdapter(child: SectionLabel('Banned somewhere')),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: BanList(w),
+              ),
+            ),
+          ],
           const SliverToBoxAdapter(child: SectionLabel('Trigger warnings')),
           SliverToBoxAdapter(child: _Triggers(w)),
           if (crossovers.isNotEmpty) ...[
@@ -564,6 +589,145 @@ class _OfferTile extends StatelessWidget {
   }
 }
 
+/// Story Bridge: the same story in another form, from AniList relations and
+/// TMDB "based on" keywords. Titles we carry link through; others are listed.
+class _Bridge extends StatelessWidget {
+  const _Bridge(this.work);
+  final Work work;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final items = work.factList('bridge');
+    final inside = <(Map<String, dynamic>, Work)>[
+      for (final x in items)
+        if (x['to'] is String)
+          if (s.catalog.byId(x['to'] as String) case final w?) (x, w),
+    ];
+    final outside = [
+      for (final x in items)
+        if (x['to'] is! String || s.catalog.byId(x['to'] as String) == null) x,
+    ];
+    final thisYear = DateTime.now().year;
+    final sources = {for (final x in items) x['src'] as String? ?? ''}
+      ..remove('');
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (x, w) in inside) ...[
+            Text(
+              x['kind'] == 'source'
+                  ? 'Based on the ${(x['fmt'] as String? ?? w.format).toLowerCase()}'
+                  : 'Adapted as ${(x['fmt'] as String? ?? w.format).toLowerCase()}',
+              style: const TextStyle(color: Palette.muted, fontSize: 13),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(height: 112, child: ChainLink(w)),
+            const SizedBox(height: 14),
+          ],
+          for (final x in outside)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Row(
+                children: [
+                  Icon(
+                    work.world == World.tv
+                        ? Icons.menu_book_rounded
+                        : Icons.live_tv_rounded,
+                    size: 18,
+                    color: Palette.muted,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: '${x['title']}',
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          TextSpan(
+                            text:
+                                '  ${x['fmt'] ?? ''}'
+                                '${x['year'] is int ? ' · ${x['year']}' : ''}',
+                            style: const TextStyle(color: Palette.muted),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (work.world != World.tv &&
+                      (x['year'] is! int || (x['year'] as int) > thisYear))
+                    const _Pill('Coming · read it first'),
+                ],
+              ),
+            ),
+          if (sources.isNotEmpty)
+            Text(
+              'Source: ${sources.join(', ')}.',
+              style: const TextStyle(color: Palette.faint, fontSize: 12),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Pill extends StatelessWidget {
+  const _Pill(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(99),
+        border: Border.all(color: Palette.blood.withValues(alpha: 0.7)),
+      ),
+      child: Text(
+        text,
+        style: const TextStyle(
+          color: Palette.blood,
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
+class _AvoidBanner extends StatelessWidget {
+  const _AvoidBanner(this.what);
+  final String what;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        color: const Color(0x22E5484D),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0x66E5484D)),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.block_rounded, size: 18, color: Palette.blood),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              'Contains $what, which you asked to avoid.',
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _Triggers extends StatefulWidget {
   const _Triggers(this.work);
   final Work work;
@@ -579,7 +743,14 @@ class _TriggersState extends State<_Triggers> {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final w = widget.work;
-    if (w.triggers.isEmpty) {
+    final ours = {for (final t in w.triggers) t.toLowerCase()};
+    final synced = <String>{
+      for (final h in avoidHits(w))
+        if (h.source != 'LeDark' && !ours.contains(h.term.toLowerCase()))
+          h.term,
+    }.toList();
+    final count = w.triggers.length + synced.length;
+    if (count == 0) {
       return const Padding(
         padding: EdgeInsets.symmetric(horizontal: 20),
         child: Text('None listed.', style: TextStyle(color: Palette.muted)),
@@ -591,45 +762,63 @@ class _TriggersState extends State<_Triggers> {
         child: OutlinedButton.icon(
           onPressed: () => setState(() => _revealed = true),
           icon: const Icon(Icons.warning_amber_rounded, size: 18),
-          label: Text('Show ${w.triggers.length} warnings for this title'),
+          label: Text('Show $count warnings for this title'),
         ),
       );
     }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final tw in w.triggers)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-              decoration: BoxDecoration(
-                color: const Color(0x1AF4A259),
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: const Color(0x55F4A259)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.warning_amber_rounded,
-                    size: 14,
-                    color: Color(0xFFF4A259),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    tw,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
+          _chips(w.triggers),
+          if (synced.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(
+              'Also tagged on ${w.details?.sourceLabel ?? 'the source'}',
+              style: const TextStyle(color: Palette.faint, fontSize: 12),
             ),
+            const SizedBox(height: 6),
+            _chips(synced),
+          ],
         ],
       ),
+    );
+  }
+
+  Widget _chips(List<String> terms) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final tw in terms)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            decoration: BoxDecoration(
+              color: const Color(0x1AF4A259),
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: const Color(0x55F4A259)),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.warning_amber_rounded,
+                  size: 14,
+                  color: Color(0xFFF4A259),
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  tw,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

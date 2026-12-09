@@ -676,7 +676,19 @@
         "gangster",
         "police",
         "psychological"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "source",
+            "fmt": "Novel",
+            "title": "Sacred Games",
+            "year": 2006,
+            "to": "sacred-games-novel",
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "the-last-of-us-tv",
@@ -2612,7 +2624,75 @@
         "gore",
         "slasher"
       ],
-      "where": {}
+      "where": {},
+      "facts": {
+        "bans": [
+          {
+            "c": "GB",
+            "where": "United Kingdom",
+            "what": "Banned, passed 18 in 1999",
+            "when": "1974",
+            "quote": "was initially banned on the advice of British Board of Film Classification (BBFC) Secretary Stephen Murphy",
+            "src": "https://en.wikipedia.org/wiki/Film_censorship_in_the_United_Kingdom"
+          },
+          {
+            "c": "AU",
+            "where": "Australia",
+            "what": "Banned until passed uncut in 1984",
+            "when": "1974",
+            "quote": "The ban was lifted when the film passed uncut in 1984.",
+            "src": "https://en.wikipedia.org/wiki/List_of_films_banned_in_Australia"
+          },
+          {
+            "c": "FR",
+            "where": "France",
+            "what": "Banned",
+            "when": "1974",
+            "quote": "Banned for its violent and sadistic content.",
+            "src": "https://en.wikipedia.org/wiki/List_of_banned_films"
+          },
+          {
+            "c": "SE",
+            "where": "Sweden",
+            "what": "Banned until 2001",
+            "when": "1974",
+            "quote": "Banned due to high gore violence and cruelty.",
+            "src": "https://en.wikipedia.org/wiki/List_of_banned_films"
+          },
+          {
+            "c": "NO",
+            "where": "Norway",
+            "what": "Banned until 1997",
+            "when": "1974",
+            "quote": "Banned due to high impact scary violence.",
+            "src": "https://en.wikipedia.org/wiki/List_of_banned_films"
+          },
+          {
+            "c": "FI",
+            "where": "Finland",
+            "what": "Banned",
+            "when": "1974",
+            "quote": "Banned because of graphic violence.",
+            "src": "https://en.wikipedia.org/wiki/List_of_banned_films"
+          },
+          {
+            "c": "IS",
+            "where": "Iceland",
+            "what": "Banned, later released cut",
+            "when": "1985",
+            "quote": "Banned due to high level of violence; a censored version was later released.",
+            "src": "https://en.wikipedia.org/wiki/List_of_banned_films"
+          },
+          {
+            "c": "BR",
+            "where": "Brazil",
+            "what": "Banned under the military dictatorship",
+            "when": "1974",
+            "quote": "Banned during the military dictatorship for containing violent scenes",
+            "src": "https://en.wikipedia.org/wiki/List_of_banned_films"
+          }
+        ]
+      }
     },
     {
       "id": "youre-next",
@@ -2992,7 +3072,19 @@
         "satire",
         "true-story"
       ],
-      "where": {}
+      "where": {},
+      "facts": {
+        "bans": [
+          {
+            "c": "RU",
+            "where": "Russia",
+            "what": "Banned by the Ministry of Culture",
+            "when": "2018",
+            "quote": "Banned by the Ministry of Culture for being offensive and extremist.",
+            "src": "https://en.wikipedia.org/wiki/List_of_banned_films"
+          }
+        ]
+      }
     },
     {
       "id": "barry",
@@ -3424,7 +3516,34 @@
         "raunchy",
         "satire"
       ],
-      "where": {}
+      "where": {},
+      "facts": {
+        "bans": [
+          {
+            "where": "Arab League (all but Lebanon)",
+            "what": "Banned",
+            "when": "2006",
+            "quote": "Banned in every Arab League country except Lebanon.",
+            "src": "https://en.wikipedia.org/wiki/List_of_banned_films"
+          },
+          {
+            "c": "KZ",
+            "where": "Kazakhstan",
+            "what": "Banned",
+            "when": "2006",
+            "quote": "Banned due to jokingly accusing Kazakhstan of antisemitism and misogyny.",
+            "src": "https://en.wikipedia.org/wiki/List_of_banned_films"
+          },
+          {
+            "c": "RU",
+            "where": "Russia",
+            "what": "Banned",
+            "when": "2006",
+            "quote": "Banned for being \"offensive\".",
+            "src": "https://en.wikipedia.org/wiki/List_of_banned_films"
+          }
+        ]
+      }
     },
     {
       "id": "bad-santa",
@@ -3865,7 +3984,19 @@
         "romance",
         "twists"
       ],
-      "where": {}
+      "where": {},
+      "facts": {
+        "bridge": [
+          {
+            "kind": "source",
+            "fmt": "Novel",
+            "title": "Gone Girl",
+            "year": 2012,
+            "to": "gone-girl",
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "pans-labyrinth",
@@ -4429,7 +4560,19 @@
       "tags": [
         "body-horror"
       ],
-      "where": {}
+      "where": {},
+      "facts": {
+        "bans": [
+          {
+            "c": "GB",
+            "where": "United Kingdom",
+            "what": "Banned, cut version passed 1991",
+            "when": "1981",
+            "quote": "the film was banned by the BBFC due to its graphic depictions of miscarriage, domestic abuse",
+            "src": "https://en.wikipedia.org/wiki/Film_censorship_in_the_United_Kingdom"
+          }
+        ]
+      }
     },
     {
       "id": "braindead",
@@ -4462,7 +4605,19 @@
         "gore",
         "zombie"
       ],
-      "where": {}
+      "where": {},
+      "facts": {
+        "bans": [
+          {
+            "c": "KR",
+            "where": "South Korea",
+            "what": "Banned",
+            "when": "1992",
+            "quote": "Banned for gory violence.",
+            "src": "https://en.wikipedia.org/wiki/List_of_banned_films"
+          }
+        ]
+      }
     },
     {
       "id": "dog-day-afternoon",
@@ -4825,7 +4980,66 @@
       "tags": [
         "gore",
         "revenge"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Berserk",
+            "year": 1997,
+            "tmdb": [
+              "tv",
+              35935
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Berserk: The Golden Age Arc I - The Egg of the King",
+            "year": 2012,
+            "tmdb": [
+              "movie",
+              113082
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Berserk: The Golden Age Arc II - The Battle for Doldrey",
+            "year": 2012,
+            "tmdb": [
+              "movie",
+              118412
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Berserk: The Golden Age Arc III - The Advent",
+            "year": 2013,
+            "tmdb": [
+              "movie",
+              144288
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Berserk: The Golden Age Arc – Memorial Edition",
+            "year": 2022,
+            "tmdb": [
+              "tv",
+              211057
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
+      }
     },
     {
       "id": "vagabond",
@@ -4895,7 +5109,22 @@
       "where": "KODANSHA",
       "tags": [
         "psychological"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Vinland Saga",
+            "year": 2019,
+            "tmdb": [
+              "tv",
+              88803
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
+      }
     },
     {
       "id": "attack-on-titan",
@@ -4934,7 +5163,44 @@
         "gore",
         "survival",
         "twists"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Attack on Titan",
+            "year": 2013,
+            "tmdb": [
+              "tv",
+              1429
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Attack on Titan: The Roar of Awakening",
+            "year": 2018,
+            "tmdb": [
+              "movie",
+              492999
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Attack on Titan: Chronicle",
+            "year": 2020,
+            "tmdb": [
+              "movie",
+              714194
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
+      }
     },
     {
       "id": "solo-leveling",
@@ -4976,7 +5242,43 @@
           }
         ]
       },
-      "tags": []
+      "tags": [],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Solo Leveling",
+            "year": 2024,
+            "tmdb": [
+              "tv",
+              127532
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Solo Leveling -ReAwakening-",
+            "year": 2024,
+            "tmdb": [
+              "movie",
+              1357633
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Solo Leveling: Beyond the System",
+            "tmdb": [
+              "movie",
+              1725565
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
+      }
     },
     {
       "id": "tower-of-god",
@@ -5011,7 +5313,22 @@
       "where": "WEBTOON",
       "tags": [
         "twists"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Tower of God",
+            "year": 2020,
+            "tmdb": [
+              "tv",
+              97860
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
+      }
     },
     {
       "id": "kingdom",
@@ -5050,7 +5367,22 @@
           }
         ]
       },
-      "tags": []
+      "tags": [],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Kingdom",
+            "year": 2012,
+            "tmdb": [
+              "tv",
+              46437
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
+      }
     },
     {
       "id": "monster",
@@ -5088,7 +5420,22 @@
       "tags": [
         "psychological",
         "twists"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Monster",
+            "year": 2004,
+            "tmdb": [
+              "tv",
+              30981
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
+      }
     },
     {
       "id": "20th-century-boys",
@@ -5157,7 +5504,22 @@
       "where": "DARKHORSE",
       "tags": [
         "gore"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Blade of the Immortal",
+            "year": 2019,
+            "tmdb": [
+              "tv",
+              92090
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
+      }
     },
     {
       "id": "goodnight-punpun",
@@ -5228,7 +5590,21 @@
       "where": "WEBTOON",
       "tags": [
         "twists"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Omniscient Reader",
+            "tmdb": [
+              "tv",
+              258706
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
+      }
     },
     {
       "id": "blood-on-the-tracks",
@@ -5323,7 +5699,22 @@
       "tags": [
         "dark-comedy",
         "psychological"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "DEAD DEAD DEMONS DEDEDEDE DESTRUCTION",
+            "year": 2024,
+            "tmdb": [
+              "tv",
+              254987
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
+      }
     },
     {
       "id": "pluto",
@@ -5369,7 +5760,22 @@
       "tags": [
         "psychological",
         "twists"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "PLUTO",
+            "year": 2023,
+            "tmdb": [
+              "tv",
+              91997
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
+      }
     },
     {
       "id": "the-climber",
@@ -5688,7 +6094,22 @@
       },
       "tags": [
         "gangster"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "My Home Hero",
+            "year": 2023,
+            "tmdb": [
+              "tv",
+              204412
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
+      }
     },
     {
       "id": "the-summer-hikaru-died",
@@ -5735,7 +6156,22 @@
       "tags": [
         "psychological",
         "supernatural"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "The Summer Hikaru Died",
+            "year": 2025,
+            "tmdb": [
+              "tv",
+              278196
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
+      }
     },
     {
       "id": "uzumaki",
@@ -5777,6 +6213,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Uzumaki",
+            "year": 2024,
+            "tmdb": [
+              "tv",
+              93241
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -5821,6 +6272,32 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Junji Ito Collection",
+            "year": 2018,
+            "tmdb": [
+              "tv",
+              75775
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Junji Ito Maniac: Japanese Tales of the Macabre",
+            "year": 2023,
+            "tmdb": [
+              "tv",
+              203704
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -5914,6 +6391,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Parasyte -the maxim-",
+            "year": 2014,
+            "tmdb": [
+              "tv",
+              61459
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -5997,6 +6489,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Mieruko-chan",
+            "year": 2021,
+            "tmdb": [
+              "tv",
+              121078
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -6089,6 +6596,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Dorohedoro",
+            "year": 2020,
+            "tmdb": [
+              "tv",
+              94404
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -6133,6 +6655,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Golden Kamuy",
+            "year": 2018,
+            "tmdb": [
+              "tv",
+              76757
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -6181,6 +6718,32 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Chainsaw Man",
+            "year": 2022,
+            "tmdb": [
+              "tv",
+              114410
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Chainsaw Man - The Movie: Reze Arc",
+            "year": 2025,
+            "tmdb": [
+              "movie",
+              1218925
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -6276,6 +6839,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Dan Da Dan",
+            "year": 2024,
+            "tmdb": [
+              "tv",
+              240411
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -6362,6 +6940,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Grand Blue Dreaming",
+            "year": 2018,
+            "tmdb": [
+              "tv",
+              79166
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -6406,6 +6999,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Prison School",
+            "year": 2015,
+            "tmdb": [
+              "tv",
+              64706
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -6445,6 +7053,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "My Dress-Up Darling",
+            "year": 2022,
+            "tmdb": [
+              "tv",
+              123249
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -6489,6 +7112,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Domestic Girlfriend",
+            "year": 2019,
+            "tmdb": [
+              "tv",
+              83103
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -6539,6 +7177,32 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "GANTZ",
+            "year": 2004,
+            "tmdb": [
+              "tv",
+              11279
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "GANTZ:O",
+            "year": 2016,
+            "tmdb": [
+              "movie",
+              396263
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -6586,6 +7250,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Kakegurui",
+            "year": 2017,
+            "tmdb": [
+              "tv",
+              72305
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -6630,6 +7309,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Rosario + Vampire",
+            "year": 2008,
+            "tmdb": [
+              "tv",
+              36983
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -6669,6 +7363,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Hinamatsuri",
+            "year": 2018,
+            "tmdb": [
+              "tv",
+              76758
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -6716,6 +7425,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Death Note",
+            "year": 2006,
+            "tmdb": [
+              "tv",
+              13916
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -6756,6 +7480,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Tomodachi Game",
+            "year": 2022,
+            "tmdb": [
+              "tv",
+              137718
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -6802,6 +7541,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Banana Fish",
+            "year": 2018,
+            "tmdb": [
+              "tv",
+              80564
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -6844,6 +7598,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Black Lagoon",
+            "year": 2006,
+            "tmdb": [
+              "tv",
+              12598
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -6931,6 +7700,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Gangsta.",
+            "year": 2015,
+            "tmdb": [
+              "tv",
+              66390
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -7060,6 +7844,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Scum's Wish",
+            "year": 2017,
+            "tmdb": [
+              "tv",
+              69292
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -7102,6 +7901,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "NANA",
+            "year": 2006,
+            "tmdb": [
+              "tv",
+              56568
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -7188,6 +8002,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Vampire Knight",
+            "year": 2008,
+            "tmdb": [
+              "tv",
+              17149
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -7229,6 +8058,20 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Ten Count",
+            "tmdb": [
+              "movie",
+              1182057
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -7276,6 +8119,65 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Made in Abyss: Journey's Dawn",
+            "year": 2019,
+            "tmdb": [
+              "movie",
+              526426
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Made in Abyss: Wandering Twilight",
+            "year": 2019,
+            "tmdb": [
+              "movie",
+              526429
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Made in Abyss: Dawn of the Deep Soul",
+            "year": 2020,
+            "tmdb": [
+              "movie",
+              573730
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Made in Abyss",
+            "year": 2017,
+            "tmdb": [
+              "tv",
+              72636
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Made in Abyss: Mezameru Shinpi",
+            "year": 2026,
+            "tmdb": [
+              "movie",
+              1526917
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -7318,6 +8220,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Akira",
+            "year": 1988,
+            "tmdb": [
+              "movie",
+              149
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -7409,6 +8326,32 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Devilman",
+            "year": 1972,
+            "tmdb": [
+              "tv",
+              68586
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Devilman Crybaby",
+            "year": 2018,
+            "tmdb": [
+              "tv",
+              75208
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -7450,6 +8393,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Hellsing",
+            "year": 2001,
+            "tmdb": [
+              "tv",
+              16830
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -7495,6 +8453,32 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Junji Ito Collection",
+            "year": 2018,
+            "tmdb": [
+              "tv",
+              75775
+            ],
+            "src": "AniList relation + TMDB"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Junji Ito Maniac: Japanese Tales of the Macabre",
+            "year": 2023,
+            "tmdb": [
+              "tv",
+              203704
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -7535,6 +8519,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "Shadows House",
+            "year": 2021,
+            "tmdb": [
+              "tv",
+              111576
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -7579,6 +8578,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Ajin: Demi-Human – Compel",
+            "year": 2015,
+            "tmdb": [
+              "movie",
+              357390
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -7620,6 +8634,21 @@
           {
             "p": "BookWalker",
             "t": "buy"
+          }
+        ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "This Monster Wants to Eat Me",
+            "year": 2025,
+            "tmdb": [
+              "tv",
+              274810
+            ],
+            "src": "AniList relation + TMDB"
           }
         ]
       }
@@ -7742,6 +8771,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime film",
+            "title": "Look Back",
+            "year": 2024,
+            "tmdb": [
+              "movie",
+              1244492
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -7823,6 +8867,21 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Anime series",
+            "title": "KOWLOON GENERIC ROMANCE",
+            "year": 2025,
+            "tmdb": [
+              "tv",
+              274069
+            ],
+            "src": "AniList relation + TMDB"
+          }
+        ]
       }
     },
     {
@@ -7862,7 +8921,23 @@
       "tags": [
         "psychological",
         "twists"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Gone Girl",
+            "year": 2014,
+            "tmdb": [
+              "movie",
+              210577
+            ],
+            "to": "gone-girl-2014",
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "the-silent-patient",
@@ -7937,7 +9012,33 @@
       "where": "BOOK",
       "tags": [
         "bold"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "The Girl with the Dragon Tattoo",
+            "year": 2011,
+            "tmdb": [
+              "movie",
+              65754
+            ],
+            "src": "TMDB 'based on' keyword"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "The Girl with the Dragon Tattoo",
+            "year": 2009,
+            "tmdb": [
+              "movie",
+              15472
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "sharp-objects",
@@ -7974,7 +9075,22 @@
       "where": "BOOK",
       "tags": [
         "psychological"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Series",
+            "title": "Sharp Objects",
+            "year": 2018,
+            "tmdb": [
+              "tv",
+              70453
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "behind-her-eyes",
@@ -8012,7 +9128,22 @@
       "tags": [
         "psychological",
         "twists"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Series",
+            "title": "Behind Her Eyes",
+            "year": 2021,
+            "tmdb": [
+              "tv",
+              97173
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "the-housemaid",
@@ -8048,7 +9179,22 @@
       "where": "BOOK",
       "tags": [
         "twists"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "The Housemaid",
+            "year": 2025,
+            "tmdb": [
+              "movie",
+              1368166
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "verity",
@@ -8086,7 +9232,22 @@
       "tags": [
         "psychological",
         "twists"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Verity",
+            "year": 2026,
+            "tmdb": [
+              "movie",
+              1283515
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "the-push",
@@ -8343,7 +9504,22 @@
       "tags": [
         "psychological",
         "twists"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Confessions",
+            "year": 2010,
+            "tmdb": [
+              "movie",
+              54186
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "out",
@@ -8535,7 +9711,22 @@
       "where": "BOOK",
       "tags": [
         "psychological"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Eileen",
+            "year": 2023,
+            "tmdb": [
+              "movie",
+              664341
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "boy-parts",
@@ -8649,7 +9840,23 @@
         "scam-1992"
       ],
       "where": "BOOK",
-      "tags": []
+      "tags": [],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Series",
+            "title": "Sacred Games",
+            "year": 2018,
+            "tmdb": [
+              "tv",
+              79352
+            ],
+            "to": "sacred-games",
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "the-devotion-of-suspect-x",
@@ -8685,7 +9892,22 @@
       "where": "BOOK",
       "tags": [
         "twists"
-      ]
+      ],
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "The Devotion of Suspect X",
+            "year": 2017,
+            "tmdb": [
+              "movie",
+              446076
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "my-heart-is-a-chainsaw",
@@ -8790,7 +10012,32 @@
         "satire",
         "serial-killer"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "American Psycho",
+            "year": 2000,
+            "tmdb": [
+              "movie",
+              1359
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "bans": [
+          {
+            "c": "AU",
+            "where": "Queensland, Australia",
+            "what": "Sale banned; 18+ elsewhere",
+            "when": "1992",
+            "quote": "Sale and purchase was banned in the Australian state of Queensland. Now available in public libraries and for sale to people 18 years and older.",
+            "src": "https://en.wikipedia.org/wiki/List_of_books_banned_by_governments"
+          }
+        ]
+      }
     },
     {
       "id": "ring-suzuki",
@@ -8823,7 +10070,22 @@
         "supernatural",
         "twists"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Ring",
+            "year": 1998,
+            "tmdb": [
+              "movie",
+              2671
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "the-troop",
@@ -8926,7 +10188,22 @@
         "psychological",
         "supernatural"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Series",
+            "title": "The Haunting of Hill House",
+            "year": 2018,
+            "tmdb": [
+              "tv",
+              72844
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "hell-house",
@@ -9062,7 +10339,22 @@
         "dark-comedy",
         "psychological"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "My Year Of Rest And Relaxation",
+            "year": 2023,
+            "tmdb": [
+              "movie",
+              1354400
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "fight-club",
@@ -9098,7 +10390,22 @@
         "satire",
         "twists"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Fight Club",
+            "year": 1999,
+            "tmdb": [
+              "movie",
+              550
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "choke",
@@ -9131,7 +10438,22 @@
         "raunchy",
         "satire"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Choke",
+            "year": 2008,
+            "tmdb": [
+              "movie",
+              13973
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "trainspotting",
@@ -9165,7 +10487,22 @@
         "dark-comedy",
         "raunchy"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Trainspotting",
+            "year": 1996,
+            "tmdb": [
+              "movie",
+              627
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "filth",
@@ -9200,7 +10537,22 @@
         "police",
         "raunchy"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Filth",
+            "year": 2013,
+            "tmdb": [
+              "movie",
+              85889
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "portnoys-complaint",
@@ -9231,7 +10583,22 @@
         "raunchy",
         "satire"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Portnoy's Complaint",
+            "year": 1972,
+            "tmdb": [
+              "movie",
+              145364
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "fear-of-flying",
@@ -9297,7 +10664,32 @@
         "raunchy",
         "romance"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Fifty Shades of Grey",
+            "year": 2015,
+            "tmdb": [
+              "movie",
+              216015
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "bans": [
+          {
+            "c": "MY",
+            "where": "Malaysia",
+            "what": "Trilogy banned",
+            "when": "2015",
+            "quote": "The entire trilogy was banned in Malaysia from 2015 for containing \"sadistic\" material and \"threat to morality\".",
+            "src": "https://en.wikipedia.org/wiki/List_of_books_banned_by_governments"
+          }
+        ]
+      }
     },
     {
       "id": "delta-of-venus",
@@ -9364,7 +10756,68 @@
         "raunchy",
         "romance"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Lady Chatterley's Lover",
+            "year": 2022,
+            "tmdb": [
+              "movie",
+              814338
+            ],
+            "src": "TMDB 'based on' keyword"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Lady Chatterley's Lover",
+            "year": 2015,
+            "tmdb": [
+              "movie",
+              354743
+            ],
+            "src": "TMDB 'based on' keyword"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Lady Chatterley's Lover",
+            "year": 1981,
+            "tmdb": [
+              "movie",
+              35685
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "bans": [
+          {
+            "c": "GB",
+            "where": "United Kingdom",
+            "what": "Banned until 1960",
+            "quote": "Banned in the United Kingdom for violation of obscenity laws; the ban was lifted in 1960.",
+            "src": "https://en.wikipedia.org/wiki/List_of_books_banned_by_governments"
+          },
+          {
+            "c": "US",
+            "where": "United States",
+            "what": "Banned until 1959",
+            "quote": "Temporarily banned in the United States for violation of obscenity laws; the ban was lifted in 1959.",
+            "src": "https://en.wikipedia.org/wiki/List_of_books_banned_by_governments"
+          },
+          {
+            "c": "AU",
+            "where": "Australia",
+            "what": "Banned 1929–1965",
+            "when": "1929",
+            "quote": "Banned from 1929 to 1965.",
+            "src": "https://en.wikipedia.org/wiki/List_of_books_banned_by_governments"
+          }
+        ]
+      }
     },
     {
       "id": "crash-ballard",
@@ -9400,7 +10853,22 @@
         "psychological",
         "raunchy"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Crash",
+            "year": 1996,
+            "tmdb": [
+              "movie",
+              884
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "in-cold-blood",
@@ -9433,7 +10901,22 @@
         "psychological",
         "true-story"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Series",
+            "title": "In Cold Blood",
+            "year": 1996,
+            "tmdb": [
+              "tv",
+              29853
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "talented-mr-ripley",
@@ -9465,7 +10948,22 @@
       "tags": [
         "psychological"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "The Talented Mr. Ripley",
+            "year": 1999,
+            "tmdb": [
+              "movie",
+              1213
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "red-dragon",
@@ -9499,7 +10997,22 @@
         "police",
         "serial-killer"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Red Dragon",
+            "year": 2002,
+            "tmdb": [
+              "movie",
+              9533
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "off-season",
@@ -9600,7 +11113,22 @@
         "gore",
         "survival"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "The Ruins",
+            "year": 2008,
+            "tmdb": [
+              "movie",
+              11152
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "haunted-palahniuk",
@@ -9671,7 +11199,22 @@
         "survival",
         "twists"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Battle Royale",
+            "year": 2000,
+            "tmdb": [
+              "movie",
+              3176
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "the-poppy-war",
@@ -9906,7 +11449,44 @@
         "romance",
         "twists"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Rebecca",
+            "year": 1940,
+            "tmdb": [
+              "movie",
+              223
+            ],
+            "src": "TMDB 'based on' keyword"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Rebecca",
+            "year": 2020,
+            "tmdb": [
+              "movie",
+              505379
+            ],
+            "src": "TMDB 'based on' keyword"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Series",
+            "title": "Rebecca",
+            "year": 1997,
+            "tmdb": [
+              "tv",
+              20259
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "wuthering-heights",
@@ -9940,7 +11520,44 @@
         "revenge",
         "romance"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "“Wuthering Heights”",
+            "year": 2026,
+            "tmdb": [
+              "movie",
+              1316092
+            ],
+            "src": "TMDB 'based on' keyword"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Wuthering Heights",
+            "year": 1939,
+            "tmdb": [
+              "movie",
+              3084
+            ],
+            "src": "TMDB 'based on' keyword"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Wuthering Heights",
+            "year": 1992,
+            "tmdb": [
+              "movie",
+              25095
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "the-secret-history",
@@ -10002,7 +11619,22 @@
       ],
       "rel": [],
       "tags": [],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "We Have Always Lived in the Castle",
+            "year": 2019,
+            "tmdb": [
+              "movie",
+              411144
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "bird-box",
@@ -10034,7 +11666,22 @@
         "dystopia",
         "survival"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Bird Box",
+            "year": 2018,
+            "tmdb": [
+              "movie",
+              405774
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "misery",
@@ -10065,7 +11712,22 @@
       ],
       "rel": [],
       "tags": [],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Misery",
+            "year": 1990,
+            "tmdb": [
+              "movie",
+              1700
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "dark-places",
@@ -10096,7 +11758,22 @@
       ],
       "rel": [],
       "tags": [],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Dark Places",
+            "year": 2015,
+            "tmdb": [
+              "movie",
+              182560
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "the-collector",
@@ -10158,7 +11835,33 @@
       "tags": [
         "dystopia"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Never Let Me Go",
+            "year": 2010,
+            "tmdb": [
+              "movie",
+              42188
+            ],
+            "src": "TMDB 'based on' keyword"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Series",
+            "title": "Never Let Me Go",
+            "year": 2016,
+            "tmdb": [
+              "tv",
+              72167
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "mexican-gothic",
@@ -10224,7 +11927,33 @@
       "tags": [
         "twists"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Series",
+            "title": "And Then There Were None",
+            "year": 2015,
+            "tmdb": [
+              "tv",
+              64684
+            ],
+            "src": "TMDB 'based on' keyword"
+          },
+          {
+            "kind": "adaptation",
+            "fmt": "Series",
+            "title": "And Then There Were None",
+            "year": 2017,
+            "tmdb": [
+              "tv",
+              73841
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "perfume",
@@ -10290,7 +12019,22 @@
         "dystopia",
         "survival"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "The Road",
+            "year": 2009,
+            "tmdb": [
+              "movie",
+              20766
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "blood-meridian",
@@ -10356,7 +12100,22 @@
         "police",
         "twists"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Shutter Island",
+            "year": 2010,
+            "tmdb": [
+              "movie",
+              11324
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "mystic-river",
@@ -10388,7 +12147,22 @@
       "tags": [
         "police"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Mystic River",
+            "year": 2003,
+            "tmdb": [
+              "movie",
+              322
+            ],
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     }
   ]
 }

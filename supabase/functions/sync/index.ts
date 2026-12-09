@@ -205,6 +205,30 @@ const TAG_RULES: [RegExp, string][] = [
   [/romance|romantic|love affair/i, "romance"],
 ];
 
+// Content-warning terms worth keeping verbatim (the app groups them into
+// "Dark, but not that" categories; keep in step with lib/core/warnings.dart).
+const WARN_RE = new RegExp(
+  [
+    "sexual (violence|assault|abuse)", "\\brape", "non-?consen", "molest",
+    "child(ren)? (death|abuse|sexual abuse|endangerment|trafficking|murder|harm|killer)",
+    "death of (a )?child", "infanticide", "paedophil", "pedophil",
+    "animal (death|harm|cruelty|abuse|killing)", "killing (an )?animal",
+    "death of (a |his |her )?(dog|pet|cat|horse)", "dog (dies|killed)", "dead dog",
+    "suicid", "self[- ]?harm", "self[- ]?mutilat", "tortur", "cannibal", "incest",
+    "domestic (abuse|violence)", "spousal abuse", "emotional abuse",
+    "abusive (relationship|husband|wife|parent|father|mother)",
+    "drug (use|abuse|addiction)", "addict", "heroin", "overdose", "alcoholi",
+    "miscarriage", "stillbirth", "pregnancy loss", "forced abortion",
+  ].join("|"),
+  "i",
+);
+
+function warnTerms(...sources: (string | undefined | null)[][]): string[] {
+  const out = new Set<string>();
+  for (const list of sources) for (const s of list) if (s && WARN_RE.test(s)) out.add(s);
+  return [...out].sort();
+}
+
 function deriveTags(...sources: (string | undefined | null)[][]): string[] {
   const out = new Set<string>();
   for (const list of sources) {
@@ -234,7 +258,21 @@ const PROVIDER_ALIASES: Record<string, string> = {
   "Paramount Plus": "Paramount+",
   "Sky Go": "Sky",
   "Now TV": "NOW",
+  "Now TV Cinema": "NOW",
+  "Paramount Plus Premium": "Paramount+",
+  "Paramount Plus Essential": "Paramount+",
+  "Peacock Premium": "Peacock",
+  "Peacock Premium Plus": "Peacock",
+  "Britbox": "BritBox",
+  "Tubi TV": "Tubi",
+  "Fandango at Home Free": "Fandango At Home",
+  "STUDIOCANAL PRESENTS": "Studiocanal Presents",
+  "Curzon Home Cinema": "Curzon",
+  "MGM Plus": "MGM+",
 };
+
+/// Storefronts that are aggregators, not places to watch.
+const NOT_A_PROVIDER = new Set(["JustWatch TV Store"]);
 
 export function cleanProvider(name: string): string {
   const base = name
@@ -283,11 +321,14 @@ async function tmdb(t: Title): Promise<Result> {
     for (const [kind, access] of kinds) {
       for (const p of region[kind] ?? []) {
         const provider = cleanProvider(p.provider_name);
+        if (NOT_A_PROVIDER.has(provider)) continue;
         // A channel add-on (e.g. "HBO Max Amazon Channel") is still a subscription.
         const key = `${provider}|${access}`;
         if (seen.has(key)) continue;
         seen.add(key);
-        offers.push({ country: c, provider, access, url: region.link });
+        // TMDB's region.link is its own watch page, which forwards to
+        // JustWatch: no link here, so the app opens the service itself.
+        offers.push({ country: c, provider, access });
       }
     }
   }
@@ -312,6 +353,7 @@ async function tmdb(t: Title): Promise<Result> {
           (d.genres ?? []).map((g: any) => g.name),
           (d.keywords?.keywords ?? d.keywords?.results ?? []).map((k: any) => k.name),
         ),
+        warn: warnTerms((d.keywords?.keywords ?? d.keywords?.results ?? []).map((k: any) => k.name)),
         origin: [...new Set<string>([...(d.origin_country ?? []), d.original_language].filter(Boolean))],
         certifications: certs,
         trailer: trailer
@@ -381,6 +423,7 @@ async function anilistAll(titles: Title[]): Promise<Map<string, Result>> {
           extra: {
             fame: fame(t, "manga", m.popularity, m.averageScore ? m.averageScore / 10 : undefined),
             tags: deriveTags(m.genres ?? [], (m.tags ?? []).filter((x: any) => x.rank >= 60 && !x.isMediaSpoiler).map((x: any) => x.name)),
+            warn: warnTerms((m.tags ?? []).filter((x: any) => x.rank >= 40).map((x: any) => x.name)),
             origin: m.countryOfOrigin ? [m.countryOfOrigin] : [],
             adaptations: (m.relations?.edges ?? [])
               .filter((e: any) => e.relationType === "ADAPTATION")
@@ -418,6 +461,7 @@ async function openlibrary(t: Title): Promise<Result> {
         first_publish: w.first_publish_date,
         fame: fame(t, "book"),
         tags: deriveTags((w.subjects ?? []).slice(0, 40)),
+        warn: warnTerms((w.subjects ?? []).slice(0, 80)),
       },
     },
   };

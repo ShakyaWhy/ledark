@@ -45,10 +45,71 @@ class _GemDeckScreenState extends State<GemDeckScreen>
   Size _size = const Size(1, 1);
   (Work, _Swipe)? _last;
 
+  /// The swipe demo: which gesture it is showing, or null when idle.
+  _Swipe? _coach;
+  bool _coaching = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _deck ??= deckFor(AppScope.read(context));
+    if (_deck == null) {
+      final s = AppScope.read(context);
+      _deck = deckFor(s);
+      if (!s.deckCoached && _deck!.isNotEmpty) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _demo();
+        });
+      }
+    }
+  }
+
+  /// Moves the top card right, left and up in turn, naming what each
+  /// swipe does. Any tap stops it.
+  Future<void> _demo() async {
+    if (_coaching || _deck!.length <= _index) return;
+    setState(() => _coaching = true);
+    AppScope.read(context).markDeckCoached();
+    final w = _size.width, h = _size.height;
+    try {
+      for (final (step, to) in [
+        (_Swipe.keep, Offset(w * 0.36, 0)),
+        (_Swipe.nope, Offset(-w * 0.36, 0)),
+        (_Swipe.seen, Offset(0, -h * 0.2)),
+      ]) {
+        if (!_coaching) break;
+        setState(() => _coach = step);
+        await _glide(to, 650, Curves.easeOutCubic);
+        await Future<void>.delayed(const Duration(milliseconds: 1300));
+        if (!_coaching) break;
+        await _glide(Offset.zero, 420, Curves.easeInOutCubic);
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+      }
+    } on TickerCanceled {
+      // Stopped by a tap.
+    }
+    if (mounted) _stopDemo();
+  }
+
+  void _stopDemo() {
+    if (!_coaching) return;
+    _anim.stop();
+    setState(() {
+      _coaching = false;
+      _coach = null;
+      _drag = Offset.zero;
+    });
+  }
+
+  Future<void> _glide(Offset to, int ms, Curve curve) async {
+    final t = Tween(begin: _drag, end: to).chain(CurveTween(curve: curve));
+    _anim.duration = Duration(milliseconds: ms);
+    void tick() => setState(() => _drag = t.evaluate(_anim));
+    _anim.addListener(tick);
+    try {
+      await _anim.forward(from: 0).orCancel;
+    } finally {
+      _anim.removeListener(tick);
+    }
   }
 
   @override
@@ -73,6 +134,7 @@ class _GemDeckScreenState extends State<GemDeckScreen>
   Future<void> _decide(_Swipe d) async {
     final deck = _deck!;
     if (_index >= deck.length) return;
+    _stopDemo();
     final w = deck[_index];
     HapticFeedback.mediumImpact();
     await _fly(switch (d) {
@@ -134,6 +196,12 @@ class _GemDeckScreenState extends State<GemDeckScreen>
       appBar: AppBar(
         title: const Text('Gem deck'),
         actions: [
+          if (left > 0)
+            IconButton(
+              tooltip: 'How to swipe',
+              onPressed: _coaching ? _stopDemo : _demo,
+              icon: const Icon(Icons.help_outline_rounded),
+            ),
           if (_last != null)
             TextButton.icon(
               onPressed: _undo,
@@ -158,7 +226,7 @@ class _GemDeckScreenState extends State<GemDeckScreen>
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                     child: Text(
-                      '$left gems left · swipe → keep, ← not for me, ↑ seen it',
+                      '$left gems left · tap a card for details',
                       style: const TextStyle(
                         color: Palette.muted,
                         fontSize: 13,
@@ -242,15 +310,24 @@ class _GemDeckScreenState extends State<GemDeckScreen>
                                 ),
                               ),
                             ),
+                            if (_coaching)
+                              Positioned.fill(
+                                child: GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: _stopDemo,
+                                  child: _CoachLayer(_coach, _drag),
+                                ),
+                              ),
                           ],
                         );
                       },
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _RoundAction(
                           Icons.close_rounded,
@@ -405,7 +482,7 @@ class _RoundAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final d = small ? 54.0 : 66.0;
-    return Semantics(
+    final circle = Semantics(
       button: true,
       label: label,
       excludeSemantics: true,
@@ -424,6 +501,146 @@ class _RoundAction extends StatelessWidget {
           ),
         ),
       ),
+    );
+    return SizedBox(
+      width: 96,
+      height: 66 + 26,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          circle,
+          const SizedBox(height: 6),
+          ExcludeSemantics(
+            child: Text(
+              label,
+              style: const TextStyle(color: Palette.muted, fontSize: 12),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Dims the deck, follows the card with a finger, and says what the
+/// current swipe does.
+class _CoachLayer extends StatelessWidget {
+  const _CoachLayer(this.step, this.drag);
+  final _Swipe? step;
+  final Offset drag;
+
+  @override
+  Widget build(BuildContext context) {
+    final (IconData arrow, String head, String body, Color color) =
+        switch (step) {
+          _Swipe.keep => (
+            Icons.arrow_forward_rounded,
+            'Swipe right to keep',
+            'It goes to My List for later.',
+            const Color(0xFF5CCB8A),
+          ),
+          _Swipe.nope => (
+            Icons.arrow_back_rounded,
+            'Swipe left if it’s not for you',
+            'You’ll see fewer picks like it.',
+            Palette.blood,
+          ),
+          _Swipe.seen => (
+            Icons.arrow_upward_rounded,
+            'Swipe up if you’ve seen it',
+            'We skip it and learn your taste.',
+            const Color(0xFF7FD6E8),
+          ),
+          null => (
+            Icons.swipe_rounded,
+            'Swipe the card',
+            '',
+            Palette.muted,
+          ),
+        };
+    return Stack(
+      children: [
+        // The finger rides along with the card.
+        Center(
+          child: Transform.translate(
+            offset: drag + const Offset(0, 40),
+            child: Container(
+              width: 76,
+              height: 76,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.16),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.5),
+                  width: 2,
+                ),
+              ),
+              child: const Icon(
+                Icons.touch_app_rounded,
+                color: Colors.white,
+                size: 40,
+              ),
+            ),
+          ),
+        ),
+        Align(
+          // Up-swipes stamp the card's foot, so that caption goes on top.
+          alignment: Alignment(0, step == _Swipe.seen ? -0.55 : 0.62),
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 200),
+            child: Container(
+              key: ValueKey(step),
+              margin: const EdgeInsets.symmetric(horizontal: 36),
+              padding: const EdgeInsets.fromLTRB(16, 12, 18, 12),
+              decoration: BoxDecoration(
+                color: const Color(0xEE0B0B0F),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: color.withValues(alpha: 0.8)),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(arrow, color: color, size: 28),
+                  const SizedBox(width: 12),
+                  Flexible(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          head,
+                          style: TextStyle(
+                            color: color,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 16,
+                          ),
+                        ),
+                        if (body.isNotEmpty) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            body,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const Align(
+          alignment: Alignment(0, 0.95),
+          child: Text(
+            'Tap anywhere to skip',
+            style: TextStyle(color: Palette.muted, fontSize: 12),
+          ),
+        ),
+      ],
     );
   }
 }

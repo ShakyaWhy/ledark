@@ -192,6 +192,9 @@ class Recommender {
         _ => 0,
       };
     }
+    // Something you can actually watch where you live beats something you can't.
+    // (Books and manga are sold everywhere, so this only moves TV & movies.)
+    if (w.world == World.tv) s += w.offersIn(ctx.country).isEmpty ? -2.0 : 0.6;
     if (ctx.servicesFirst && ctx.services.isNotEmpty && ctx.onMyServices(w)) {
       s += 1.2;
     }

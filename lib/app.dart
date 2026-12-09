@@ -74,9 +74,14 @@ class _LeDarkAppState extends State<LeDarkApp> {
           children: [
             child!,
             if (AppScope.of(context).locked && AppScope.of(context).onboarded)
-              Navigator(
-                onGenerateRoute: (_) => MaterialPageRoute<void>(
-                  builder: (_) => const PinScreen.unlock(),
+              // Its own navigator (for the "Forgot PIN?" dialog), cut off
+              // from the app's HeroController: sharing it with the root
+              // navigator broke every page push after unlocking.
+              HeroControllerScope.none(
+                child: Navigator(
+                  onGenerateRoute: (_) => MaterialPageRoute<void>(
+                    builder: (_) => const PinScreen.unlock(),
+                  ),
                 ),
               ),
           ],

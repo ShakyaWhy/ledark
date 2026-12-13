@@ -29,3 +29,11 @@ flutter:
   assets:
     - assets/data/
   uses-material-design: true
+  fonts:
+    # SIL Open Font License, see assets/fonts/BodoniModa-OFL.txt
+    - family: Bodoni Moda
+      fonts:
+        - asset: assets/fonts/BodoniModa-Italic.ttf
+          style: italic
+        - asset: assets/fonts/BodoniModa-Bold.ttf
+          weight: 700

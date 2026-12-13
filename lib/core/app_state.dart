@@ -241,11 +241,10 @@ class AppState extends ChangeNotifier {
   Reaction? reactionTo(Work w) => reactions[w.id];
 
   Future<void> react(Work w, Reaction? r) async {
-    if (r == null) {
-      reactions.remove(w.id);
-    } else {
-      reactions[w.id] = r;
-    }
+    // Removed first so the map stays in the order people reacted: the DNA
+    // screen compares lately with before.
+    reactions.remove(w.id);
+    if (r != null) reactions[w.id] = r;
     _taste = null;
     await _prefs.setString(
       'reactions',

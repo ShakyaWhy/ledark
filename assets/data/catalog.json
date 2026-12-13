@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 10,
   "note": "Hand-curated seed. Moods, maturity, triggers and vibe lines are LeDark's own curation. Availability is a starting point and must be verified per country before launch (LEDARK-18).",
   "presets": {
     "NETFLIX": {
@@ -12163,6 +12163,2197 @@
           }
         ]
       }
+    },
+    {
+      "id": "archer",
+      "ids": {
+        "tmdb_id": 10283,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Archer",
+      "year": 2009,
+      "by": "Adam Reed",
+      "fmt": "Series",
+      "rating": 7.9,
+      "vibe": "The world's best secret agent is also its most insufferable man, and his boss is his mother.",
+      "moods": [
+        "raunchy_animation",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 6,
+        "s": 7,
+        "g": 4
+      },
+      "tw": [
+        "Sexual humour",
+        "Alcohol abuse",
+        "Gun violence"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "south-park",
+      "ids": {
+        "tmdb_id": 2190,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "South Park",
+      "year": 1997,
+      "by": "Trey Parker, Matt Stone",
+      "fmt": "Series",
+      "rating": 8.3,
+      "vibe": "Four foul-mouthed kids in a Colorado town where nothing and nobody is off limits.",
+      "moods": [
+        "raunchy_animation",
+        "nonsense_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 6,
+        "s": 6,
+        "g": 6
+      },
+      "tw": [
+        "Offensive humour",
+        "Crude humour",
+        "Cartoon gore"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "satire",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "rick-and-morty",
+      "ids": {
+        "tmdb_id": 60625,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Rick and Morty",
+      "year": 2013,
+      "by": "Dan Harmon, Justin Roiland",
+      "fmt": "Series",
+      "rating": 8.7,
+      "vibe": "A drunk genius drags his nervous grandson across realities, and the family pays for it.",
+      "moods": [
+        "raunchy_animation",
+        "wicked_comedy",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 7,
+        "s": 5,
+        "g": 7
+      },
+      "tw": [
+        "Alcoholism",
+        "Cartoon gore",
+        "Suicide themes"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "bojack-horseman",
+      "ids": {
+        "tmdb_id": 61222,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "BoJack Horseman",
+      "year": 2014,
+      "by": "Raphael Bob-Waksberg",
+      "fmt": "Series",
+      "rating": 8.5,
+      "vibe": "A washed-up sitcom star, who is a horse, tries to be better and keeps being himself.",
+      "moods": [
+        "raunchy_animation",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 2,
+        "s": 6,
+        "g": 2
+      },
+      "tw": [
+        "Addiction",
+        "Depression",
+        "Drug use",
+        "Suicide themes"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "satire",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "family-guy",
+      "ids": {
+        "tmdb_id": 1434,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Family Guy",
+      "year": 1999,
+      "by": "Seth MacFarlane",
+      "fmt": "Series",
+      "rating": 7.4,
+      "vibe": "A dim dad, a talking dog and a baby with plans, in a town built out of cutaway jokes.",
+      "moods": [
+        "raunchy_animation",
+        "nonsense_comedy"
+      ],
+      "m": {
+        "v": 5,
+        "s": 6,
+        "g": 4
+      },
+      "tw": [
+        "Offensive humour",
+        "Sexual humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "drawn-together",
+      "ids": {
+        "tmdb_id": 4336,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Drawn Together",
+      "year": 2004,
+      "by": "Matthew Silverstein, Dave Jeser",
+      "fmt": "Series",
+      "rating": 8.2,
+      "vibe": "Eight cartoon archetypes share a reality-show house and behave far worse than real contestants.",
+      "moods": [
+        "raunchy_animation",
+        "nonsense_comedy"
+      ],
+      "m": {
+        "v": 5,
+        "s": 8,
+        "g": 5
+      },
+      "tw": [
+        "Offensive humour",
+        "Sexual humour",
+        "Racist humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "satire",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "metalocalypse",
+      "ids": {
+        "tmdb_id": 653,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Metalocalypse",
+      "year": 2006,
+      "by": "Brendon Small",
+      "fmt": "Series",
+      "rating": 7.6,
+      "vibe": "The biggest metal band on Earth cannot buy groceries without a body count.",
+      "moods": [
+        "raunchy_animation",
+        "nonsense_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 8,
+        "s": 4,
+        "g": 9
+      },
+      "tw": [
+        "Extreme gore",
+        "Alcohol abuse"
+      ],
+      "rel": [],
+      "tags": [
+        "dark-comedy",
+        "gore",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "harley-quinn",
+      "ids": {
+        "tmdb_id": 74440,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Harley Quinn",
+      "year": 2019,
+      "by": "Patrick Schumacker, Justin Halpern, Dean Lorey",
+      "fmt": "Series",
+      "rating": 8.3,
+      "vibe": "Newly dumped and done with the Joker, Harley builds her own crew of losers and breaks Gotham.",
+      "moods": [
+        "raunchy_animation",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 9,
+        "s": 6,
+        "g": 8
+      },
+      "tw": [
+        "Graphic violence",
+        "Toxic relationship",
+        "Strong language"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "gore"
+      ],
+      "where": {}
+    },
+    {
+      "id": "brickleberry",
+      "ids": {
+        "tmdb_id": 44169,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Brickleberry",
+      "year": 2012,
+      "by": "Roger Black, Waco O'Guin",
+      "fmt": "Series",
+      "rating": 7.2,
+      "vibe": "The worst rangers in America try to save a failing national park, and should not be trusted with it.",
+      "moods": [
+        "raunchy_animation",
+        "nonsense_comedy"
+      ],
+      "m": {
+        "v": 5,
+        "s": 7,
+        "g": 5
+      },
+      "tw": [
+        "Offensive humour",
+        "Sexual humour",
+        "Animal harm"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "paradise-pd",
+      "ids": {
+        "tmdb_id": 81983,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Paradise PD",
+      "year": 2018,
+      "by": "Roger Black, Waco O'Guin",
+      "fmt": "Series",
+      "rating": 7.1,
+      "vibe": "A small-town police force so useless that the drug-sniffing dog has the biggest habit.",
+      "moods": [
+        "raunchy_animation",
+        "nonsense_comedy"
+      ],
+      "m": {
+        "v": 6,
+        "s": 8,
+        "g": 6
+      },
+      "tw": [
+        "Drug use",
+        "Sexual humour",
+        "Offensive humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "police"
+      ],
+      "where": {}
+    },
+    {
+      "id": "f-is-for-family",
+      "ids": {
+        "tmdb_id": 63522,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "F is for Family",
+      "year": 2015,
+      "by": "Michael Price, Bill Burr",
+      "fmt": "Series",
+      "rating": 7.4,
+      "vibe": "A furious 1970s dad holds his family together by shouting at it.",
+      "moods": [
+        "raunchy_animation",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 3,
+        "s": 6,
+        "g": 2
+      },
+      "tw": [
+        "Strong language",
+        "Emotional abuse",
+        "Sexual humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "sausage-party",
+      "ids": {
+        "tmdb_id": 223702,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Sausage Party",
+      "year": 2016,
+      "by": "Greg Tiernan, Conrad Vernon",
+      "fmt": "Movie",
+      "rating": 5.7,
+      "vibe": "Supermarket food learns what happens after checkout, and does not take it well.",
+      "moods": [
+        "raunchy_animation",
+        "nonsense_comedy"
+      ],
+      "m": {
+        "v": 5,
+        "s": 9,
+        "g": 4
+      },
+      "tw": [
+        "Sexual humour",
+        "Drug use",
+        "Offensive humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "south-park-movie",
+      "ids": {
+        "tmdb_id": 9473,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "South Park: Bigger, Longer & Uncut",
+      "year": 1999,
+      "by": "Trey Parker",
+      "fmt": "Movie",
+      "rating": 7.3,
+      "vibe": "A rude film corrupts a town's children, so the parents do the sensible thing and start a war.",
+      "moods": [
+        "raunchy_animation",
+        "nonsense_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 6,
+        "s": 7,
+        "g": 6
+      },
+      "tw": [
+        "Offensive humour",
+        "Crude humour",
+        "Cartoon gore"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "satire",
+        "war"
+      ],
+      "where": {}
+    },
+    {
+      "id": "trailer-park-boys",
+      "ids": {
+        "tmdb_id": 3796,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Trailer Park Boys",
+      "year": 2001,
+      "by": "Mike Clattenburg",
+      "fmt": "Series",
+      "rating": 7.7,
+      "vibe": "Three lifelong friends run one terrible scheme after another from a Nova Scotia trailer park.",
+      "moods": [
+        "nonsense_comedy",
+        "raunchy_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 4,
+        "s": 5,
+        "g": 1
+      },
+      "tw": [
+        "Drug use",
+        "Alcohol abuse",
+        "Gun violence",
+        "Strong language"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "letterkenny",
+      "ids": {
+        "tmdb_id": 65798,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Letterkenny",
+      "year": 2016,
+      "by": "Jared Keeso",
+      "fmt": "Series",
+      "rating": 7.9,
+      "vibe": "Hicks, skids and hockey players settle small-town problems with fists and very fast wordplay.",
+      "moods": [
+        "nonsense_comedy",
+        "raunchy_comedy"
+      ],
+      "m": {
+        "v": 4,
+        "s": 6,
+        "g": 1
+      },
+      "tw": [
+        "Crude humour",
+        "Alcohol use",
+        "Drug use"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-mighty-boosh",
+      "ids": {
+        "tmdb_id": 7166,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "The Mighty Boosh",
+      "year": 2004,
+      "by": "Noel Fielding, Julian Barratt",
+      "fmt": "Series",
+      "rating": 7.6,
+      "vibe": "Two zookeepers drift into worlds of talking apes, haunted fish and songs about soup.",
+      "moods": [
+        "nonsense_comedy"
+      ],
+      "m": {
+        "v": 2,
+        "s": 3,
+        "g": 1
+      },
+      "tw": [
+        "Surreal imagery"
+      ],
+      "rel": [],
+      "tags": [
+        "comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-eric-andre-show",
+      "ids": {
+        "tmdb_id": 56590,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "The Eric Andre Show",
+      "year": 2012,
+      "by": "Eric André",
+      "fmt": "Series",
+      "rating": 7.8,
+      "vibe": "A talk show host destroys his set, his guests and himself, every single episode.",
+      "moods": [
+        "nonsense_comedy",
+        "raunchy_comedy"
+      ],
+      "m": {
+        "v": 5,
+        "s": 7,
+        "g": 3
+      },
+      "tw": [
+        "Nudity",
+        "Crude humour",
+        "Drug use"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "i-think-you-should-leave",
+      "ids": {
+        "tmdb_id": 88728,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "I Think You Should Leave with Tim Robinson",
+      "year": 2019,
+      "by": "Zach Kanin, Tim Robinson",
+      "fmt": "Series",
+      "rating": 7.1,
+      "vibe": "Small social mistakes, made by people who would rather die than admit them.",
+      "moods": [
+        "nonsense_comedy"
+      ],
+      "m": {
+        "v": 2,
+        "s": 4,
+        "g": 2
+      },
+      "tw": [
+        "Crude humour",
+        "Strong language"
+      ],
+      "rel": [],
+      "tags": [
+        "comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "workaholics",
+      "ids": {
+        "tmdb_id": 36994,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Workaholics",
+      "year": 2011,
+      "by": "Adam Devine, Blake Anderson, Anders Holm, Kyle Newacheck, Connor Pritchard, Dominic Russo",
+      "fmt": "Series",
+      "rating": 7.4,
+      "vibe": "Three flatmates share a telemarketing job and no detectable ambition.",
+      "moods": [
+        "nonsense_comedy",
+        "raunchy_comedy"
+      ],
+      "m": {
+        "v": 3,
+        "s": 6,
+        "g": 1
+      },
+      "tw": [
+        "Drug use",
+        "Sexual humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "eastbound-and-down",
+      "ids": {
+        "tmdb_id": 8624,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Eastbound & Down",
+      "year": 2009,
+      "by": "Danny McBride, Jody Hill, Ben Best",
+      "fmt": "Series",
+      "rating": 7.4,
+      "vibe": "A burnt-out baseball star moves in with his brother and mistakes it for a comeback.",
+      "moods": [
+        "raunchy_comedy",
+        "wicked_comedy",
+        "nonsense_comedy"
+      ],
+      "m": {
+        "v": 4,
+        "s": 7,
+        "g": 2
+      },
+      "tw": [
+        "Drug use",
+        "Sexual humour",
+        "Offensive humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-league-of-gentlemen",
+      "ids": {
+        "tmdb_id": 2349,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "The League of Gentlemen",
+      "year": 1999,
+      "by": "Steve Pemberton, Reece Shearsmith, Mark Gatiss, Jeremy Dyson",
+      "fmt": "Series",
+      "rating": 7.7,
+      "vibe": "Welcome to Royston Vasey, where the shop is local and you will never leave.",
+      "moods": [
+        "nonsense_comedy",
+        "wicked_comedy",
+        "horror"
+      ],
+      "m": {
+        "v": 5,
+        "s": 5,
+        "g": 5
+      },
+      "tw": [
+        "Disturbing themes",
+        "Sexual humour",
+        "Animal death"
+      ],
+      "rel": [],
+      "tags": [
+        "dark-comedy",
+        "horror"
+      ],
+      "where": {}
+    },
+    {
+      "id": "garth-marenghis-darkplace",
+      "ids": {
+        "tmdb_id": 205,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Garth Marenghi's Darkplace",
+      "year": 2004,
+      "by": "Richard Ayoade, Matthew Holness, Billy Brown",
+      "fmt": "Series",
+      "rating": 8.0,
+      "vibe": "A lost 1980s hospital horror, introduced by the author who thinks it is a masterpiece.",
+      "moods": [
+        "nonsense_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 4,
+        "s": 2,
+        "g": 4
+      },
+      "tw": [
+        "Comic gore"
+      ],
+      "rel": [],
+      "tags": [
+        "dark-comedy",
+        "satire",
+        "supernatural"
+      ],
+      "where": {}
+    },
+    {
+      "id": "what-we-do-in-the-shadows-series",
+      "ids": {
+        "tmdb_id": 83631,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "What We Do in the Shadows",
+      "year": 2019,
+      "by": "Jemaine Clement",
+      "fmt": "Series",
+      "rating": 8.0,
+      "vibe": "Four ancient vampires share a house on Staten Island and have conquered almost none of it.",
+      "moods": [
+        "nonsense_comedy",
+        "wicked_comedy",
+        "raunchy_comedy"
+      ],
+      "m": {
+        "v": 6,
+        "s": 6,
+        "g": 6
+      },
+      "tw": [
+        "Comic gore",
+        "Sexual humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "vampire",
+        "supernatural"
+      ],
+      "where": {}
+    },
+    {
+      "id": "nathan-for-you",
+      "ids": {
+        "tmdb_id": 58957,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Nathan for You",
+      "year": 2013,
+      "by": "Nathan Fielder, Michael Koman",
+      "fmt": "Series",
+      "rating": 8.3,
+      "vibe": "A business graduate gives real shops advice so bad that it nearly works.",
+      "moods": [
+        "nonsense_comedy"
+      ],
+      "m": {
+        "v": 1,
+        "s": 3,
+        "g": 1
+      },
+      "tw": [
+        "Cringe humour"
+      ],
+      "rel": [],
+      "tags": [
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "blue-mountain-state",
+      "ids": {
+        "tmdb_id": 31941,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Blue Mountain State",
+      "year": 2010,
+      "by": "Chris Romano & Eric Falconer",
+      "fmt": "Series",
+      "rating": 7.6,
+      "vibe": "Three freshmen join a college football team where the football is the least dangerous part.",
+      "moods": [
+        "raunchy_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 3,
+        "s": 8,
+        "g": 1
+      },
+      "tw": [
+        "Sexual content",
+        "Drug use",
+        "Hazing"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "bottom",
+      "ids": {
+        "tmdb_id": 4292,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Bottom",
+      "year": 1991,
+      "by": "Rik Mayall & Adrian Edmondson",
+      "fmt": "Series",
+      "rating": 7.9,
+      "vibe": "Two unemployed flatmates in Hammersmith fill the days with lust, drink and frying pans to the head.",
+      "moods": [
+        "raunchy_comedy",
+        "wicked_comedy",
+        "nonsense_comedy"
+      ],
+      "m": {
+        "v": 6,
+        "s": 5,
+        "g": 3
+      },
+      "tw": [
+        "Slapstick violence",
+        "Alcohol abuse",
+        "Sexual humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "plebs",
+      "ids": {
+        "tmdb_id": 46973,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Plebs",
+      "year": 2013,
+      "by": "Sam Leifer & Tom Basden",
+      "fmt": "Series",
+      "rating": 7.3,
+      "vibe": "Three desperate young men try to get laid and get ahead in ancient Rome.",
+      "moods": [
+        "raunchy_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 3,
+        "s": 6,
+        "g": 2
+      },
+      "tw": [
+        "Sexual humour",
+        "Slavery"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "party-down",
+      "ids": {
+        "tmdb_id": 17287,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Party Down",
+      "year": 2009,
+      "by": "John Enbom, Rob Thomas, Dan Etheridge & Paul Rudd",
+      "fmt": "Series",
+      "rating": 7.5,
+      "vibe": "Failed actors in pink bow ties cater other people's parties while waiting for a break.",
+      "moods": [
+        "raunchy_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 1,
+        "s": 6,
+        "g": 1
+      },
+      "tw": [
+        "Sexual humour",
+        "Drug use",
+        "Strong language"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-righteous-gemstones",
+      "ids": {
+        "tmdb_id": 82782,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "The Righteous Gemstones",
+      "year": 2019,
+      "by": "Danny McBride",
+      "fmt": "Series",
+      "rating": 7.5,
+      "vibe": "A family of millionaire televangelists preaches on Sunday and covers up its sins the rest of the week.",
+      "moods": [
+        "raunchy_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 6,
+        "s": 7,
+        "g": 4
+      },
+      "tw": [
+        "Nudity",
+        "Drug use",
+        "Gun violence",
+        "Strong language"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "misfits",
+      "ids": {
+        "tmdb_id": 31295,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Misfits",
+      "year": 2009,
+      "by": "Howard Overman",
+      "fmt": "Series",
+      "rating": 7.6,
+      "vibe": "Five young offenders on community service get superpowers, and mostly make things worse.",
+      "moods": [
+        "raunchy_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 7,
+        "s": 7,
+        "g": 6
+      },
+      "tw": [
+        "Sexual content",
+        "Drug use",
+        "Violence",
+        "Strong language"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "strangers-with-candy",
+      "ids": {
+        "tmdb_id": 1912,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Strangers with Candy",
+      "year": 1999,
+      "by": "Stephen Colbert & Mitch Rouse & Amy Sedaris",
+      "fmt": "Series",
+      "rating": 7.4,
+      "vibe": "A 46-year-old former runaway goes back to high school and learns every lesson wrong.",
+      "moods": [
+        "raunchy_comedy",
+        "wicked_comedy",
+        "nonsense_comedy"
+      ],
+      "m": {
+        "v": 2,
+        "s": 6,
+        "g": 1
+      },
+      "tw": [
+        "Sexual humour",
+        "Drug references",
+        "Offensive humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "detroit-metal-city",
+      "ids": {
+        "anilist_id": 31735
+      },
+      "w": "manga",
+      "title": "Detroit Metal City",
+      "year": 2005,
+      "by": "Kiminori Wakasugi",
+      "fmt": "Manga",
+      "rating": 7.5,
+      "vibe": "A gentle boy who loves sweet pop songs is stuck fronting Japan's filthiest death metal band.",
+      "moods": [
+        "raunchy_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 4,
+        "s": 7,
+        "g": 2
+      },
+      "tw": [
+        "Sexual violence in song lyrics",
+        "Crude humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "smiling-friends",
+      "ids": {
+        "tmdb_id": 126506,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Smiling Friends",
+      "year": 2020,
+      "by": "Michael Cusack & Zach Hadel",
+      "fmt": "Series",
+      "rating": 8.6,
+      "vibe": "A small company sends its staff out to make miserable people smile, with very mixed results.",
+      "moods": [
+        "nonsense_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 5,
+        "s": 4,
+        "g": 5
+      },
+      "tw": [
+        "Cartoon gore",
+        "Suicide references",
+        "Strong language"
+      ],
+      "rel": [],
+      "tags": [
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "aqua-teen-hunger-force",
+      "ids": {
+        "tmdb_id": 251,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Aqua Teen Hunger Force",
+      "year": 2000,
+      "by": "Matt Maiellaro & Dave Willis",
+      "fmt": "Series",
+      "rating": 7.6,
+      "vibe": "A milkshake, a box of fries and a ball of meat share a house in New Jersey and solve nothing.",
+      "moods": [
+        "nonsense_comedy",
+        "wicked_comedy",
+        "raunchy_animation"
+      ],
+      "m": {
+        "v": 5,
+        "s": 5,
+        "g": 5
+      },
+      "tw": [
+        "Cartoon gore",
+        "Crude humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "toast-of-london",
+      "ids": {
+        "tmdb_id": 61413,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Toast of London",
+      "year": 2013,
+      "by": "Matt Berry & Arthur Mathews",
+      "fmt": "Series",
+      "rating": 7.5,
+      "vibe": "A pompous, struggling actor fights with his agent, his rival and a recording studio.",
+      "moods": [
+        "nonsense_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 3,
+        "s": 6,
+        "g": 1
+      },
+      "tw": [
+        "Sexual humour",
+        "Strong language"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-young-ones",
+      "ids": {
+        "tmdb_id": 4483,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "The Young Ones",
+      "year": 1982,
+      "by": "Ben Elton, Rik Mayall & Lise Mayer",
+      "fmt": "Series",
+      "rating": 7.9,
+      "vibe": "Four awful students share a filthy house where anything can come through the wall.",
+      "moods": [
+        "nonsense_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 5,
+        "s": 3,
+        "g": 2
+      },
+      "tw": [
+        "Slapstick violence",
+        "Crude humour"
+      ],
+      "rel": [],
+      "tags": [
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "danger-5",
+      "ids": {
+        "tmdb_id": 43199,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Danger 5",
+      "year": 2012,
+      "by": "Dario Russo & David Ashby",
+      "fmt": "Series",
+      "rating": 7.4,
+      "vibe": "Five spies set out to kill Hitler in a 1960s-styled World War II with dinosaurs.",
+      "moods": [
+        "nonsense_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 7,
+        "s": 5,
+        "g": 6
+      },
+      "tw": [
+        "Comic gore",
+        "Nazi imagery",
+        "Sexual humour"
+      ],
+      "rel": [],
+      "tags": [
+        "satire",
+        "war",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-whitest-kids-u-know",
+      "ids": {
+        "tmdb_id": 10420,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "The Whitest Kids U' Know",
+      "year": 2007,
+      "by": "Sam Brown & Zach Cregger & Trevor Moore",
+      "fmt": "Series",
+      "rating": 8.2,
+      "vibe": "Five friends push every sketch one step past where it should have stopped.",
+      "moods": [
+        "nonsense_comedy",
+        "wicked_comedy",
+        "raunchy_comedy"
+      ],
+      "m": {
+        "v": 4,
+        "s": 6,
+        "g": 2
+      },
+      "tw": [
+        "Sexual humour",
+        "Offensive humour",
+        "Strong language"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "hundreds-of-beavers",
+      "ids": {
+        "tmdb_id": 1019939,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Hundreds of Beavers",
+      "year": 2024,
+      "by": "Mike Cheslik",
+      "fmt": "Movie",
+      "rating": 7.3,
+      "vibe": "A ruined applejack salesman goes to war with beavers, played by people in mascot suits.",
+      "moods": [
+        "nonsense_comedy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 5,
+        "s": 2,
+        "g": 3
+      },
+      "tw": [
+        "Slapstick violence",
+        "Alcohol"
+      ],
+      "rel": [],
+      "tags": [
+        "dark-comedy",
+        "survival"
+      ],
+      "where": {}
+    },
+    {
+      "id": "cromartie-high-school",
+      "ids": {
+        "anilist_id": 30339
+      },
+      "w": "manga",
+      "title": "Cromartie High School",
+      "year": 2000,
+      "by": "Eiji Nonaka",
+      "fmt": "Manga",
+      "rating": 7.8,
+      "vibe": "An honour student enrols at the worst school in Tokyo, where his classmates include a gorilla and a robot.",
+      "moods": [
+        "nonsense_comedy"
+      ],
+      "m": {
+        "v": 3,
+        "s": 1,
+        "g": 1
+      },
+      "tw": [
+        "Comic violence"
+      ],
+      "rel": [],
+      "tags": [
+        "comedy",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "frisky-dingo",
+      "ids": {
+        "tmdb_id": 1542,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Frisky Dingo",
+      "year": 2006,
+      "by": "Matt Thompson & Adam Reed",
+      "fmt": "Series",
+      "rating": 7.3,
+      "vibe": "A supervillain finds that ending the world needs a marketing budget, in an earlier series from Archer's creator.",
+      "moods": [
+        "raunchy_animation",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 6,
+        "s": 6,
+        "g": 4
+      },
+      "tw": [
+        "Sexual humour",
+        "Cartoon violence"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "ugly-americans",
+      "ids": {
+        "tmdb_id": 32351,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Ugly Americans",
+      "year": 2010,
+      "by": "David M. Stern & Devin Clark",
+      "fmt": "Series",
+      "rating": 8.2,
+      "vibe": "A New York social worker helps zombies, wizards and demons settle in, and is sleeping with his demon boss.",
+      "moods": [
+        "raunchy_animation",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 6,
+        "s": 7,
+        "g": 6
+      },
+      "tw": [
+        "Sexual humour",
+        "Cartoon gore"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "superjail",
+      "ids": {
+        "tmdb_id": 3108,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Superjail!",
+      "year": 2008,
+      "by": "Ben Gruber & Stephen Warbrick & Christy Karacas",
+      "fmt": "Series",
+      "rating": 7.5,
+      "vibe": "A cheerful warden runs a shape-shifting prison where nearly every episode ends in a massacre.",
+      "moods": [
+        "raunchy_animation",
+        "wicked_comedy",
+        "nonsense_comedy"
+      ],
+      "m": {
+        "v": 9,
+        "s": 5,
+        "g": 9
+      },
+      "tw": [
+        "Extreme cartoon gore",
+        "Drug references"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "gore",
+        "prison"
+      ],
+      "where": {}
+    },
+    {
+      "id": "mr-pickles",
+      "ids": {
+        "tmdb_id": 61593,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Mr. Pickles",
+      "year": 2014,
+      "by": "Will Carsola & Dave Stewart",
+      "fmt": "Series",
+      "rating": 8.1,
+      "vibe": "A family's lovable border collie is secretly satanic, and only Grandpa knows.",
+      "moods": [
+        "raunchy_animation",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 8,
+        "s": 8,
+        "g": 9
+      },
+      "tw": [
+        "Extreme cartoon gore",
+        "Sexual content",
+        "Satanic imagery"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "gore"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-venture-bros",
+      "ids": {
+        "tmdb_id": 2418,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "The Venture Bros.",
+      "year": 2004,
+      "by": "Doc Hammer & Christopher McCulloch",
+      "fmt": "Series",
+      "rating": 7.9,
+      "vibe": "A failed boy genius drags his two clueless sons and a lethal bodyguard through a life of washed-up adventure.",
+      "moods": [
+        "raunchy_animation",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 7,
+        "s": 5,
+        "g": 5
+      },
+      "tw": [
+        "Cartoon violence",
+        "Sexual humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-boondocks",
+      "ids": {
+        "tmdb_id": 2604,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "The Boondocks",
+      "year": 2005,
+      "by": "Aaron McGruder",
+      "fmt": "Series",
+      "rating": 8.4,
+      "vibe": "Two brothers from Chicago's South Side are moved to a white suburb, and only one wants a revolution.",
+      "moods": [
+        "raunchy_animation",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 6,
+        "s": 5,
+        "g": 3
+      },
+      "tw": [
+        "Racial slurs",
+        "Violence",
+        "Sexual humour"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-life-and-times-of-tim",
+      "ids": {
+        "tmdb_id": 5921,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "The Life & Times of Tim",
+      "year": 2008,
+      "by": "Steve Dildarian",
+      "fmt": "Series",
+      "rating": 7.4,
+      "vibe": "A mild New York office worker tells the truth, and it ruins his life every single time.",
+      "moods": [
+        "raunchy_animation",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 2,
+        "s": 7,
+        "g": 1
+      },
+      "tw": [
+        "Sexual humour",
+        "Strong language"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "unicorn-wars",
+      "ids": {
+        "tmdb_id": 587092,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Unicorn Wars",
+      "year": 2022,
+      "by": "Alberto Vázquez",
+      "fmt": "Movie",
+      "rating": 7.7,
+      "vibe": "Cuddly teddy bears are trained to slaughter unicorns in a war as ugly as any real one.",
+      "moods": [
+        "raunchy_animation",
+        "wicked_comedy",
+        "dark_fantasy"
+      ],
+      "m": {
+        "v": 9,
+        "s": 7,
+        "g": 9
+      },
+      "tw": [
+        "Extreme gore",
+        "Animal cruelty",
+        "Sexual content",
+        "Drug use"
+      ],
+      "rel": [],
+      "tags": [
+        "raunchy",
+        "dark-comedy",
+        "war",
+        "gore"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-chaser",
+      "ids": {
+        "tmdb_id": 13855,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Chaser",
+      "year": 2008,
+      "by": "Na Hong-jin",
+      "fmt": "Movie",
+      "rating": 7.8,
+      "vibe": "An ex-detective turned pimp realises that his missing women all went to the same caller.",
+      "moods": [
+        "dark_thriller",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 9,
+        "s": 5,
+        "g": 8
+      },
+      "tw": [
+        "Violence against women",
+        "Murder",
+        "Gore"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "police"
+      ],
+      "where": {}
+    },
+    {
+      "id": "cure",
+      "ids": {
+        "tmdb_id": 36095,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Cure",
+      "year": 1997,
+      "by": "Kiyoshi Kurosawa",
+      "fmt": "Movie",
+      "rating": 7.6,
+      "vibe": "Ordinary people keep committing the same murder, and none of them can say why.",
+      "moods": [
+        "dark_thriller",
+        "slow_crime",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 7,
+        "s": 2,
+        "g": 6
+      },
+      "tw": [
+        "Murder",
+        "Mental illness",
+        "Gore"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "serial-killer",
+        "police"
+      ],
+      "where": {}
+    },
+    {
+      "id": "ratsasan",
+      "ids": {
+        "tmdb_id": 412862,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Ratsasan",
+      "year": 2018,
+      "by": "Ram Kumar",
+      "fmt": "Movie",
+      "rating": 7.4,
+      "vibe": "A failed filmmaker turned rookie cop hunts a killer who is targeting schoolgirls.",
+      "moods": [
+        "dark_thriller",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 8,
+        "s": 3,
+        "g": 6
+      },
+      "tw": [
+        "Child murder",
+        "Child abuse",
+        "Torture"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "police",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "talvar",
+      "ids": {
+        "tmdb_id": 353464,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Talvar",
+      "year": 2015,
+      "by": "Meghna Gulzar",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "One double murder is told three ways, and each version convicts someone different.",
+      "moods": [
+        "dark_thriller",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 6,
+        "s": 3,
+        "g": 5
+      },
+      "tw": [
+        "Murder of a teenager",
+        "Honour killing"
+      ],
+      "rel": [],
+      "tags": [
+        "police",
+        "true-story"
+      ],
+      "where": {}
+    },
+    {
+      "id": "asur",
+      "ids": {
+        "tmdb_id": 100911,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Asur",
+      "year": 2020,
+      "by": "Gaurav Shukla & Vibhav Shikdar & Shweta More",
+      "fmt": "Series",
+      "rating": 7.8,
+      "vibe": "A forensic expert returns to hunt a killer who believes he is acting out a myth.",
+      "moods": [
+        "dark_thriller",
+        "slow_crime",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 8,
+        "s": 3,
+        "g": 7
+      },
+      "tw": [
+        "Murder",
+        "Mutilation",
+        "Child in danger"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "police",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "gomorrah",
+      "ids": {
+        "tmdb_id": 61068,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Gomorrah",
+      "year": 2014,
+      "by": "Roberto Saviano",
+      "fmt": "Series",
+      "rating": 8.0,
+      "vibe": "A Naples crime clan tears itself apart, with nobody left to root for.",
+      "moods": [
+        "dark_thriller",
+        "dark_addictive",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 9,
+        "s": 4,
+        "g": 7
+      },
+      "tw": [
+        "Murder",
+        "Drug trade",
+        "Gun violence"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-beasts",
+      "ids": {
+        "tmdb_id": 848685,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Beasts",
+      "year": 2022,
+      "by": "Rodrigo Sorogoyen",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "A French couple farming in Galicia say no to one deal, and their neighbours will not let it go.",
+      "moods": [
+        "dark_thriller",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 7,
+        "s": 1,
+        "g": 3
+      },
+      "tw": [
+        "Xenophobia",
+        "Animal death",
+        "Violence"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-killer-inside-me",
+      "ids": {
+        "openlibrary_id": "OL13420890W",
+        "fame": "gem"
+      },
+      "w": "book",
+      "title": "The Killer Inside Me",
+      "year": 1952,
+      "by": "Jim Thompson",
+      "fmt": "Novel",
+      "rating": 4.1,
+      "vibe": "A small-town Texas deputy plays the friendly fool to hide what he really is.",
+      "moods": [
+        "dark_thriller",
+        "slow_crime",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 8,
+        "s": 6,
+        "g": 6
+      },
+      "tw": [
+        "Violence against women",
+        "Murder",
+        "Child abuse"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "serial-killer",
+        "bold"
+      ],
+      "where": "BOOK"
+    },
+    {
+      "id": "confessions-film",
+      "ids": {
+        "tmdb_id": 54186,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Confessions",
+      "year": 2010,
+      "by": "Tetsuya Nakashima",
+      "fmt": "Movie",
+      "rating": 7.6,
+      "vibe": "A teacher calmly tells her class which of them killed her daughter, and that is only the opening scene.",
+      "moods": [
+        "darkest_twist",
+        "mind_bending",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 8,
+        "s": 1,
+        "g": 7
+      },
+      "tw": [
+        "Child death",
+        "Bullying",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "twists",
+        "revenge"
+      ],
+      "where": {}
+    },
+    {
+      "id": "forgotten",
+      "ids": {
+        "tmdb_id": 488623,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Forgotten",
+      "year": 2017,
+      "by": "Chang Hang-jun",
+      "fmt": "Movie",
+      "rating": 7.9,
+      "vibe": "A kidnapped man comes home after 19 days, and his younger brother is sure it is not him.",
+      "moods": [
+        "darkest_twist",
+        "mind_bending",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 7,
+        "s": 1,
+        "g": 5
+      },
+      "tw": [
+        "Murder",
+        "Suicide",
+        "Mental illness"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "perfect-blue",
+      "ids": {
+        "tmdb_id": 10494,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Perfect Blue",
+      "year": 1998,
+      "by": "Satoshi Kon",
+      "fmt": "Movie",
+      "rating": 8.3,
+      "vibe": "A pop star turned actress is stalked by a fan, a website and possibly herself.",
+      "moods": [
+        "darkest_twist",
+        "mind_bending",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 8,
+        "s": 7,
+        "g": 7
+      },
+      "tw": [
+        "Sexual assault",
+        "Stalking",
+        "Gore"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "twists",
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-body",
+      "ids": {
+        "tmdb_id": 111083,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Body",
+      "year": 2012,
+      "by": "Oriol Paulo",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "A woman's body vanishes from the morgue, and her husband has one night to explain why.",
+      "moods": [
+        "darkest_twist",
+        "mind_bending",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 5,
+        "s": 4,
+        "g": 2
+      },
+      "tw": [
+        "Murder",
+        "Infidelity"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-vanishing",
+      "ids": {
+        "tmdb_id": 8740,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Vanishing",
+      "year": 1988,
+      "by": "George Sluizer",
+      "fmt": "Movie",
+      "rating": 7.4,
+      "vibe": "A woman disappears from a motorway stop, and years later her boyfriend would do anything to know what happened.",
+      "moods": [
+        "darkest_twist",
+        "mind_bending",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 5,
+        "s": 1,
+        "g": 1
+      },
+      "tw": [
+        "Abduction",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "diabolique",
+      "ids": {
+        "tmdb_id": 827,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Diabolique",
+      "year": 1955,
+      "by": "Henri-Georges Clouzot",
+      "fmt": "Movie",
+      "rating": 7.9,
+      "vibe": "A wife and a mistress drown the man they both hate, and then the body goes missing.",
+      "moods": [
+        "darkest_twist",
+        "mind_bending",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 5,
+        "s": 2,
+        "g": 1
+      },
+      "tw": [
+        "Domestic abuse",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "strangers-from-hell",
+      "ids": {
+        "tmdb_id": 89959,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Strangers from Hell",
+      "year": 2019,
+      "by": "Kim Yong-ki",
+      "fmt": "Series",
+      "rating": 8.0,
+      "vibe": "A young writer rents the cheapest room in Seoul, and his neighbours are very interested in him.",
+      "moods": [
+        "darkest_twist",
+        "mind_bending",
+        "horror"
+      ],
+      "m": {
+        "v": 9,
+        "s": 2,
+        "g": 8
+      },
+      "tw": [
+        "Murder",
+        "Torture",
+        "Gore"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "serial-killer",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-decagon-house-murders",
+      "ids": {
+        "openlibrary_id": "OL22427505W",
+        "fame": "gem"
+      },
+      "w": "book",
+      "title": "The Decagon House Murders",
+      "year": 1987,
+      "by": "Yukito Ayatsuji",
+      "fmt": "Novel",
+      "rating": 4.3,
+      "vibe": "Students who love detective novels visit an island of old murders, and start dying one by one.",
+      "moods": [
+        "darkest_twist",
+        "slow_crime",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 6,
+        "s": 1,
+        "g": 3
+      },
+      "tw": [
+        "Murder",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "twists",
+        "psychological"
+      ],
+      "where": "BOOK"
     }
   ]
 }

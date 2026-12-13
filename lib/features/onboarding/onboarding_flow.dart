@@ -290,7 +290,7 @@ class _MoodStep extends StatelessWidget {
             spacing: 10,
             runSpacing: 12,
             children: [
-              for (final m in Mood.values)
+              for (final m in s.catalog.activeMoods)
                 MoodChip(
                   m,
                   selected: s.moods.contains(m),

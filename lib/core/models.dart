@@ -64,12 +64,21 @@ enum Mood {
   horror('horror', 'Horror & Gore', '🔪'),
   darkRomance('dark_romance', 'Dark Romance', '🥀'),
   darkFantasy('dark_fantasy', 'Dark Fantasy', '🗡️'),
-  wickedComedy('wicked_comedy', 'Wicked Comedy', '😈');
+  wickedComedy('wicked_comedy', 'Wicked Comedy', '😈'),
+  raunchyComedy('raunchy_comedy', 'Raunchy Comedy', '🍑', extra: true),
+  nonsenseComedy('nonsense_comedy', 'Nonsense Comedy', '🤪', extra: true),
+  raunchyAnimation('raunchy_animation', 'Raunchy Animation', '🍸', extra: true),
+  darkThriller('dark_thriller', 'Dark Thriller', '🔦', extra: true),
+  darkestTwist('darkest_twist', 'Darkest Twist', '🩸', extra: true);
 
-  const Mood(this.id, this.label, this.emoji);
+  const Mood(this.id, this.label, this.emoji, {this.extra = false});
   final String id;
   final String label;
   final String emoji;
+
+  /// A finer-grained mood, mostly worked out by `ruleMoods`. Shown only once
+  /// the catalogue has enough titles for it (see `Catalog.activeMoods`).
+  final bool extra;
 
   /// v1 moods, folded into the v2 seven. 'bold' became an intensity limit.
   static const _legacy = {

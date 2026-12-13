@@ -88,10 +88,10 @@ class HomeScreen extends StatelessWidget {
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                  itemCount: Mood.values.length,
+                  itemCount: s.catalog.activeMoods.length,
                   separatorBuilder: (_, _) => const SizedBox(width: 8),
                   itemBuilder: (_, i) {
-                    final m = Mood.values[i];
+                    final m = s.catalog.activeMoods[i];
                     return MoodChip(
                       m,
                       dense: true,

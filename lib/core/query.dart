@@ -288,6 +288,24 @@ final _phrases = <_Phrase>[
   ),
   _Phrase(r'british|uk|english', apply: (f) => f.origin.addAll({'GB'})),
 
+  // the newer moods: before the single words they are made of
+  _Phrase(
+    r'(raunchy |adult |dirty |crude )?(animat\w*|cartoons?)',
+    concept: _mood('Raunchy animation', Mood.raunchyAnimation, {}, weight: 3),
+  ),
+  _Phrase(
+    r'(non[- ]?sens\w*|absurd\w*|idiotic|stupid)( (dark )?(comed\w*|humou?r))?|mockumentar\w*',
+    concept: _mood('Nonsense comedy', Mood.nonsenseComedy, {}, weight: 3),
+  ),
+  _Phrase(
+    r'(dark|psychological|twisted) thrillers?',
+    concept: _mood('Dark thriller', Mood.darkThriller, {}, weight: 3),
+  ),
+  _Phrase(
+    r'(dark|darkest|sick|twisted) (twists?|endings?)',
+    concept: _mood('Darkest twist', Mood.darkestTwist, {}, weight: 3),
+  ),
+
   // comedy
   _Phrase(
     r'dark (comed\w*|humou?r)|black (comed\w*|humou?r)|darkly funny|twisted humou?r|morbid humou?r',

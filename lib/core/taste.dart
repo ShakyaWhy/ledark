@@ -47,7 +47,7 @@ class TasteProfile {
   bool get isEmpty => lovedCount == 0 && nopeCount == 0;
 
   /// Tags too generic to say anything about taste.
-  static const _ignoredTags = {
+  static const ignoredTags = {
     'police',
     'coming-of-age',
     'romance',
@@ -81,7 +81,7 @@ class TasteProfile {
         add(moods, m, weight);
       }
       for (final t in w.tags) {
-        if (!_ignoredTags.contains(t)) add(tags, t, weight);
+        if (!ignoredTags.contains(t)) add(tags, t, weight);
       }
       for (final o in w.origin) {
         if (o.length == 2 && o == o.toUpperCase()) {

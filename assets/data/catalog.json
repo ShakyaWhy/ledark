@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "note": "Hand-curated seed. Moods, maturity, triggers and vibe lines are LeDark's own curation. Availability is a starting point and must be verified per country before launch (LEDARK-18).",
   "presets": {
     "NETFLIX": {
@@ -7659,6 +7659,22 @@
             "t": "buy"
           }
         ]
+      },
+      "facts": {
+        "bridge": [
+          {
+            "kind": "adaptation",
+            "fmt": "Film",
+            "title": "Oldboy",
+            "year": 2003,
+            "tmdb": [
+              "movie",
+              670
+            ],
+            "to": "oldboy",
+            "src": "TMDB writing credits"
+          }
+        ]
       }
     },
     {
@@ -9516,7 +9532,8 @@
               "movie",
               54186
             ],
-            "src": "TMDB 'based on' keyword"
+            "src": "TMDB 'based on' keyword",
+            "to": "confessions-film"
           }
         ]
       }
@@ -10865,7 +10882,8 @@
               "movie",
               884
             ],
-            "src": "TMDB 'based on' keyword"
+            "src": "TMDB 'based on' keyword",
+            "to": "crash-1996"
           }
         ]
       }
@@ -14110,7 +14128,19 @@
         "twists",
         "revenge"
       ],
-      "where": {}
+      "where": {},
+      "facts": {
+        "bridge": [
+          {
+            "kind": "source",
+            "fmt": "Novel",
+            "title": "Confessions",
+            "year": 2008,
+            "to": "confessions",
+            "src": "TMDB 'based on' keyword"
+          }
+        ]
+      }
     },
     {
       "id": "forgotten",
@@ -14354,6 +14384,937 @@
         "psychological"
       ],
       "where": "BOOK"
+    },
+    {
+      "id": "eraserhead",
+      "ids": {
+        "tmdb_id": 985,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Eraserhead",
+      "year": 1977,
+      "by": "David Lynch",
+      "fmt": "Movie",
+      "rating": 7.3,
+      "vibe": "A nervous man in an industrial wasteland is left alone with a baby that is barely human.",
+      "moods": [
+        "mind_bending",
+        "horror"
+      ],
+      "m": {
+        "v": 5,
+        "s": 4,
+        "g": 6
+      },
+      "tw": [
+        "Infant harm",
+        "Body horror",
+        "Disturbing imagery"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "body-horror"
+      ],
+      "where": {}
+    },
+    {
+      "id": "lost-highway",
+      "ids": {
+        "tmdb_id": 638,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Lost Highway",
+      "year": 1997,
+      "by": "David Lynch",
+      "fmt": "Movie",
+      "rating": 7.6,
+      "vibe": "A jealous musician gets tapes filmed inside his own house, then wakes up as someone else.",
+      "moods": [
+        "mind_bending",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 7,
+        "s": 8,
+        "g": 5
+      },
+      "tw": [
+        "Murder",
+        "Sexual content",
+        "Domestic violence"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "twists",
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "mulholland-drive",
+      "ids": {
+        "tmdb_id": 1018,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Mulholland Drive",
+      "year": 2001,
+      "by": "David Lynch",
+      "fmt": "Movie",
+      "rating": 7.8,
+      "vibe": "A hopeful actress helps a woman with no memory, and Hollywood turns into a trap.",
+      "moods": [
+        "mind_bending",
+        "darkest_twist"
+      ],
+      "m": {
+        "v": 5,
+        "s": 7,
+        "g": 4
+      },
+      "tw": [
+        "Suicide",
+        "Sexual content",
+        "Disturbing imagery"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "twin-peaks",
+      "ids": {
+        "tmdb_id": 1920,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Twin Peaks",
+      "year": 1990,
+      "by": "Mark Frost & David Lynch",
+      "fmt": "Series",
+      "rating": 8.3,
+      "vibe": "A homecoming queen washes up dead, and her cosy town is hiding something ancient.",
+      "moods": [
+        "mind_bending",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 6,
+        "s": 5,
+        "g": 4
+      },
+      "tw": [
+        "Murder of a teenager",
+        "Sexual abuse",
+        "Drug use"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "supernatural",
+        "police"
+      ],
+      "where": {}
+    },
+    {
+      "id": "fire-walk-with-me",
+      "ids": {
+        "tmdb_id": 1923,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Twin Peaks: Fire Walk with Me",
+      "year": 1992,
+      "by": "David Lynch",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "The last seven days of Laura Palmer, lived from inside her terror.",
+      "moods": [
+        "mind_bending",
+        "horror"
+      ],
+      "m": {
+        "v": 8,
+        "s": 7,
+        "g": 6
+      },
+      "tw": [
+        "Incest",
+        "Sexual abuse",
+        "Murder",
+        "Drug use"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "supernatural"
+      ],
+      "where": {}
+    },
+    {
+      "id": "irreversible",
+      "ids": {
+        "tmdb_id": 979,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Irreversible",
+      "year": 2002,
+      "by": "Gaspar Noé",
+      "fmt": "Movie",
+      "rating": 7.2,
+      "vibe": "One terrible night in Paris plays backwards, from the revenge to the last happy hour.",
+      "moods": [
+        "mind_bending",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 10,
+        "s": 9,
+        "g": 9
+      },
+      "tw": [
+        "Graphic rape",
+        "Extreme violence",
+        "Homophobia"
+      ],
+      "rel": [],
+      "tags": [
+        "revenge",
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "climax",
+      "ids": {
+        "tmdb_id": 507076,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Climax",
+      "year": 2018,
+      "by": "Gaspar Noé",
+      "fmt": "Movie",
+      "rating": 7.0,
+      "vibe": "A dance troupe's party becomes a nightmare when someone spikes the sangria.",
+      "moods": [
+        "mind_bending",
+        "horror"
+      ],
+      "m": {
+        "v": 8,
+        "s": 7,
+        "g": 6
+      },
+      "tw": [
+        "Drugging",
+        "Self-harm",
+        "Child death",
+        "Sexual content"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "enter-the-void",
+      "ids": {
+        "tmdb_id": 34647,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Enter the Void",
+      "year": 2010,
+      "by": "Gaspar Noé",
+      "fmt": "Movie",
+      "rating": 7.3,
+      "vibe": "A dealer is shot in Tokyo, and his spirit drifts over the city watching his sister.",
+      "moods": [
+        "mind_bending"
+      ],
+      "m": {
+        "v": 6,
+        "s": 9,
+        "g": 5
+      },
+      "tw": [
+        "Drug use",
+        "Explicit sex",
+        "Car crash",
+        "Abortion"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "supernatural",
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "i-stand-alone",
+      "ids": {
+        "tmdb_id": 1567,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "I Stand Alone",
+      "year": 1999,
+      "by": "Gaspar Noé",
+      "fmt": "Movie",
+      "rating": 7.4,
+      "vibe": "A jobless butcher walks around France, and we hear every hateful thought he has.",
+      "moods": [
+        "mind_bending",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 9,
+        "s": 7,
+        "g": 7
+      },
+      "tw": [
+        "Incest",
+        "Violence against a pregnant woman",
+        "Racism"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "antichrist",
+      "ids": {
+        "tmdb_id": 17609,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Antichrist",
+      "year": 2009,
+      "by": "Lars von Trier",
+      "fmt": "Movie",
+      "rating": 6.6,
+      "vibe": "A grieving couple go to their cabin in the woods, and grief is the least of it.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 9,
+        "s": 9,
+        "g": 10
+      },
+      "tw": [
+        "Genital mutilation",
+        "Child death",
+        "Explicit sex"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "folk-horror",
+        "gore",
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-house-that-jack-built",
+      "ids": {
+        "tmdb_id": 398173,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The House That Jack Built",
+      "year": 2018,
+      "by": "Lars von Trier",
+      "fmt": "Movie",
+      "rating": 7.1,
+      "vibe": "A serial killer explains his murders as works of art, one incident at a time.",
+      "moods": [
+        "mind_bending",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 10,
+        "s": 4,
+        "g": 10
+      },
+      "tw": [
+        "Child murder",
+        "Mutilation",
+        "Animal cruelty"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "psychological",
+        "dark-comedy",
+        "gore"
+      ],
+      "where": {}
+    },
+    {
+      "id": "dogville",
+      "ids": {
+        "tmdb_id": 553,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Dogville",
+      "year": 2003,
+      "by": "Lars von Trier",
+      "fmt": "Movie",
+      "rating": 7.7,
+      "vibe": "A fugitive hides in a kind little town, and the kindness starts to have a price.",
+      "moods": [
+        "mind_bending",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 8,
+        "s": 7,
+        "g": 2
+      },
+      "tw": [
+        "Rape",
+        "Enslavement",
+        "Child death"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "revenge"
+      ],
+      "where": {}
+    },
+    {
+      "id": "dancer-in-the-dark",
+      "ids": {
+        "tmdb_id": 16,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Dancer in the Dark",
+      "year": 2000,
+      "by": "Lars von Trier",
+      "fmt": "Movie",
+      "rating": 7.8,
+      "vibe": "A factory worker going blind saves for her son's operation, and dreams in musicals.",
+      "moods": [
+        "mind_bending"
+      ],
+      "m": {
+        "v": 7,
+        "s": 2,
+        "g": 3
+      },
+      "tw": [
+        "Execution",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "breaking-the-waves",
+      "ids": {
+        "tmdb_id": 145,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Breaking the Waves",
+      "year": 1996,
+      "by": "Lars von Trier",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "A devout young wife believes that sleeping with strangers will save her husband.",
+      "moods": [
+        "dark_romance",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 6,
+        "s": 8,
+        "g": 4
+      },
+      "tw": [
+        "Sexual violence",
+        "Religious abuse"
+      ],
+      "rel": [],
+      "tags": [
+        "romance",
+        "psychological",
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-piano-teacher",
+      "ids": {
+        "tmdb_id": 1791,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Piano Teacher",
+      "year": 2001,
+      "by": "Michael Haneke",
+      "fmt": "Movie",
+      "rating": 7.3,
+      "vibe": "A strict piano teacher who lives with her mother offers a student a letter of demands.",
+      "moods": [
+        "dark_romance",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 7,
+        "s": 9,
+        "g": 4
+      },
+      "tw": [
+        "Self-harm",
+        "Sexual violence",
+        "Abuse"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "romance",
+        "bold"
+      ],
+      "where": {},
+      "facts": {
+        "bridge": [
+          {
+            "kind": "source",
+            "fmt": "Novel",
+            "title": "The Piano Teacher",
+            "by": "Elfriede Jelinek",
+            "src": "TMDB writing credits"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cache",
+      "ids": {
+        "tmdb_id": 445,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Caché",
+      "year": 2005,
+      "by": "Michael Haneke",
+      "fmt": "Movie",
+      "rating": 7.0,
+      "vibe": "A Paris family is sent tapes of their own front door, and the father knows more than he says.",
+      "moods": [
+        "mind_bending",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 6,
+        "s": 2,
+        "g": 5
+      },
+      "tw": [
+        "Suicide",
+        "Animal death"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-white-ribbon",
+      "ids": {
+        "tmdb_id": 37903,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The White Ribbon",
+      "year": 2009,
+      "by": "Michael Haneke",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "Cruel accidents hit a German village in 1913, and the children are watching.",
+      "moods": [
+        "mind_bending",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 6,
+        "s": 4,
+        "g": 2
+      },
+      "tw": [
+        "Child abuse",
+        "Incest",
+        "Animal cruelty"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "oldboy",
+      "ids": {
+        "tmdb_id": 670,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Oldboy",
+      "year": 2003,
+      "by": "Park Chan-wook",
+      "fmt": "Movie",
+      "rating": 8.2,
+      "vibe": "A man is locked in a room for fifteen years, then let go with five days to learn why.",
+      "moods": [
+        "dark_addictive",
+        "darkest_twist",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 9,
+        "s": 7,
+        "g": 8
+      },
+      "tw": [
+        "Incest",
+        "Torture",
+        "Suicide",
+        "Animal eaten alive"
+      ],
+      "rel": [],
+      "tags": [
+        "revenge",
+        "twists",
+        "psychological"
+      ],
+      "where": {},
+      "facts": {
+        "bridge": [
+          {
+            "kind": "source",
+            "fmt": "Manga",
+            "title": "Old Boy",
+            "year": 1996,
+            "to": "old-boy-manga",
+            "src": "TMDB writing credits"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sympathy-for-mr-vengeance",
+      "ids": {
+        "tmdb_id": 4689,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Sympathy for Mr. Vengeance",
+      "year": 2002,
+      "by": "Park Chan-wook",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "A kidnapping meant to save a dying sister goes wrong, and nobody's revenge fixes it.",
+      "moods": [
+        "slow_crime",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 9,
+        "s": 5,
+        "g": 9
+      },
+      "tw": [
+        "Child death",
+        "Torture",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "revenge",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "decision-to-leave",
+      "ids": {
+        "tmdb_id": 705996,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Decision to Leave",
+      "year": 2022,
+      "by": "Park Chan-wook",
+      "fmt": "Movie",
+      "rating": 7.3,
+      "vibe": "A sleepless detective falls for the widow he is watching.",
+      "moods": [
+        "dark_romance",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 5,
+        "s": 2,
+        "g": 4
+      },
+      "tw": [
+        "Murder",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "police",
+        "romance",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "crash-1996",
+      "ids": {
+        "tmdb_id": 884,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Crash",
+      "year": 1996,
+      "by": "David Cronenberg",
+      "fmt": "Movie",
+      "rating": 6.5,
+      "vibe": "After a crash, a couple join people who are aroused by wrecked cars and wounds.",
+      "moods": [
+        "dark_romance",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 6,
+        "s": 10,
+        "g": 6
+      },
+      "tw": [
+        "Explicit sex",
+        "Car crashes",
+        "Injury"
+      ],
+      "rel": [],
+      "tags": [
+        "bold",
+        "psychological"
+      ],
+      "where": {},
+      "facts": {
+        "bridge": [
+          {
+            "kind": "source",
+            "fmt": "Novel",
+            "title": "Crash",
+            "year": 1973,
+            "to": "crash-ballard",
+            "src": "TMDB writing credits"
+          }
+        ]
+      }
+    },
+    {
+      "id": "videodrome",
+      "ids": {
+        "tmdb_id": 837,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Videodrome",
+      "year": 1983,
+      "by": "David Cronenberg",
+      "fmt": "Movie",
+      "rating": 7.2,
+      "vibe": "A sleazy TV boss finds a torture channel, and it starts to change his body.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 8,
+        "s": 7,
+        "g": 9
+      },
+      "tw": [
+        "Torture",
+        "Body horror",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "body-horror",
+        "psychological",
+        "gore"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-fly",
+      "ids": {
+        "tmdb_id": 9426,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Fly",
+      "year": 1986,
+      "by": "David Cronenberg",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "A brilliant scientist tests his teleporter on himself, without noticing the fly.",
+      "moods": [
+        "horror",
+        "dark_romance"
+      ],
+      "m": {
+        "v": 7,
+        "s": 5,
+        "g": 9
+      },
+      "tw": [
+        "Body horror",
+        "Gore",
+        "Abortion"
+      ],
+      "rel": [],
+      "tags": [
+        "body-horror",
+        "creature",
+        "gore"
+      ],
+      "where": {}
+    },
+    {
+      "id": "dead-ringers",
+      "ids": {
+        "tmdb_id": 9540,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Dead Ringers",
+      "year": 1988,
+      "by": "David Cronenberg",
+      "fmt": "Movie",
+      "rating": 7.1,
+      "vibe": "Twin gynaecologists share everything, including their patients, until one falls in love.",
+      "moods": [
+        "mind_bending",
+        "dark_romance"
+      ],
+      "m": {
+        "v": 5,
+        "s": 7,
+        "g": 6
+      },
+      "tw": [
+        "Medical horror",
+        "Drug addiction",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "zodiac",
+      "ids": {
+        "tmdb_id": 1949,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Zodiac",
+      "year": 2007,
+      "by": "David Fincher",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "A cartoonist, a reporter and a cop lose years of their lives to a killer who writes letters.",
+      "moods": [
+        "slow_crime",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 7,
+        "s": 2,
+        "g": 4
+      },
+      "tw": [
+        "Murder",
+        "Gun violence"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "police",
+        "true-story"
+      ],
+      "where": {}
+    },
+    {
+      "id": "se7en",
+      "ids": {
+        "tmdb_id": 807,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Se7en",
+      "year": 1995,
+      "by": "David Fincher",
+      "fmt": "Movie",
+      "rating": 8.4,
+      "vibe": "Two detectives follow a killer who is working through the seven deadly sins.",
+      "moods": [
+        "slow_crime",
+        "dark_thriller",
+        "darkest_twist"
+      ],
+      "m": {
+        "v": 8,
+        "s": 4,
+        "g": 9
+      },
+      "tw": [
+        "Murder",
+        "Torture",
+        "Gore"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "police",
+        "twists"
+      ],
+      "where": {}
     }
   ]
 }

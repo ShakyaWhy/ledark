@@ -1,0 +1,50 @@
+# Checks, builds and publishes the signed Android app that the invite page
+# offers: https://github.com/ShakyaWhy/ledark/releases/latest/download/ledark.apk
+#
+# Run it by pushing a tag such as v0.2.0. Raise `version:` in pubspec.yaml first.
+#
+# Setup (once): GitHub repo > Settings > Secrets and variables > Actions:
+#   ANDROID_KEYSTORE_BASE64     the signing key file, base64
+#   ANDROID_KEYSTORE_PASSWORD   its password
+# Keep a backup of both: without them, installed apps can never be updated.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Get Flutter 3.50.1
+        run: |
+          git clone -q --depth 1 -b 3.50.1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get
+      - run: flutter analyze
+      - name: Signing key
+        env:
+          KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEY" ] || [ -z "$PASSWORD" ]; then
+            echo "Add ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD as repository secrets."; exit 1
+          fi
+          echo "$KEY" | base64 -d > "$RUNNER_TEMP/ledark.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=ledark\nkeyPassword=%s\n' \
+            "$RUNNER_TEMP/ledark.jks" "$PASSWORD" "$PASSWORD" > android/key.properties
+      - run: flutter build apk --release --target-platform android-arm,android-arm64 --build-number ${{ github.run_number }}
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk ledark.apk
+          gh release create "$GITHUB_REF_NAME" ledark.apk --title "LeDark $GITHUB_REF_NAME" --notes "Android app, 18+."

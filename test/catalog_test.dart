@@ -28,7 +28,7 @@ void main() {
         for (final w in World.values)
           w: catalog.works.where((x) => x.world == w).length,
       };
-      expect(count[World.tv], 190);
+      expect(count[World.tv], 216);
       expect(count[World.manga], 73);
       expect(count[World.book], 76);
     });
@@ -232,7 +232,7 @@ void main() {
     test('movies are in the TV & Movies world and can be filtered', () async {
       final s = await freshState();
       final movies = s.worksIn(World.tv, format: 'Movie');
-      expect(movies.length, 90);
+      expect(movies.length, 115);
       expect(movies.every((w) => w.isMovie), isTrue);
       expect(
         s.worksIn(World.tv, format: 'Series').any((w) => w.isMovie),

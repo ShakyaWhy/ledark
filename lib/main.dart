@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'core/app_state.dart';
 import 'core/catalog.dart';
+import 'core/minds.dart';
 import 'core/remote_catalog.dart';
 
 Future<void> main() async {
@@ -20,6 +21,7 @@ Future<void> main() async {
   final results = await Future.wait([
     SharedPreferences.getInstance(),
     Catalog.load(),
+    Minds.load(),
   ]);
   final prefs = results[0] as SharedPreferences;
   final remote = RemoteCatalog(prefs);

@@ -75,6 +75,10 @@ class AppState extends ChangeNotifier {
   String? checkInTime; // episode | movie | binge | read
   DateTime? checkInAt;
 
+  /// Code of a Dark Night for Two this phone was invited to and hasn't
+  /// answered yet. Saved, so it survives the age check and a restart.
+  String? invite;
+
   int shuffleSeed = DateTime.now().day;
 
   bool get pinEnabled => _pinHash != null;
@@ -128,6 +132,12 @@ class AppState extends ChangeNotifier {
     checkInAt = at == null ? null : DateTime.fromMillisecondsSinceEpoch(at);
     checkInMood = Mood.tryId(p.getString('checkInMood') ?? '');
     checkInTime = p.getString('checkInTime');
+    // Nights last a day, so an older invite leads nowhere.
+    final invitedAt = p.getInt('inviteAt') ?? 0;
+    final age = DateTime.now().millisecondsSinceEpoch - invitedAt;
+    invite = age < const Duration(days: 1).inMilliseconds
+        ? p.getString('invite')
+        : null;
     _taste = null;
     final rawList = p.getString('myList');
     if (rawList != null) {
@@ -368,6 +378,20 @@ class AppState extends ChangeNotifier {
   void shuffle() {
     shuffleSeed = Random().nextInt(1 << 30);
     notifyListeners();
+  }
+
+  // ---- Invites ------------------------------------------------------------
+
+  Future<void> setInvite(String? code) async {
+    invite = code;
+    notifyListeners();
+    if (code == null) {
+      await _prefs.remove('invite');
+      await _prefs.remove('inviteAt');
+    } else {
+      await _prefs.setString('invite', code);
+      await _prefs.setInt('inviteAt', DateTime.now().millisecondsSinceEpoch);
+    }
   }
 
   // ---- Age gate -----------------------------------------------------------

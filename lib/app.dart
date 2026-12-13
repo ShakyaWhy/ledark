@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/app_state.dart';
+import 'core/invite.dart';
 import 'core/theme.dart';
 import 'features/browse/browse_screen.dart';
+import 'features/duo/duo_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/list/my_list_screen.dart';
+import 'features/minds/minds_screen.dart';
 import 'features/onboarding/age_gate.dart';
 import 'features/onboarding/onboarding_flow.dart';
 import 'features/search/search_screen.dart';
@@ -32,6 +35,7 @@ class _LeDarkAppState extends State<LeDarkApp> {
     super.initState();
     _wasOnboarded = widget.state.onboarded;
     widget.state.addListener(_onState);
+    _watchInvites();
     _life = AppLifecycleListener(
       onHide: () => _hiddenAt = DateTime.now(),
       onShow: () {
@@ -41,6 +45,20 @@ class _LeDarkAppState extends State<LeDarkApp> {
         }
       },
     );
+  }
+
+  /// Someone's invite link opened the app, or led to installing it.
+  Future<void> _watchInvites() async {
+    final s = widget.state;
+    final firstRun = !s.ageVerified && !s.onboarded;
+    await Invite.listen((code) {
+      // Back to the first page, where the gate shows the invite.
+      _nav.currentState?.popUntil((r) => r.isFirst);
+      s.setInvite(code);
+    });
+    if (!firstRun || s.invite != null) return;
+    final code = await Invite.fromFirstRunClipboard();
+    if (code != null && s.invite == null) await s.setInvite(code);
   }
 
   /// After a reset, drop any pages left on top of the gate.
@@ -91,7 +109,8 @@ class _LeDarkAppState extends State<LeDarkApp> {
   }
 }
 
-/// Age check, then onboarding, then PIN, then the app.
+/// Age check, then any invite, then onboarding, then PIN, then the app.
+/// An invited newcomer goes straight to the night and sets up afterwards.
 class _Gate extends StatelessWidget {
   const _Gate();
 
@@ -103,6 +122,8 @@ class _Gate extends StatelessWidget {
       child = const BlockedScreen();
     } else if (!s.ageVerified) {
       child = const AgeGate();
+    } else if (s.invite case final code?) {
+      child = DuoInviteScreen(code, key: ValueKey(code));
     } else if (!s.onboarded) {
       child = const OnboardingFlow();
     } else {
@@ -128,6 +149,7 @@ class _ShellState extends State<Shell> {
   static const _pages = [
     HomeScreen(),
     BrowseScreen(),
+    MindsScreen(),
     SearchScreen(),
     MyListScreen(),
   ];
@@ -151,6 +173,12 @@ class _ShellState extends State<Shell> {
             icon: Icon(Icons.grid_view_outlined),
             selectedIcon: Icon(Icons.grid_view_rounded),
             label: 'Discover',
+          ),
+          const NavigationDestination(
+            icon: Icon(Icons.psychology_outlined),
+            selectedIcon: Icon(Icons.psychology_rounded),
+            label: 'Dark Minds',
+            tooltip: 'Dark Minds at Work',
           ),
           const NavigationDestination(
             icon: Icon(Icons.search_rounded),

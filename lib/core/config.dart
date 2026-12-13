@@ -13,6 +13,12 @@ abstract final class Config {
     defaultValue: 'sb_publishable_vKXenZo3WgEai39C-PGQdA_f4gTDnvA',
   );
 
+  /// The invite page (site/n/index.html): opens the app, or offers to install it.
+  static const inviteBase = String.fromEnvironment(
+    'INVITE_BASE',
+    defaultValue: 'https://shakyawhy.github.io/ledark/n/',
+  );
+
   /// How old the downloaded catalogue may get before the app asks for a fresh one.
   static const catalogMaxAge = Duration(hours: 1);
 }

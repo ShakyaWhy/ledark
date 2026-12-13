@@ -31,6 +31,7 @@ class _AgeGateState extends State<AgeGate> {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     final dob = _dob;
+    final invited = AppScope.of(context).invite != null;
     return Scaffold(
       body: Stack(
         children: [
@@ -61,13 +62,17 @@ class _AgeGateState extends State<AgeGate> {
                   ),
                   const SizedBox(height: 28),
                   Text(
-                    'What to watch, read and play tonight.',
+                    invited
+                        ? 'You’re invited to a dark night.'
+                        : 'What to watch, read and play tonight.',
                     style: t.displaySmall,
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'One mood. Four worlds. TV, manga, books and games with dark, bold and intense themes. '
-                    'For grown-ups only.',
+                    invited
+                        ? 'Confirm your age, then join and start swiping. For grown-ups only.'
+                        : 'One mood. Four worlds. TV, manga, books and games with dark, bold and intense themes. '
+                              'For grown-ups only.',
                     style: t.bodyLarge?.copyWith(
                       color: Palette.muted,
                       height: 1.45,

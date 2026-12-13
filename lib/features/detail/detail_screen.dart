@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
 import '../../core/links.dart';
+import '../../core/minds.dart';
 import '../../core/models.dart';
 import '../../core/theme.dart';
 import '../../core/warnings.dart';
@@ -11,6 +12,7 @@ import '../../widgets/reactions.dart';
 import '../../widgets/trailer.dart';
 import '../banned/banned_screen.dart' show BanList;
 import '../home/home_screen.dart' show ChainLink;
+import '../minds/minds_screen.dart';
 
 void openWork(BuildContext context, Work w) {
   Navigator.of(context)
@@ -95,6 +97,16 @@ class DetailScreen extends StatelessWidget {
                     '${w.format} · ${w.year} · ${w.by}',
                     style: t.bodyMedium?.copyWith(color: Palette.muted),
                   ),
+                  if (Minds.instance.shelfFor(w, s.catalog, s.visible)
+                      case final shelf? when shelf.works.length > 1) ...[
+                    const SizedBox(height: 10),
+                    ActionChip(
+                      avatar: const Icon(Icons.psychology_rounded, size: 18),
+                      label: Text('More from ${shelf.mind.name}'),
+                      onPressed: () =>
+                          MindScreen.open(context, shelf.mind.name),
+                    ),
+                  ],
                   const SizedBox(height: 12),
                   Row(
                     children: [

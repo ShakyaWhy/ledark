@@ -1,0 +1,28 @@
+{
+  "note": "Dark Minds at Work. 'name' must match the catalogue's 'by'. A mind shows up once the catalogue has at least two of their titles. Lines are LeDark's own words.",
+  "minds": [
+    {"name": "David Lynch", "role": "director", "line": "Nightmares hiding under white picket fences."},
+    {"name": "Gaspar Noé", "role": "director", "line": "Films built to overwhelm you, with no way to look away."},
+    {"name": "Lars von Trier", "role": "director", "line": "Good people put through cruelty, scene by scene."},
+    {"name": "Michael Haneke", "role": "director", "line": "Cold, quiet films that make the viewer feel guilty."},
+    {"name": "Park Chan-wook", "role": "director", "line": "Beautiful, precise revenge with a sting at the end."},
+    {"name": "David Cronenberg", "role": "director", "line": "Flesh, machines and desire, all mutating."},
+    {"name": "David Fincher", "role": "director", "line": "Obsession and murder, filmed with surgical control."},
+    {"name": "Na Hong-jin", "role": "director", "line": "Hunts that start as crime and end somewhere worse."},
+    {"name": "Dario Argento", "role": "director", "line": "Italian murder mysteries in screaming colour."},
+    {"name": "Ti West", "role": "director", "line": "Slashers about fame, youth and wanting too much."},
+    {"name": "Junji Ito", "role": "manga", "line": "Ordinary things that turn into obsessions, then horrors."},
+    {"name": "Naoki Urasawa", "role": "manga", "line": "Long, patient mysteries about where evil comes from."},
+    {"name": "Tatsuki Fujimoto", "role": "manga", "line": "Savage, funny and heartbroken, often on one page."},
+    {"name": "Carnby Kim", "role": "manga", "line": "Webtoons where home is the most dangerous place."},
+    {"name": "Inio Asano", "role": "manga", "line": "Growing up, drawn as a slow collapse."},
+    {"name": "Hiroya Oku", "role": "manga", "line": "Ordinary people dropped into brutal science fiction."},
+    {"name": "Gillian Flynn", "role": "writer", "line": "Damaged women who are nobody's victim."},
+    {"name": "Chuck Palahniuk", "role": "writer", "line": "Filthy, funny stories about people coming apart."},
+    {"name": "Shirley Jackson", "role": "writer", "line": "Houses and families that close in on you."},
+    {"name": "Cormac McCarthy", "role": "writer", "line": "Violence as old as the land, in plain, perfect prose."},
+    {"name": "Irvine Welsh", "role": "writer", "line": "Addiction and bad behaviour in Edinburgh, told from inside."},
+    {"name": "Ottessa Moshfegh", "role": "writer", "line": "Unpleasant narrators you can't stop listening to."},
+    {"name": "Stephen Graham Jones", "role": "writer", "line": "Slashers and hauntings with grief at the centre."}
+  ]
+}

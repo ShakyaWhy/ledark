@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You’re invited to a dark night · LeDark</title>
+<meta name="description" content="Swipe the same deck on two phones and find something dark you both want to watch. 18+.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#09080B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="You’re invited to a dark night">
+<meta property="og:description" content="Tap to join. Swipe the same deck, see what you both want to watch. 18+.">
+<meta property="og:image" content="https://shakyawhy.github.io/ledark/invite.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px;
+    background: radial-gradient(circle at 100% 0, #e5383b40, transparent 420px) #09080b;
+    color: #f2edf4; font: 16px/1.5 system-ui, sans-serif;
+  }
+  main { width: 100%; max-width: 400px; }
+  .mark { font-size: 28px; font-weight: 300; letter-spacing: -1px; color: #9c95a5; }
+  .mark b { color: #f2edf4; font-weight: 900; }
+  .mark i { color: #e5383b; font-style: normal; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 20px 0 10px; text-wrap: balance; }
+  p { color: #9c95a5; margin: 0 0 20px; }
+  .btn {
+    display: block; width: 100%; padding: 16px; margin: 0 0 12px; border-radius: 14px; border: 1px solid #2a2630;
+    background: #131116; color: #f2edf4; font: inherit; font-weight: 700; text-align: center; text-decoration: none;
+  }
+  .main { background: #d32f32; border-color: #d32f32; color: #fff; }
+  .btn:focus-visible { outline: 3px solid #f2edf4; outline-offset: 2px; }
+  ol { color: #c9c2d0; padding-left: 20px; margin: 20px 0; }
+  li { margin-bottom: 8px; }
+  code { letter-spacing: 4px; font-size: 20px; font-weight: 800; color: #f2edf4; }
+  small { color: #9c95a5; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">Le<b>Dark<i>.</i></b></div>
+  <h1 id="title">You’re invited to a dark night</h1>
+  <p id="lead">You each swipe the same deck on your own phone. When you both want the same title, it’s a match.</p>
+
+  <div id="android" hidden>
+    <a class="btn main" id="open">Join the night</a>
+    <a class="btn" id="get">Get the app</a>
+    <ol id="steps" hidden>
+      <li>Open the download and tap <b>Install</b>. Android may ask you to allow installs from your browser.</li>
+      <li>Tap <b>Open</b>. Your invite is picked up by itself.</li>
+      <li>If it isn’t, come back here and tap <b>Join the night</b>.</li>
+    </ol>
+  </div>
+  <p id="other" hidden>LeDark is on Android for now. Open this link on an Android phone.</p>
+
+  <p id="codeline" hidden>Night code<br><code id="code"></code></p>
+  <small>For adults, 18+. No account needed. A night ends after 24 hours.</small>
+</main>
+<script>
+  const APK = 'https://github.com/ShakyaWhy/ledark/releases/latest/download/ledark.apk';
+  const $ = (id) => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const raw = (q.get('c') || '').toUpperCase();
+  const code = /^[A-HJKMNP-Z2-9]{6}$/.test(raw) ? raw : null;
+  const page = location.origin + location.pathname + (code ? '?c=' + code : '');
+  // Chrome sends people back here with &get=1 when the app isn't installed.
+  const missing = q.get('get') === '1';
+
+  if (code) {
+    $('code').textContent = code;
+    $('codeline').hidden = false;
+  } else {
+    document.title = 'LeDark';
+    $('title').textContent = raw ? 'This invite link looks broken' : 'Find your dark thing tonight';
+    $('lead').textContent = raw
+      ? 'Ask for the link again, or get the app and start your own night.'
+      : 'TV, films, manga and books for grown-ups, picked by mood.';
+    $('open').hidden = true;
+    $('get').classList.add('main');
+  }
+
+  if (/Android/i.test(navigator.userAgent)) {
+    $('android').hidden = false;
+    $('get').href = APK;
+    if (code) {
+      const back = page + '&get=1';
+      const intent = 'intent://night?c=' + code +
+        '#Intent;scheme=ledark;package=app.ledark.ledark;S.browser_fallback_url=' +
+        encodeURIComponent(back) + ';end';
+      $('open').href = intent;
+      if (missing) {
+        $('get').classList.add('main');
+        $('get').textContent = 'Get the app to join';
+        $('open').classList.remove('main');
+        $('open').textContent = 'I have the app: join the night';
+        $('android').insertBefore($('get'), $('open'));
+        $('steps').hidden = false;
+      } else {
+        location.href = intent;   // opens the app straight away if it's there
+      }
+      // The app looks for this link the first time it opens.
+      $('get').addEventListener('click', () => {
+        $('steps').hidden = false;
+        if (navigator.clipboard) navigator.clipboard.writeText(page).catch(() => {});
+      });
+    }
+  } else {
+    $('other').hidden = false;
+  }
+</script>
+</body>
+</html>

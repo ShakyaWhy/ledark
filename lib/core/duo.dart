@@ -66,6 +66,14 @@ class DuoException implements Exception {
 
 class Duo {
   static const _key = 'duo.session';
+  static const _nameKey = 'duo.name';
+
+  /// The first name used last time, so an invite is one tap to accept.
+  static Future<String> savedName() async =>
+      (await SharedPreferences.getInstance()).getString(_nameKey) ?? '';
+
+  static Future<void> saveName(String name) async =>
+      (await SharedPreferences.getInstance()).setString(_nameKey, name);
 
   static String newToken() {
     final r = Random.secure();

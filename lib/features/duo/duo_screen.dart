@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
 import '../../core/duo.dart';
+import '../../core/invite.dart';
 import '../../core/models.dart';
 import '../../core/theme.dart';
 import '../../widgets/bits.dart';
@@ -36,6 +37,9 @@ class _DuoScreenState extends State<DuoScreen> {
     Duo.saved().then((s) {
       if (mounted) setState(() => _resume = s);
     });
+    Duo.savedName().then((n) {
+      if (mounted && _name.text.isEmpty) setState(() => _name.text = n);
+    });
   }
 
   @override
@@ -65,6 +69,7 @@ class _DuoScreenState extends State<DuoScreen> {
     });
     try {
       final session = await f();
+      await Duo.saveName(_name.text.trim());
       if (!mounted) return;
       await Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(builder: (_) => DuoNight(session)),
@@ -186,6 +191,163 @@ class _DuoScreenState extends State<DuoScreen> {
             const Center(child: CircularProgressIndicator()),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Someone's invite link was opened: one tap joins their night.
+class DuoInviteScreen extends StatefulWidget {
+  const DuoInviteScreen(this.code, {super.key});
+  final String code;
+
+  @override
+  State<DuoInviteScreen> createState() => _DuoInviteScreenState();
+}
+
+class _DuoInviteScreenState extends State<DuoInviteScreen> {
+  final _name = TextEditingController();
+  bool _busy = true;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _prepare();
+  }
+
+  Future<void> _prepare() async {
+    _name.text = await Duo.savedName();
+    final mine = await Duo.saved();
+    if (!mounted) return;
+    // My own link, or a night I'm already in: straight back to it.
+    if (mine?.code == widget.code) return _open(mine!);
+    setState(() => _busy = false);
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  void _open(DuoSession session) {
+    final state = AppScope.read(context);
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => DuoNight(session)));
+    state.setInvite(null);
+  }
+
+  Future<void> _join() async {
+    final s = AppScope.read(context);
+    final name = _name.text.trim();
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final session = await Duo.join(
+        code: widget.code,
+        name: name,
+        services: s.services,
+      );
+      await Duo.saveName(name);
+      // Not set up yet: assume they're where the host is until they say so.
+      if (!s.onboarded) {
+        final hide = s.hideMature;
+        await s.setCountry(
+          Country.fromCode(session.country),
+          applyStrictDefault: true,
+        );
+        if (hide) await s.setHideMature(true);
+      }
+      if (mounted) _open(session);
+    } on DuoException catch (e) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = e.message;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = 'Couldn’t reach LeDark. Try again.';
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final t = Theme.of(context).textTheme;
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+          children: [
+            const Wordmark(size: 26),
+            const SizedBox(height: 40),
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: Icon(
+                Icons.nightlight_round,
+                size: 48,
+                color: Palette.blood,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text('You’re invited to a dark night', style: t.headlineMedium),
+            const SizedBox(height: 10),
+            const Text(
+              'You each swipe the same deck on your own phone. '
+              'When you both want the same title, it’s a match.',
+              style: TextStyle(color: Palette.muted, height: 1.45),
+            ),
+            const SizedBox(height: 28),
+            TextField(
+              controller: _name,
+              maxLength: 24,
+              textCapitalization: TextCapitalization.words,
+              decoration: const InputDecoration(
+                labelText: 'Your first name (optional, they’ll see it)',
+                counterText: '',
+              ),
+            ),
+            // Set-up comes after the night, so offer the one safety choice
+            // that matters before the first card.
+            if (!s.onboarded)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Hide the most intense titles'),
+                subtitle: const Text('Extreme violence, sex or gore'),
+                value: s.hideMature,
+                onChanged: s.setHideMature,
+              ),
+            const SizedBox(height: 20),
+            FilledButton(
+              onPressed: _busy ? null : _join,
+              child: Text(_busy ? 'Joining…' : 'Join the night'),
+            ),
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: () => s.setInvite(null),
+              child: const Text('Not now'),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 12),
+              Text(_error!, style: const TextStyle(color: Color(0xFFFF6B6B))),
+            ],
+            const SizedBox(height: 16),
+            Text(
+              'Night ${widget.code} · no account, ends after 24 hours',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Palette.faint, fontSize: 12.5),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -461,49 +623,20 @@ class _Header extends StatelessWidget {
         children: [
           Expanded(
             child: other == null
-                ? InkWell(
-                    onTap: () {
-                      Clipboard.setData(
-                        ClipboardData(
-                          text:
-                              'Pick something dark with me on LeDark. Open the app → Dark Night for Two → code $code',
-                        ),
-                      );
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Invite copied')),
-                      );
-                    },
-                    child: Text.rich(
-                      TextSpan(
-                        children: [
-                          const TextSpan(
-                            text: 'Waiting for them. Code ',
-                            style: TextStyle(color: Palette.muted),
-                          ),
-                          TextSpan(
-                            text: code,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 3,
-                              fontSize: 18,
-                            ),
-                          ),
-                          const TextSpan(
-                            text: '  · tap to copy',
-                            style: TextStyle(
-                              color: Palette.faint,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
+                ? FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(48),
                     ),
+                    onPressed: () => Invite.share(code),
+                    icon: const Icon(Icons.share_rounded, size: 18),
+                    label: const Text('Send the invite link'),
                   )
                 : Text(
                     '${other!.name} has swiped ${other!.voted} of $deckSize',
                     style: const TextStyle(color: Palette.muted),
                   ),
           ),
+          const SizedBox(width: 12),
           ActionChip(
             avatar: const Icon(Icons.favorite_rounded, size: 16),
             label: Text('$matches'),

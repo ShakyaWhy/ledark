@@ -64,14 +64,14 @@ class _AgeGateState extends State<AgeGate> {
                   Text(
                     invited
                         ? 'You’re invited to a dark night.'
-                        : 'What to watch, read and play tonight.',
+                        : 'What you watch after dark.',
                     style: t.displaySmall,
                   ),
                   const SizedBox(height: 14),
                   Text(
                     invited
                         ? 'Confirm your age, then join and start swiping. For grown-ups only.'
-                        : 'One mood. Four worlds. TV, manga, books and games with dark, bold and intense themes. '
+                        : 'TV, films, books and manga with dark, bold and intense themes, picked by mood. '
                               'For grown-ups only.',
                     style: t.bodyLarge?.copyWith(
                       color: Palette.muted,
@@ -167,7 +167,7 @@ class _Glow extends StatelessWidget {
           decoration: const BoxDecoration(
             shape: BoxShape.circle,
             gradient: RadialGradient(
-              colors: [Color(0x55E5383B), Color(0x00E5383B)],
+              colors: [Color(0x55D4424F), Color(0x00D4424F)],
             ),
           ),
         ),

@@ -4,32 +4,92 @@ import '../core/app_state.dart';
 import '../core/models.dart';
 import '../core/theme.dart';
 
+/// The LeDark logo: the Eclipse mark and the name. [size] is the name's size.
 class Wordmark extends StatelessWidget {
-  const Wordmark({super.key, this.size = 26});
+  const Wordmark({super.key, this.size = 26, this.showMark = true});
   final double size;
+  final bool showMark;
 
   @override
   Widget build(BuildContext context) {
-    return Text.rich(
-      TextSpan(
+    return Semantics(
+      label: 'LeDark',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          TextSpan(
-            text: 'Le',
-            style: TextStyle(color: Palette.muted, fontWeight: FontWeight.w300),
-          ),
-          const TextSpan(
-            text: 'Dark',
-            style: TextStyle(color: Palette.text, fontWeight: FontWeight.w900),
-          ),
-          const TextSpan(
-            text: '.',
-            style: TextStyle(color: Palette.blood, fontWeight: FontWeight.w900),
+          if (showMark) ...[
+            EclipseMark(size: size * 1.2),
+            SizedBox(width: size * 0.36),
+          ],
+          Text.rich(
+            const TextSpan(
+              children: [
+                TextSpan(
+                  text: 'Le',
+                  style: TextStyle(fontStyle: FontStyle.italic),
+                ),
+                TextSpan(
+                  text: 'Dark',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ],
+            ),
+            style: TextStyle(
+              fontFamily: Palette.display,
+              color: Palette.text,
+              fontSize: size,
+              letterSpacing: size * -0.03,
+              height: 1.1,
+            ),
           ),
         ],
       ),
-      style: TextStyle(fontSize: size, letterSpacing: -1.0, height: 1),
     );
   }
+}
+
+/// A moon in its own shadow with one ember left in it. [size] is its height.
+/// Same numbers as tool/brand.py, which draws the icons and logo files.
+class EclipseMark extends StatelessWidget {
+  const EclipseMark({super.key, required this.size});
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size(size / 2 * (1 + _EclipsePainter.right), size),
+    painter: const _EclipsePainter(),
+  );
+}
+
+class _EclipsePainter extends CustomPainter {
+  const _EclipsePainter();
+  static const _shadowX = 0.52, _shadowR = 0.86;
+  static const _dot = Offset(0.503, -0.501), _dotR = 0.11;
+  static const right = 0.613;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = size.height / 2;
+    final c = Offset(r, r);
+    canvas.drawPath(
+      Path.combine(
+        PathOperation.difference,
+        Path()..addOval(Rect.fromCircle(center: c, radius: r)),
+        Path()..addOval(
+          Rect.fromCircle(
+            center: c + Offset(_shadowX * r, 0),
+            radius: _shadowR * r,
+          ),
+        ),
+      ),
+      Paint()..color = Palette.text,
+    );
+    canvas.drawCircle(c + _dot * r, _dotR * r, Paint()..color = Palette.blood);
+  }
+
+  @override
+  bool shouldRepaint(_EclipsePainter old) => false;
 }
 
 class MoodChip extends StatelessWidget {

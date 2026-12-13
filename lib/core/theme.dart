@@ -1,15 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 
-/// LeDark palette: near-black surfaces, one blood-red accent.
+/// LeDark palette: night surfaces, bone text, one ember accent.
+/// The brand files in brand/ use the same colours (see brand/README.md).
 abstract final class Palette {
-  static const bg = Color(0xFF09080B);
+  static const bg = Color(0xFF07060A);
   static const surface = Color(0xFF131116);
   static const raised = Color(0xFF1B1820);
   static const line = Color(0xFF2A2630);
-  static const text = Color(0xFFF2EDF4);
+  static const text = Color(0xFFF2EDE6);
   static const muted = Color(0xFF9C95A5);
   static const faint = Color(0xFF6A6372);
-  static const blood = Color(0xFFE5383B);
+  static const blood = Color(0xFFD4424F);
+
+  /// The logo's ember: fills behind white text. [blood] is its lit version,
+  /// for text and icons on dark.
+  static const ember = Color(0xFFB32A38);
+
+  /// Typeface for the name and large headings only: its hairlines vanish
+  /// in small text.
+  static const display = 'Bodoni Moda';
   static const bloodDeep = Color(0xFF7A0C17);
 
   /// Colour for a maturity level 1-10: calm grey to blood red.
@@ -49,13 +58,15 @@ ThemeData buildTheme() {
     splashFactory: InkSparkle.splashFactory,
     textTheme: t.copyWith(
       displaySmall: t.displaySmall?.copyWith(
-        fontWeight: FontWeight.w900,
-        letterSpacing: -1.2,
-        height: 1.0,
+        fontFamily: Palette.display,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.8,
+        height: 1.05,
       ),
       headlineMedium: t.headlineMedium?.copyWith(
-        fontWeight: FontWeight.w800,
-        letterSpacing: -0.8,
+        fontFamily: Palette.display,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.5,
       ),
       headlineSmall: t.headlineSmall?.copyWith(
         fontWeight: FontWeight.w800,
@@ -95,7 +106,7 @@ ThemeData buildTheme() {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: Palette.blood,
+        backgroundColor: Palette.ember,
         foregroundColor: Colors.white,
         disabledBackgroundColor: Palette.raised,
         minimumSize: const Size.fromHeight(54),
@@ -129,7 +140,7 @@ ThemeData buildTheme() {
       activeTrackColor: Palette.blood,
       inactiveTrackColor: Palette.line,
       thumbColor: Palette.text,
-      overlayColor: Color(0x22E5383B),
+      overlayColor: Color(0x22D4424F),
       showValueIndicator: ShowValueIndicator.onDrag,
     ),
     switchTheme: SwitchThemeData(

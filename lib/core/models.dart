@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// What a title is. Games were dropped in v2; the data stays unpublished.
 enum World {
-  tv('tv', 'TV & Movies', 'Watch', Icons.live_tv_rounded, Color(0xFFE5383B)),
+  tv('tv', 'TV & Movies', 'Watch', Icons.live_tv_rounded, Color(0xFFD4424F)),
   manga(
     'manga',
     'Manga',
@@ -36,7 +36,7 @@ enum Realm {
     'Watch',
     'TV & Movies',
     Icons.live_tv_rounded,
-    Color(0xFFE5383B),
+    Color(0xFFD4424F),
   ),
   read(
     'Read',

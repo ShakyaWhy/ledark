@@ -7,7 +7,7 @@
 <meta name="description" content="Swipe the same deck on two phones and find something dark you both want to watch. 18+.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#09080B">
+<meta name="theme-color" content="#07060A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="You’re invited to a dark night">
 <meta property="og:description" content="Tap to join. Swipe the same deck, see what you both want to watch. 18+.">
@@ -15,37 +15,36 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:,">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px;
-    background: radial-gradient(circle at 100% 0, #e5383b40, transparent 420px) #09080b;
-    color: #f2edf4; font: 16px/1.5 system-ui, sans-serif;
+    background: radial-gradient(circle at 100% 0, #b32a3840, transparent 420px) #07060a;
+    color: #f2ede6; font: 16px/1.5 system-ui, sans-serif;
   }
   main { width: 100%; max-width: 400px; }
-  .mark { font-size: 28px; font-weight: 300; letter-spacing: -1px; color: #9c95a5; }
-  .mark b { color: #f2edf4; font-weight: 900; }
-  .mark i { color: #e5383b; font-style: normal; }
-  h1 { font-size: 30px; line-height: 1.15; margin: 20px 0 10px; text-wrap: balance; }
+  @font-face { font-family: "Bodoni Moda"; src: url(../BodoniModa-Bold.ttf); font-weight: 700; font-display: swap; }
+  .mark { display: block; height: auto; }
+  h1 { font: 700 34px/1.12 "Bodoni Moda", Georgia, serif; letter-spacing: -.5px; margin: 28px 0 12px; text-wrap: balance; }
   p { color: #9c95a5; margin: 0 0 20px; }
   .btn {
     display: block; width: 100%; padding: 16px; margin: 0 0 12px; border-radius: 14px; border: 1px solid #2a2630;
-    background: #131116; color: #f2edf4; font: inherit; font-weight: 700; text-align: center; text-decoration: none;
+    background: #131116; color: #f2ede6; font: inherit; font-weight: 700; text-align: center; text-decoration: none;
   }
-  .main { background: #d32f32; border-color: #d32f32; color: #fff; }
-  .btn:focus-visible { outline: 3px solid #f2edf4; outline-offset: 2px; }
+  .main { background: #b32a38; border-color: #b32a38; color: #fff; }
+  .btn:focus-visible { outline: 3px solid #f2ede6; outline-offset: 2px; }
   ol { color: #c9c2d0; padding-left: 20px; margin: 20px 0; }
   li { margin-bottom: 8px; }
-  code { letter-spacing: 4px; font-size: 20px; font-weight: 800; color: #f2edf4; }
+  code { letter-spacing: 4px; font-size: 20px; font-weight: 800; color: #f2ede6; }
   small { color: #9c95a5; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
-  <div class="mark">Le<b>Dark<i>.</i></b></div>
+  <img class="mark" src="../logo.svg" alt="LeDark" width="172" height="55">
   <h1 id="title">You’re invited to a dark night</h1>
   <p id="lead">You each swipe the same deck on your own phone. When you both want the same title, it’s a match.</p>
 

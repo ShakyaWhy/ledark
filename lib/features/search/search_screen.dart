@@ -130,7 +130,7 @@ class _Suggestions extends StatelessWidget {
             spacing: 8,
             runSpacing: 10,
             children: [
-              for (final m in Mood.values)
+              for (final m in s.catalog.activeMoods)
                 MoodChip(
                   m,
                   dense: true,

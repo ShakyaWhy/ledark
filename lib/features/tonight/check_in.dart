@@ -43,6 +43,31 @@ const moodFeel = <Mood, (String, Color, Color)>{
     Color(0xFF3F3410),
     Color(0xFF0F0D06),
   ),
+  Mood.raunchyComedy: (
+    'Filthy jokes, worse decisions.',
+    Color(0xFF4A2112),
+    Color(0xFF110906),
+  ),
+  Mood.nonsenseComedy: (
+    'Idiots with a plan. The plan is bad.',
+    Color(0xFF2C3D12),
+    Color(0xFF0B0F06),
+  ),
+  Mood.raunchyAnimation: (
+    'Cartoons that were never for kids.',
+    Color(0xFF12394A),
+    Color(0xFF060D11),
+  ),
+  Mood.darkThriller: (
+    'Nobody supernatural. Just people.',
+    Color(0xFF232A33),
+    Color(0xFF08090C),
+  ),
+  Mood.darkestTwist: (
+    "You'll wish you hadn't worked it out.",
+    Color(0xFF321045),
+    Color(0xFF0C0710),
+  ),
 };
 
 /// How long tonight is. Decides what the reveal can be.
@@ -139,6 +164,7 @@ class _MoodStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
+    final moods = AppScope.of(context).catalog.activeMoods;
     return SafeArea(
       child: CustomScrollView(
         slivers: [
@@ -172,13 +198,13 @@ class _MoodStep extends StatelessWidget {
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
             sliver: SliverList.separated(
-              itemCount: Mood.values.length,
+              itemCount: moods.length,
               separatorBuilder: (_, _) => const SizedBox(height: 10),
               itemBuilder: (_, i) => _MoodCard(
-                Mood.values[i],
+                moods[i],
                 onTap: () {
                   HapticFeedback.selectionClick();
-                  onPick(Mood.values[i]);
+                  onPick(moods[i]);
                 },
               ),
             ),

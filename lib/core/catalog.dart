@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/services.dart' show rootBundle;
 
 import 'models.dart';
+import 'mood_rules.dart';
 
 /// The bundled, hand-curated catalogue (V1: app-only, no backend).
 class Catalog {
@@ -18,6 +19,16 @@ class Catalog {
   /// Public app settings from the backend (affiliate tags, trial links).
   final Map<String, dynamic> config;
   final Map<String, Work> _byId;
+
+  /// Moods worth offering: the core seven, and any newer mood that has at
+  /// least [_minMoodTitles] titles, so nobody picks one that comes up empty.
+  late final List<Mood> activeMoods = [
+    for (final m in Mood.values)
+      if (!m.extra ||
+          works.where((w) => w.moods.contains(m)).length >= _minMoodTitles)
+        m,
+  ];
+  static const _minMoodTitles = 5;
 
   static Future<Catalog> load() async {
     final raw = await rootBundle.loadString('assets/data/catalog.json');
@@ -36,6 +47,23 @@ class Catalog {
       final world = World.tryId(m['w'] as String);
       if (world == null) continue;
       final where = m['where'];
+      final handMoods = [
+        for (final id in m['moods'] as List) ?Mood.tryId(id as String),
+      ];
+      final handTags = [
+        for (final x in m['tags'] as List? ?? const []) x as String,
+      ];
+      final maturity = {
+        for (final b in Bar.values)
+          b: ((m['m'] as Map<String, dynamic>)[b.key] as num? ?? 1).toInt(),
+      };
+      final details = m['details'] == null
+          ? null
+          : WorkDetails.fromJson(m['details'] as Map<String, dynamic>);
+      final syncedTags = [
+        for (final x in details?.extra['tags'] as List? ?? const [])
+          x as String,
+      ];
       works.add(
         Work(
           id: m['id'] as String,
@@ -46,24 +74,24 @@ class Catalog {
           format: m['fmt'] as String,
           rating: (m['rating'] as num).toDouble(),
           vibe: m['vibe'] as String,
-          moods: [
-            for (final id in m['moods'] as List) ?Mood.tryId(id as String),
-          ],
-          maturity: {
-            for (final b in Bar.values)
-              b: ((m['m'] as Map<String, dynamic>)[b.key] as num? ?? 1).toInt(),
-          },
+          // Hand-set moods first: they lead wherever only one is shown.
+          moods: {
+            ...handMoods,
+            ...ruleMoods(
+              moods: handMoods.toSet(),
+              tags: {...handTags, ...syncedTags},
+              genres: details?.genres ?? const [],
+              maturity: maturity,
+            ),
+          }.toList(),
+          maturity: maturity,
           triggers: [for (final x in m['tw'] as List? ?? const []) x as String],
           related: [for (final x in m['rel'] as List? ?? const []) x as String],
-          curatedTags: [
-            for (final x in m['tags'] as List? ?? const []) x as String,
-          ],
+          curatedTags: handTags,
           where: where is String
               ? presets[where]!
               : _parseWhere(where as Map<String, dynamic>? ?? const {}),
-          details: m['details'] == null
-              ? null
-              : WorkDetails.fromJson(m['details'] as Map<String, dynamic>),
+          details: details,
           curatedFame: Fame.from((m['ids'] as Map?)?['fame']),
           facts: (m['facts'] as Map?)?.cast<String, dynamic>() ?? const {},
         ),

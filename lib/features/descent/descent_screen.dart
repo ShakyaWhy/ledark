@@ -114,7 +114,7 @@ class _DescentScreenState extends State<DescentScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               children: [
-                for (final m in Mood.values)
+                for (final m in s.catalog.activeMoods)
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(

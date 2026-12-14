@@ -27,10 +27,51 @@ class Leaning<K> {
 
 /// One plain-language observation and the numbers it rests on.
 class Finding {
-  const Finding(this.emoji, this.title, this.evidence);
+  const Finding(
+    this.emoji,
+    this.title,
+    this.evidence, {
+    this.meters = const [],
+    this.note,
+  });
   final String emoji;
   final String title;
+
+  /// The whole reason in words. Read aloud, and shown when there are no
+  /// [meters] to show it instead.
   final String evidence;
+
+  /// The same numbers, ready to draw.
+  final List<FindingMeter> meters;
+
+  /// What the meters can't say: where a number comes from, or what to do.
+  final String? note;
+}
+
+/// One measured value out of its maximum. [passed] marks numbers about titles
+/// someone passed on, which are drawn in their own colour.
+class FindingMeter {
+  const FindingMeter(
+    this.label,
+    this.value,
+    this.max,
+    this.shown, {
+    this.passed = false,
+  });
+
+  FindingMeter.loved(this.label, Leaning<Object?> l)
+    : value = l.loved.length.toDouble(),
+      max = l.judged.toDouble(),
+      shown = 'loved ${l.loved.length} of ${l.judged}',
+      passed = false;
+
+  final String label;
+  final double value;
+  final double max;
+  final String shown;
+  final bool passed;
+
+  double get share => max == 0 ? 0 : (value / max).clamp(0, 1);
 }
 
 /// Average of a content bar over loved and over skipped titles.
@@ -105,7 +146,7 @@ class TasteInsights {
     moods = _group((w) => w.moods, (m) => m.label);
     tags = _group(
       (w) => w.tags.difference(TasteProfile.ignoredTags),
-      (t) => t.replaceAll('-', ' '),
+      (t) => '${t[0].toUpperCase()}${t.substring(1).replaceAll('-', ' ')}',
     );
     formats = _group((w) => [formatOf(w)], (f) => f);
     countries = _group((w) => w.originCountries, countryName);
@@ -187,10 +228,14 @@ class TasteInsights {
 
   // ---- In words -----------------------------------------------------------
 
+  /// The mood someone loves, and the one they pass on, more than usual.
+  Leaning<Mood>? get topMood => moods.where((l) => l.isLike).firstOrNull;
+  Leaning<Mood>? get offMood =>
+      moods.reversed.where((l) => l.isDislike).firstOrNull;
+
   /// One sentence that sums someone up, from their clearest patterns.
   String get headline {
-    final like = moods.where((l) => l.isLike).firstOrNull;
-    final off = moods.reversed.where((l) => l.isDislike).firstOrNull;
+    final (like, off) = (topMood, offMood);
     if (like == null && off == null) {
       return 'No strong pattern yet: your taste is broad, or just getting started.';
     }
@@ -240,6 +285,7 @@ class TasteInsights {
             '🧬',
             'Your sweet spot: ${pair.label}',
             'You ${_tally(pair)}.',
+            meters: [FindingMeter.loved('Together', pair)],
           );
   }
 
@@ -256,8 +302,22 @@ class TasteInsights {
       'It averages ${top.loved!.toStringAsFixed(1)} in what you loved and '
           '${top.skipped!.toStringAsFixed(1)} in what you passed on '
           '(our editorial 1–10 guide).',
+      meters: _averages(top.loved!, top.skipped!),
+      note:
+          'Average ${top.bar.label.toLowerCase()} on our editorial 1–10 guide.',
     );
   }
+
+  static List<FindingMeter> _averages(double loved, double passed) => [
+    FindingMeter('Loved', loved, 10, loved.toStringAsFixed(1)),
+    FindingMeter(
+      'Passed on',
+      passed,
+      10,
+      passed.toStringAsFixed(1),
+      passed: true,
+    ),
+  ];
 
   Finding? _formatGap() {
     final judged = formats.where((l) => l.judged >= 3).toList()
@@ -270,6 +330,10 @@ class TasteInsights {
       '${best.label} land better than ${worst.label.toLowerCase()}',
       'You ${_tally(best)} ${best.label.toLowerCase()}, against '
           '${worst.loved.length} of ${worst.judged} ${worst.label.toLowerCase()}.',
+      meters: [
+        FindingMeter.loved(best.label, best),
+        FindingMeter.loved(worst.label, worst),
+      ],
     );
   }
 
@@ -286,6 +350,10 @@ class TasteInsights {
       '${deep ? 'Hidden gems' : 'The famous ones'} suit you better',
       'You ${_tally(gem)} hidden gems and ${famous.loved.length} of '
           '${famous.judged} famous titles.',
+      meters: [
+        FindingMeter.loved('Hidden gems', gem),
+        FindingMeter.loved('Famous', famous),
+      ],
     );
   }
 
@@ -310,6 +378,8 @@ class TasteInsights {
             : '$name scores don’t predict you',
         'Average score ${a.toStringAsFixed(1)} for what you loved, '
             '${b.toStringAsFixed(1)} for what you passed on.',
+        meters: _averages(a, b),
+        note: 'Average $name score out of 10.',
       );
     }
     return null;
@@ -338,6 +408,16 @@ class TasteInsights {
             'You often pass on titles with: ${h.label.toLowerCase()}',
             'Passed on ${h.skipped.length} of ${h.judged}. '
                 'You can keep these out altogether in Settings.',
+            meters: [
+              FindingMeter(
+                'Passed on',
+                h.skipped.length.toDouble(),
+                h.judged.toDouble(),
+                '${h.skipped.length} of ${h.judged}',
+                passed: true,
+              ),
+            ],
+            note: 'You can keep these out altogether in Settings.',
           );
   }
 
@@ -352,6 +432,8 @@ class TasteInsights {
         '🪞',
         'You picked ${miss.label}, but rarely love it',
         'You ${_tally(miss)}. You can change your moods in Settings.',
+        meters: [FindingMeter.loved(miss.label, miss)],
+        note: 'You can change your moods in Settings.',
       );
     }
     final hidden = moods
@@ -366,6 +448,8 @@ class TasteInsights {
             '🪞',
             '${hidden.label} isn’t in your moods, but could be',
             'You ${_tally(hidden)}. You can add it on the home screen.',
+            meters: [FindingMeter.loved(hidden.label, hidden)],
+            note: 'You can add it on the home screen.',
           );
   }
 
@@ -385,11 +469,18 @@ class TasteInsights {
     double change(Mood m) => share(recent, m) - share(before, m);
     final top = Mood.values.reduce((a, b) => change(b) > change(a) ? b : a);
     if (change(top) < 0.3) return null;
+    final (now, then) = (
+      (share(recent, top) * 100).round(),
+      (share(before, top) * 100).round(),
+    );
     return Finding(
       '📈',
       'Lately: more ${top.label}',
-      '${(share(recent, top) * 100).round()}% of your latest loves, '
-          'up from ${(share(before, top) * 100).round()}% before.',
+      '$now% of your latest loves, up from $then% before.',
+      meters: [
+        FindingMeter('Before', then.toDouble(), 100, '$then% of loves'),
+        FindingMeter('Lately', now.toDouble(), 100, '$now% of loves'),
+      ],
     );
   }
 }

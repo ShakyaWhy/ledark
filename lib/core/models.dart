@@ -284,7 +284,8 @@ class Work {
   final Fame curatedFame;
 
   /// Curated, sourced facts: `bridge` (screen <-> page links) and `bans`
-  /// (censorship history). Each entry names its source.
+  /// (censorship history), and `origin` (a book's country). Each entry names
+  /// its source.
   final Map<String, dynamic> facts;
 
   List<Map<String, dynamic>> factList(String key) => [
@@ -337,8 +338,11 @@ class Work {
   };
 
   /// Country codes and languages of origin, e.g. {KR, ko}, from the backend.
+  /// Open Library has none, so books carry theirs as a sourced fact.
   Set<String> get origin => {
     for (final o in details?.extra['origin'] as List? ?? const []) o as String,
+    for (final o in factList('origin'))
+      if (o['c'] case final String c) c,
   };
 
   int level(Bar b) => maturity[b] ?? 1;

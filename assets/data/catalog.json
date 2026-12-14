@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "note": "Hand-curated seed. Moods, maturity, triggers and vibe lines are LeDark's own curation. Availability is a starting point and must be verified per country before launch (LEDARK-18).",
   "presets": {
     "NETFLIX": {
@@ -8952,6 +8952,12 @@
             "to": "gone-girl-2014",
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q311755"
+          }
         ]
       }
     },
@@ -8991,7 +8997,15 @@
       "tags": [
         "psychological",
         "twists"
-      ]
+      ],
+      "facts": {
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q97516163"
+          }
+        ]
+      }
     },
     {
       "id": "the-girl-with-the-dragon-tattoo",
@@ -9053,6 +9067,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "SE",
+            "src": "https://www.wikidata.org/wiki/Q678288"
+          }
         ]
       }
     },
@@ -9104,6 +9124,12 @@
               70453
             ],
             "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q16961985"
           }
         ]
       }
@@ -9158,6 +9184,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q65120204"
+          }
         ]
       }
     },
@@ -9208,6 +9240,12 @@
               1368166
             ],
             "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q121304449"
           }
         ]
       }
@@ -9262,6 +9300,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q120790558"
+          }
         ]
       }
     },
@@ -9300,7 +9344,15 @@
       "tags": [
         "psychological",
         "twists"
-      ]
+      ],
+      "facts": {
+        "origin": [
+          {
+            "c": "CA",
+            "src": "https://www.wikidata.org/wiki/Q65551290"
+          }
+        ]
+      }
     },
     {
       "id": "acotar",
@@ -9334,7 +9386,15 @@
         "game-of-thrones"
       ],
       "where": "BOOK",
-      "tags": []
+      "tags": [],
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q20640708"
+          }
+        ]
+      }
     },
     {
       "id": "fourth-wing",
@@ -9369,7 +9429,15 @@
         "solo-leveling"
       ],
       "where": "BOOK",
-      "tags": []
+      "tags": [],
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q120798796"
+          }
+        ]
+      }
     },
     {
       "id": "haunting-adeline",
@@ -9405,7 +9473,15 @@
       "where": "BOOK",
       "tags": [
         "bold"
-      ]
+      ],
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q130334808"
+          }
+        ]
+      }
     },
     {
       "id": "last-house-needless",
@@ -9441,7 +9517,15 @@
       "tags": [
         "psychological",
         "twists"
-      ]
+      ],
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q76627632"
+          }
+        ]
+      }
     },
     {
       "id": "tender-is-the-flesh",
@@ -9483,7 +9567,15 @@
         "dystopia",
         "gore",
         "psychological"
-      ]
+      ],
+      "facts": {
+        "origin": [
+          {
+            "c": "AR",
+            "src": "https://www.wikidata.org/wiki/Q93736537"
+          }
+        ]
+      }
     },
     {
       "id": "confessions",
@@ -9535,6 +9627,12 @@
             "src": "TMDB 'based on' keyword",
             "to": "confessions-film"
           }
+        ],
+        "origin": [
+          {
+            "c": "JP",
+            "src": "https://www.wikidata.org/wiki/Q4390332"
+          }
         ]
       }
     },
@@ -9574,7 +9672,15 @@
       "tags": [
         "bold",
         "psychological"
-      ]
+      ],
+      "facts": {
+        "origin": [
+          {
+            "c": "JP",
+            "src": "https://www.wikidata.org/wiki/Q236684"
+          }
+        ]
+      }
     },
     {
       "id": "in-the-miso-soup",
@@ -9613,7 +9719,15 @@
         "gore",
         "psychological",
         "serial-killer"
-      ]
+      ],
+      "facts": {
+        "origin": [
+          {
+            "c": "JP",
+            "src": "https://www.wikidata.org/wiki/Q380265"
+          }
+        ]
+      }
     },
     {
       "id": "earthlings",
@@ -9652,7 +9766,15 @@
         "bold",
         "dark-comedy",
         "psychological"
-      ]
+      ],
+      "facts": {
+        "origin": [
+          {
+            "c": "JP",
+            "src": "https://www.wikidata.org/wiki/Q11523472"
+          }
+        ]
+      }
     },
     {
       "id": "the-wasp-factory",
@@ -9691,7 +9813,15 @@
         "dark-comedy",
         "psychological",
         "twists"
-      ]
+      ],
+      "facts": {
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q589485"
+          }
+        ]
+      }
     },
     {
       "id": "eileen",
@@ -9742,6 +9872,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q20899436"
+          }
         ]
       }
     },
@@ -9783,7 +9919,15 @@
         "dark-comedy",
         "psychological",
         "raunchy"
-      ]
+      ],
+      "facts": {
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q115286522"
+          }
+        ]
+      }
     },
     {
       "id": "the-only-good-indians",
@@ -9822,7 +9966,15 @@
         "psychological",
         "revenge",
         "supernatural"
-      ]
+      ],
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q102079264"
+          }
+        ]
+      }
     },
     {
       "id": "sacred-games-novel",
@@ -9871,6 +10023,12 @@
             ],
             "to": "sacred-games",
             "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "origin": [
+          {
+            "c": "IN",
+            "src": "https://www.wikidata.org/wiki/Q2210960"
           }
         ]
       }
@@ -9923,6 +10081,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "JP",
+            "src": "https://www.wikidata.org/wiki/Q125970"
+          }
         ]
       }
     },
@@ -9958,7 +10122,15 @@
         "psychological",
         "slasher"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q113127544"
+          }
+        ]
+      }
     },
     {
       "id": "final-girl-support-group",
@@ -9992,7 +10164,15 @@
         "dark-comedy",
         "slasher"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q24231989"
+          }
+        ]
+      }
     },
     {
       "id": "american-psycho",
@@ -10053,6 +10233,12 @@
             "quote": "Sale and purchase was banned in the Australian state of Queensland. Now available in public libraries and for sale to people 18 years and older.",
             "src": "https://en.wikipedia.org/wiki/List_of_books_banned_by_governments"
           }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q466504"
+          }
         ]
       }
     },
@@ -10101,6 +10287,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "JP",
+            "src": "https://www.wikidata.org/wiki/Q384863"
+          }
         ]
       }
     },
@@ -10137,7 +10329,15 @@
         "gore",
         "survival"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "CA",
+            "src": "https://www.wikidata.org/wiki/Q3001999"
+          }
+        ]
+      }
     },
     {
       "id": "our-share-of-night",
@@ -10173,7 +10373,15 @@
         "psychological",
         "supernatural"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "AR",
+            "src": "https://www.wikidata.org/wiki/Q5997426"
+          }
+        ]
+      }
     },
     {
       "id": "haunting-of-hill-house",
@@ -10219,6 +10427,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q239910"
+          }
         ]
       }
     },
@@ -10252,7 +10466,15 @@
         "bold",
         "supernatural"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q615807"
+          }
+        ]
+      }
     },
     {
       "id": "my-sister-the-serial-killer",
@@ -10286,7 +10508,15 @@
         "serial-killer",
         "twists"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "NG",
+            "src": "https://www.wikidata.org/wiki/Q104843316"
+          }
+        ]
+      }
     },
     {
       "id": "bunny-awad",
@@ -10322,7 +10552,15 @@
         "psychological",
         "satire"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "CA",
+            "src": "https://www.wikidata.org/wiki/Q24262349"
+          }
+        ]
+      }
     },
     {
       "id": "my-year-of-rest",
@@ -10369,6 +10607,12 @@
               1354400
             ],
             "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q20707944"
           }
         ]
       }
@@ -10421,6 +10665,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q837283"
+          }
         ]
       }
     },
@@ -10468,6 +10718,12 @@
               13973
             ],
             "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q2466091"
           }
         ]
       }
@@ -10517,6 +10773,12 @@
               627
             ],
             "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q178403"
           }
         ]
       }
@@ -10568,6 +10830,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q178403"
+          }
         ]
       }
     },
@@ -10614,6 +10882,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q2707531"
+          }
         ]
       }
     },
@@ -10647,7 +10921,15 @@
         "raunchy",
         "romance"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q236950"
+          }
+        ]
+      }
     },
     {
       "id": "fifty-shades",
@@ -10705,6 +10987,12 @@
             "quote": "The entire trilogy was banned in Malaysia from 2015 for containing \"sadistic\" material and \"threat to morality\".",
             "src": "https://en.wikipedia.org/wiki/List_of_books_banned_by_governments"
           }
+        ],
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q557867"
+          }
         ]
       }
     },
@@ -10740,7 +11028,15 @@
         "raunchy",
         "romance"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q1167497"
+          }
+        ]
+      }
     },
     {
       "id": "lady-chatterley",
@@ -10833,6 +11129,12 @@
             "quote": "Banned from 1929 to 1965.",
             "src": "https://en.wikipedia.org/wiki/List_of_books_banned_by_governments"
           }
+        ],
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q34970"
+          }
         ]
       }
     },
@@ -10885,6 +11187,12 @@
             "src": "TMDB 'based on' keyword",
             "to": "crash-1996"
           }
+        ],
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q1093988"
+          }
         ]
       }
     },
@@ -10933,6 +11241,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q1142887"
+          }
         ]
       }
     },
@@ -10979,6 +11293,12 @@
               1213
             ],
             "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q270635"
           }
         ]
       }
@@ -11029,6 +11349,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q9144808"
+          }
         ]
       }
     },
@@ -11063,7 +11389,15 @@
         "cannibalism",
         "gore"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q288916"
+          }
+        ]
+      }
     },
     {
       "id": "exquisite-corpse",
@@ -11099,7 +11433,15 @@
         "gore",
         "serial-killer"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q4198895"
+          }
+        ]
+      }
     },
     {
       "id": "the-ruins",
@@ -11145,6 +11487,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q474523"
+          }
         ]
       }
     },
@@ -11181,7 +11529,15 @@
         "gore",
         "satire"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q268181"
+          }
+        ]
+      }
     },
     {
       "id": "battle-royale",
@@ -11231,6 +11587,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "JP",
+            "src": "https://www.wikidata.org/wiki/Q3761739"
+          }
         ]
       }
     },
@@ -11266,7 +11628,15 @@
         "gore",
         "war"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q53411010"
+          }
+        ]
+      }
     },
     {
       "id": "gideon-the-ninth",
@@ -11300,7 +11670,15 @@
         "dark-comedy",
         "twists"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "NZ",
+            "src": "https://www.wikidata.org/wiki/Q65969383"
+          }
+        ]
+      }
     },
     {
       "id": "the-blade-itself",
@@ -11333,7 +11711,15 @@
         "dark-comedy",
         "war"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q515421"
+          }
+        ]
+      }
     },
     {
       "id": "prince-of-thorns",
@@ -11368,7 +11754,15 @@
         "gore",
         "revenge"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q641046"
+          }
+        ]
+      }
     },
     {
       "id": "library-at-mount-char",
@@ -11402,7 +11796,15 @@
         "cosmic",
         "twists"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q24255711"
+          }
+        ]
+      }
     },
     {
       "id": "the-black-company",
@@ -11433,7 +11835,15 @@
       "tags": [
         "war"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q3207667"
+          }
+        ]
+      }
     },
     {
       "id": "rebecca",
@@ -11502,6 +11912,12 @@
               20259
             ],
             "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q1334940"
           }
         ]
       }
@@ -11574,6 +11990,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q80137"
+          }
         ]
       }
     },
@@ -11607,7 +12029,15 @@
       ],
       "rel": [],
       "tags": [],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q1218321"
+          }
+        ]
+      }
     },
     {
       "id": "we-have-always-lived-in-the-castle",
@@ -11650,6 +12080,12 @@
               411144
             ],
             "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q3603302"
           }
         ]
       }
@@ -11698,6 +12134,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q19664877"
+          }
         ]
       }
     },
@@ -11743,6 +12185,12 @@
               1700
             ],
             "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q596874"
           }
         ]
       }
@@ -11790,6 +12238,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q5223358"
+          }
         ]
       }
     },
@@ -11821,7 +12275,15 @@
       ],
       "rel": [],
       "tags": [],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q1196602"
+          }
+        ]
+      }
     },
     {
       "id": "never-let-me-go",
@@ -11878,6 +12340,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q951587"
+          }
         ]
       }
     },
@@ -11913,7 +12381,19 @@
         "body-horror",
         "supernatural"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "CA",
+            "src": "https://www.wikidata.org/wiki/Q17386413"
+          },
+          {
+            "c": "MX",
+            "src": "https://www.wikidata.org/wiki/Q17386413"
+          }
+        ]
+      }
     },
     {
       "id": "and-then-there-were-none",
@@ -11970,6 +12450,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "GB",
+            "src": "https://www.wikidata.org/wiki/Q35064"
+          }
         ]
       }
     },
@@ -12003,7 +12489,15 @@
       "tags": [
         "serial-killer"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "DE",
+            "src": "https://www.wikidata.org/wiki/Q105994"
+          }
+        ]
+      }
     },
     {
       "id": "the-road",
@@ -12051,6 +12545,12 @@
             ],
             "src": "TMDB 'based on' keyword"
           }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q1140295"
+          }
         ]
       }
     },
@@ -12085,7 +12585,15 @@
       "tags": [
         "war"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q581426"
+          }
+        ]
+      }
     },
     {
       "id": "shutter-island",
@@ -12131,6 +12639,12 @@
               11324
             ],
             "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q311744"
           }
         ]
       }
@@ -12178,6 +12692,12 @@
               322
             ],
             "src": "TMDB 'based on' keyword"
+          }
+        ],
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q311744"
           }
         ]
       }
@@ -14092,7 +14612,15 @@
         "serial-killer",
         "bold"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "US",
+            "src": "https://www.wikidata.org/wiki/Q433800"
+          }
+        ]
+      }
     },
     {
       "id": "confessions-film",
@@ -14383,7 +14911,15 @@
         "twists",
         "psychological"
       ],
-      "where": "BOOK"
+      "where": "BOOK",
+      "facts": {
+        "origin": [
+          {
+            "c": "JP",
+            "src": "https://www.wikidata.org/wiki/Q11255509"
+          }
+        ]
+      }
     },
     {
       "id": "eraserhead",
@@ -15313,6 +15849,3009 @@
         "serial-killer",
         "police",
         "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "dont-torture-a-duckling",
+      "ids": {
+        "tmdb_id": 49361,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Don't Torture a Duckling",
+      "year": 1972,
+      "by": "Lucio Fulci",
+      "fmt": "Movie",
+      "rating": 7.3,
+      "vibe": "Boys are being killed in a southern village, and everyone already knows which outsider to blame.",
+      "moods": [
+        "slow_crime",
+        "horror",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 7,
+        "s": 5,
+        "g": 6
+      },
+      "tw": [
+        "Child death",
+        "Murder",
+        "Nudity"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "twists",
+        "police"
+      ],
+      "where": {}
+    },
+    {
+      "id": "investigation-of-a-citizen",
+      "ids": {
+        "tmdb_id": 26451,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Investigation of a Citizen Above Suspicion",
+      "year": 1970,
+      "by": "Elio Petri",
+      "fmt": "Movie",
+      "rating": 8.2,
+      "vibe": "A police chief kills his mistress, then leaves clues to himself to see if anyone dares follow them.",
+      "moods": [
+        "slow_crime",
+        "wicked_comedy",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 4,
+        "s": 5,
+        "g": 2
+      },
+      "tw": [
+        "Murder",
+        "Abuse"
+      ],
+      "rel": [],
+      "tags": [
+        "police",
+        "satire",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "dogman",
+      "ids": {
+        "tmdb_id": 483184,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Dogman",
+      "year": 2018,
+      "by": "Matteo Garrone",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "A gentle dog groomer keeps saying yes to the most violent man on the block.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 8,
+        "s": 2,
+        "g": 6
+      },
+      "tw": [
+        "Violence",
+        "Drug use",
+        "Animal cruelty"
+      ],
+      "rel": [],
+      "tags": [
+        "revenge",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "terrified",
+      "ids": {
+        "tmdb_id": 489430,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Terrified",
+      "year": 2018,
+      "by": "Demián Rugna",
+      "fmt": "Movie",
+      "rating": 6.7,
+      "vibe": "A quiet Buenos Aires street where the plumbing talks and the dead come home to sit at the table.",
+      "moods": [
+        "horror"
+      ],
+      "m": {
+        "v": 5,
+        "s": 1,
+        "g": 6
+      },
+      "tw": [
+        "Child death",
+        "Gore"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural",
+        "creature"
+      ],
+      "where": {}
+    },
+    {
+      "id": "when-evil-lurks",
+      "ids": {
+        "tmdb_id": 744857,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "When Evil Lurks",
+      "year": 2023,
+      "by": "Demián Rugna",
+      "fmt": "Movie",
+      "rating": 7.2,
+      "vibe": "Two brothers find a man rotting with a demon inside, and break every rule for getting rid of it.",
+      "moods": [
+        "horror",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 8,
+        "s": 1,
+        "g": 9
+      },
+      "tw": [
+        "Child death",
+        "Animal death",
+        "Extreme gore",
+        "Possession"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural",
+        "gore"
+      ],
+      "where": {}
+    },
+    {
+      "id": "tigers-are-not-afraid",
+      "ids": {
+        "tmdb_id": 349067,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Tigers Are Not Afraid",
+      "year": 2017,
+      "by": "Issa López",
+      "fmt": "Movie",
+      "rating": 6.8,
+      "vibe": "Children orphaned by the cartels live on rooftops, with three wishes and the dead for company.",
+      "moods": [
+        "dark_fantasy",
+        "horror"
+      ],
+      "m": {
+        "v": 7,
+        "s": 1,
+        "g": 4
+      },
+      "tw": [
+        "Child death",
+        "Gang violence",
+        "Gun violence"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster",
+        "supernatural"
+      ],
+      "where": {}
+    },
+    {
+      "id": "huesera",
+      "ids": {
+        "tmdb_id": 772515,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Huesera: The Bone Woman",
+      "year": 2023,
+      "by": "Michelle Garza Cervera",
+      "fmt": "Movie",
+      "rating": 5.8,
+      "vibe": "A woman who thought she wanted a baby starts hearing her own bones crack.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 3,
+        "s": 5,
+        "g": 5
+      },
+      "tw": [
+        "Body horror",
+        "Child endangerment",
+        "Self-harm"
+      ],
+      "rel": [],
+      "tags": [
+        "body-horror",
+        "psychological",
+        "folk-horror"
+      ],
+      "where": {}
+    },
+    {
+      "id": "cronos",
+      "ids": {
+        "tmdb_id": 11655,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Cronos",
+      "year": 1993,
+      "by": "Guillermo del Toro",
+      "fmt": "Movie",
+      "rating": 6.7,
+      "vibe": "An antiques dealer winds up a golden beetle that gives him youth, and a thirst.",
+      "moods": [
+        "horror",
+        "dark_fantasy"
+      ],
+      "m": {
+        "v": 5,
+        "s": 2,
+        "g": 6
+      },
+      "tw": [
+        "Blood",
+        "Body horror",
+        "Death"
+      ],
+      "rel": [],
+      "tags": [
+        "vampire",
+        "body-horror"
+      ],
+      "where": {}
+    },
+    {
+      "id": "heli",
+      "ids": {
+        "tmdb_id": 186935,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Heli",
+      "year": 2013,
+      "by": "Amat Escalante",
+      "fmt": "Movie",
+      "rating": 6.6,
+      "vibe": "One bad favour brings the drug war through a family's front door.",
+      "moods": [
+        "slow_crime",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 9,
+        "s": 7,
+        "g": 7
+      },
+      "tw": [
+        "Torture",
+        "Animal death",
+        "Sexual violence",
+        "Child abuse"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster",
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-golden-glove",
+      "ids": {
+        "tmdb_id": 505706,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Golden Glove",
+      "year": 2019,
+      "by": "Fatih Akin",
+      "fmt": "Movie",
+      "rating": 6.9,
+      "vibe": "A lonely drunk in 1970s Hamburg takes women home from the bar. You can nearly smell the flat.",
+      "moods": [
+        "horror",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 9,
+        "s": 8,
+        "g": 9
+      },
+      "tw": [
+        "Serial murder",
+        "Sexual violence",
+        "Dismemberment",
+        "Alcoholism"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "true-story",
+        "gore"
+      ],
+      "where": {}
+    },
+    {
+      "id": "m-1931",
+      "ids": {
+        "tmdb_id": 832,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "M",
+      "year": 1931,
+      "by": "Fritz Lang",
+      "fmt": "Movie",
+      "rating": 8.1,
+      "vibe": "A whole city hunts a child killer, and the criminals are better at it than the police.",
+      "moods": [
+        "slow_crime",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 4,
+        "s": 1,
+        "g": 1
+      },
+      "tw": [
+        "Child death",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "police",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-experiment-2001",
+      "ids": {
+        "tmdb_id": 575,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Experiment",
+      "year": 2001,
+      "by": "Oliver Hirschbiegel",
+      "fmt": "Movie",
+      "rating": 7.4,
+      "vibe": "Twenty men play guards and prisoners for money. It takes days to stop being a game.",
+      "moods": [
+        "mind_bending",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 8,
+        "s": 4,
+        "g": 5
+      },
+      "tw": [
+        "Torture",
+        "Abuse",
+        "Sexual assault"
+      ],
+      "rel": [],
+      "tags": [
+        "prison",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "victoria-2015",
+      "ids": {
+        "tmdb_id": 320007,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Victoria",
+      "year": 2015,
+      "by": "Sebastian Schipper",
+      "fmt": "Movie",
+      "rating": 7.6,
+      "vibe": "She meets four charming strangers outside a Berlin club at 4am. By sunrise it's a bank robbery, all in one shot.",
+      "moods": [
+        "dark_addictive",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 5,
+        "s": 2,
+        "g": 3
+      },
+      "tw": [
+        "Gun violence",
+        "Drug use"
+      ],
+      "rel": [],
+      "tags": [
+        "heist"
+      ],
+      "where": {}
+    },
+    {
+      "id": "4-blocks",
+      "ids": {
+        "tmdb_id": 71641,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "4 Blocks",
+      "year": 2017,
+      "by": "Hanno Hackfort & Bob Konrad & Richard Kropf",
+      "fmt": "Series",
+      "rating": 6.5,
+      "vibe": "A Berlin clan boss wants out of the family business. The family doesn't.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 7,
+        "s": 4,
+        "g": 4
+      },
+      "tw": [
+        "Drug trade",
+        "Gun violence",
+        "Violence"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster"
+      ],
+      "where": {}
+    },
+    {
+      "id": "border-2018",
+      "ids": {
+        "tmdb_id": 517839,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Border",
+      "year": 2018,
+      "by": "Ali Abbasi",
+      "fmt": "Movie",
+      "rating": 6.7,
+      "vibe": "A customs officer can smell guilt on people. Then someone walks through who smells like her.",
+      "moods": [
+        "dark_fantasy",
+        "dark_romance",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 4,
+        "s": 6,
+        "g": 4
+      },
+      "tw": [
+        "Child abuse",
+        "Nudity",
+        "Body horror"
+      ],
+      "rel": [],
+      "tags": [
+        "folk-horror",
+        "creature"
+      ],
+      "where": {}
+    },
+    {
+      "id": "hour-of-the-wolf",
+      "ids": {
+        "tmdb_id": 18333,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Hour of the Wolf",
+      "year": 1968,
+      "by": "Ingmar Bergman",
+      "fmt": "Movie",
+      "rating": 7.4,
+      "vibe": "A painter on an island stops sleeping, and the neighbours may not be people.",
+      "moods": [
+        "mind_bending",
+        "horror"
+      ],
+      "m": {
+        "v": 4,
+        "s": 4,
+        "g": 3
+      },
+      "tw": [
+        "Mental illness",
+        "Child death",
+        "Nudity"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "snabba-cash",
+      "ids": {
+        "tmdb_id": 119565,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Snabba Cash",
+      "year": 2021,
+      "by": "Jens Lapidus & Oskar Söderlund & Jesper Ganslandt",
+      "fmt": "Series",
+      "rating": 7.0,
+      "vibe": "A start-up founder takes money from the wrong side of Stockholm.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 8,
+        "s": 4,
+        "g": 5
+      },
+      "tw": [
+        "Gun violence",
+        "Drug trade",
+        "Child endangerment"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster"
+      ],
+      "where": {}
+    },
+    {
+      "id": "dragon-tattoo-2009",
+      "ids": {
+        "tmdb_id": 15472,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Girl with the Dragon Tattoo",
+      "year": 2009,
+      "by": "Niels Arden Oplev",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "A disgraced journalist and a hacker who trusts nobody open a forty-year-old disappearance.",
+      "moods": [
+        "slow_crime",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 8,
+        "s": 8,
+        "g": 6
+      },
+      "tw": [
+        "Sexual violence",
+        "Murder",
+        "Torture"
+      ],
+      "rel": [
+        "the-girl-with-the-dragon-tattoo"
+      ],
+      "tags": [
+        "serial-killer",
+        "revenge",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "wolf-creek",
+      "ids": {
+        "tmdb_id": 9885,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Wolf Creek",
+      "year": 2005,
+      "by": "Greg McLean",
+      "fmt": "Movie",
+      "rating": 6.2,
+      "vibe": "Three backpackers break down in the outback, and a friendly local offers a tow.",
+      "moods": [
+        "horror",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 9,
+        "s": 3,
+        "g": 8
+      },
+      "tw": [
+        "Torture",
+        "Murder",
+        "Captivity"
+      ],
+      "rel": [],
+      "tags": [
+        "slasher",
+        "serial-killer",
+        "gore"
+      ],
+      "where": {}
+    },
+    {
+      "id": "snowtown",
+      "ids": {
+        "tmdb_id": 67748,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Snowtown",
+      "year": 2011,
+      "by": "Justin Kurzel",
+      "fmt": "Movie",
+      "rating": 6.3,
+      "vibe": "A lonely teenager finally gets a father figure. He has a list of people he thinks deserve it.",
+      "moods": [
+        "slow_crime",
+        "horror"
+      ],
+      "m": {
+        "v": 9,
+        "s": 5,
+        "g": 7
+      },
+      "tw": [
+        "Child sexual abuse",
+        "Torture",
+        "Serial murder",
+        "Animal cruelty"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "true-story"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-babadook",
+      "ids": {
+        "tmdb_id": 242224,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Babadook",
+      "year": 2014,
+      "by": "Jennifer Kent",
+      "fmt": "Movie",
+      "rating": 6.5,
+      "vibe": "A widow reads her son a pop-up book that won't stay shut.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 4,
+        "s": 2,
+        "g": 2
+      },
+      "tw": [
+        "Grief",
+        "Animal death",
+        "Child endangerment"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "lake-mungo",
+      "ids": {
+        "tmdb_id": 27374,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Lake Mungo",
+      "year": 2009,
+      "by": "Joel Anderson",
+      "fmt": "Movie",
+      "rating": 6.2,
+      "vibe": "A drowned girl keeps turning up in her family's photographs.",
+      "moods": [
+        "horror",
+        "mind_bending",
+        "darkest_twist"
+      ],
+      "m": {
+        "v": 1,
+        "s": 3,
+        "g": 2
+      },
+      "tw": [
+        "Grief",
+        "Death",
+        "Child sexual abuse"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural",
+        "twists",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "animal-kingdom",
+      "ids": {
+        "tmdb_id": 44629,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Animal Kingdom",
+      "year": 2010,
+      "by": "David Michôd",
+      "fmt": "Movie",
+      "rating": 6.8,
+      "vibe": "An orphaned teenager moves in with his uncles, who rob banks, and his grandmother, who is worse.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 7,
+        "s": 2,
+        "g": 4
+      },
+      "tw": [
+        "Murder",
+        "Drug use",
+        "Gun violence"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster",
+        "police"
+      ],
+      "where": {}
+    },
+    {
+      "id": "wake-in-fright",
+      "ids": {
+        "tmdb_id": 26405,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Wake in Fright",
+      "year": 1971,
+      "by": "Ted Kotcheff",
+      "fmt": "Movie",
+      "rating": 7.2,
+      "vibe": "A teacher loses everything in an outback town where nobody will let him stop drinking.",
+      "moods": [
+        "mind_bending",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 6,
+        "s": 4,
+        "g": 5
+      },
+      "tw": [
+        "Alcohol abuse",
+        "Animal cruelty",
+        "Sexual assault",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-medium",
+      "ids": {
+        "tmdb_id": 745881,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Medium",
+      "year": 2021,
+      "by": "Banjong Pisanthanakun",
+      "fmt": "Movie",
+      "rating": 7.0,
+      "vibe": "A film crew follows a village shaman whose niece has inherited something, and it isn't the goddess.",
+      "moods": [
+        "horror"
+      ],
+      "m": {
+        "v": 7,
+        "s": 5,
+        "g": 7
+      },
+      "tw": [
+        "Possession",
+        "Animal death",
+        "Child death",
+        "Incest"
+      ],
+      "rel": [],
+      "tags": [
+        "folk-horror",
+        "supernatural"
+      ],
+      "where": {}
+    },
+    {
+      "id": "alone-2007",
+      "ids": {
+        "tmdb_id": 37973,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Alone",
+      "year": 2007,
+      "by": "Banjong Pisanthanakun & Parkpoom Wongpoom",
+      "fmt": "Movie",
+      "rating": 7.1,
+      "vibe": "She survived the operation that separated her from her twin. Her twin would like a word.",
+      "moods": [
+        "horror",
+        "darkest_twist"
+      ],
+      "m": {
+        "v": 5,
+        "s": 2,
+        "g": 3
+      },
+      "tw": [
+        "Death",
+        "Grief"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "13-game-of-death",
+      "ids": {
+        "tmdb_id": 13436,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "13: Game of Death",
+      "year": 2006,
+      "by": "Chookiat Sakveerakul",
+      "fmt": "Movie",
+      "rating": 6.4,
+      "vibe": "A broke salesman gets a call: thirteen tasks, a fortune at the end. The first is to kill a fly.",
+      "moods": [
+        "horror",
+        "wicked_comedy",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 7,
+        "s": 2,
+        "g": 8
+      },
+      "tw": [
+        "Gore",
+        "Violence",
+        "Animal death"
+      ],
+      "rel": [],
+      "tags": [
+        "satire",
+        "gore"
+      ],
+      "where": {}
+    },
+    {
+      "id": "once-were-warriors",
+      "ids": {
+        "tmdb_id": 527,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Once Were Warriors",
+      "year": 1994,
+      "by": "Lee Tamahori",
+      "fmt": "Movie",
+      "rating": 7.4,
+      "vibe": "A mother tries to hold her family together in a house where the parties always end in blood.",
+      "moods": [
+        "dark_addictive",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 9,
+        "s": 7,
+        "g": 5
+      },
+      "tw": [
+        "Domestic violence",
+        "Rape",
+        "Suicide",
+        "Alcohol abuse"
+      ],
+      "rel": [],
+      "tags": [
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "heavenly-creatures",
+      "ids": {
+        "tmdb_id": 1024,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Heavenly Creatures",
+      "year": 1994,
+      "by": "Peter Jackson",
+      "fmt": "Movie",
+      "rating": 7.0,
+      "vibe": "Two schoolgirls build a fantasy kingdom, and decide one mother is standing in the way.",
+      "moods": [
+        "dark_romance",
+        "mind_bending",
+        "dark_fantasy"
+      ],
+      "m": {
+        "v": 6,
+        "s": 4,
+        "g": 5
+      },
+      "tw": [
+        "Murder",
+        "Obsession"
+      ],
+      "rel": [],
+      "tags": [
+        "true-story",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "what-we-do-in-the-shadows-film",
+      "ids": {
+        "tmdb_id": 246741,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "What We Do in the Shadows",
+      "year": 2014,
+      "by": "Taika Waititi & Jemaine Clement",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "Four vampires share a house in Wellington and argue about the washing-up.",
+      "moods": [
+        "wicked_comedy",
+        "horror"
+      ],
+      "m": {
+        "v": 4,
+        "s": 3,
+        "g": 5
+      },
+      "tw": [
+        "Comic gore",
+        "Blood"
+      ],
+      "rel": [],
+      "tags": [
+        "vampire",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "housebound",
+      "ids": {
+        "tmdb_id": 253306,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Housebound",
+      "year": 2014,
+      "by": "Gerard Johnstone",
+      "fmt": "Movie",
+      "rating": 6.6,
+      "vibe": "House arrest at her mother's place is bad enough before the house joins in.",
+      "moods": [
+        "wicked_comedy",
+        "horror"
+      ],
+      "m": {
+        "v": 5,
+        "s": 2,
+        "g": 5
+      },
+      "tw": [
+        "Comic gore",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "dark-comedy",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "bacurau",
+      "ids": {
+        "tmdb_id": 446159,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Bacurau",
+      "year": 2019,
+      "by": "Kleber Mendonça Filho & Juliano Dornelles",
+      "fmt": "Movie",
+      "rating": 7.6,
+      "vibe": "A village vanishes from the map, the phones die, and then the tourists with rifles arrive.",
+      "moods": [
+        "dark_thriller",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 8,
+        "s": 5,
+        "g": 8
+      },
+      "tw": [
+        "Gore",
+        "Gun violence",
+        "Child death",
+        "Nudity"
+      ],
+      "rel": [],
+      "tags": [
+        "revenge",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "good-manners",
+      "ids": {
+        "tmdb_id": 315205,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Good Manners",
+      "year": 2018,
+      "by": "Marco Dutra & Juliana Rojas",
+      "fmt": "Movie",
+      "rating": 6.5,
+      "vibe": "A nurse falls for the pregnant woman who hired her. The full moon is a problem.",
+      "moods": [
+        "dark_fantasy",
+        "dark_romance",
+        "horror"
+      ],
+      "m": {
+        "v": 5,
+        "s": 5,
+        "g": 6
+      },
+      "tw": [
+        "Gore",
+        "Child endangerment",
+        "Animal death"
+      ],
+      "rel": [],
+      "tags": [
+        "creature"
+      ],
+      "where": {}
+    },
+    {
+      "id": "city-of-god",
+      "ids": {
+        "tmdb_id": 598,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "City of God",
+      "year": 2002,
+      "by": "Fernando Meirelles",
+      "fmt": "Movie",
+      "rating": 8.4,
+      "vibe": "Two boys grow up in the same favela. One picks up a camera, the other a gun.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 9,
+        "s": 5,
+        "g": 6
+      },
+      "tw": [
+        "Child death",
+        "Gun violence",
+        "Sexual violence",
+        "Drug trade"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster",
+        "true-story"
+      ],
+      "where": {}
+    },
+    {
+      "id": "carandiru",
+      "ids": {
+        "tmdb_id": 8440,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Carandiru",
+      "year": 2003,
+      "by": "Héctor Babenco",
+      "fmt": "Movie",
+      "rating": 7.6,
+      "vibe": "A doctor gets to know the men of São Paulo's biggest prison before the day the police come in.",
+      "moods": [
+        "slow_crime"
+      ],
+      "m": {
+        "v": 8,
+        "s": 6,
+        "g": 6
+      },
+      "tw": [
+        "Massacres",
+        "Prison violence",
+        "Drug use"
+      ],
+      "rel": [],
+      "tags": [
+        "prison",
+        "true-story"
+      ],
+      "where": {}
+    },
+    {
+      "id": "goodnight-mommy",
+      "ids": {
+        "tmdb_id": 284303,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Goodnight Mommy",
+      "year": 2015,
+      "by": "Severin Fiala & Veronika Franz",
+      "fmt": "Movie",
+      "rating": 6.7,
+      "vibe": "Their mother comes home with her face in bandages, and the twins don't believe it's her.",
+      "moods": [
+        "horror",
+        "mind_bending",
+        "darkest_twist"
+      ],
+      "m": {
+        "v": 7,
+        "s": 3,
+        "g": 6
+      },
+      "tw": [
+        "Torture",
+        "Grief",
+        "Animal death",
+        "Child endangerment"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "angst-1983",
+      "ids": {
+        "tmdb_id": 18912,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Angst",
+      "year": 1983,
+      "by": "Gerald Kargl",
+      "fmt": "Movie",
+      "rating": 7.1,
+      "vibe": "A killer walks out of prison and the camera never leaves him.",
+      "moods": [
+        "horror",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 9,
+        "s": 6,
+        "g": 8
+      },
+      "tw": [
+        "Murder",
+        "Home invasion",
+        "Sexual violence",
+        "Animal harm"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "true-story",
+        "gore"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-devils-bath",
+      "ids": {
+        "tmdb_id": 931944,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Devil's Bath",
+      "year": 2024,
+      "by": "Severin Fiala & Veronika Franz",
+      "fmt": "Movie",
+      "rating": 6.6,
+      "vibe": "A young bride in 1750 finds the one sin that will let her out.",
+      "moods": [
+        "horror",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 6,
+        "s": 3,
+        "g": 7
+      },
+      "tw": [
+        "Suicide",
+        "Child murder",
+        "Depression",
+        "Animal death"
+      ],
+      "rel": [],
+      "tags": [
+        "folk-horror",
+        "true-story"
+      ],
+      "where": {}
+    },
+    {
+      "id": "revanche",
+      "ids": {
+        "tmdb_id": 15451,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Revanche",
+      "year": 2008,
+      "by": "Götz Spielmann",
+      "fmt": "Movie",
+      "rating": 7.2,
+      "vibe": "An ex-con plans an easy bank job to free the woman he loves. It goes wrong in one second.",
+      "moods": [
+        "slow_crime",
+        "dark_romance"
+      ],
+      "m": {
+        "v": 3,
+        "s": 7,
+        "g": 2
+      },
+      "tw": [
+        "Explicit sex",
+        "Grief",
+        "Gun violence"
+      ],
+      "rel": [],
+      "tags": [
+        "heist",
+        "revenge"
+      ],
+      "where": {}
+    },
+    {
+      "id": "dream-home",
+      "ids": {
+        "tmdb_id": 49706,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Dream Home",
+      "year": 2010,
+      "by": "Edmond Pang Ho-cheung",
+      "fmt": "Movie",
+      "rating": 6.4,
+      "vibe": "She has saved for the flat for years. When the price goes up, so does the body count.",
+      "moods": [
+        "horror",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 9,
+        "s": 7,
+        "g": 10
+      },
+      "tw": [
+        "Extreme gore",
+        "Murder",
+        "Sexual content",
+        "Death of a parent"
+      ],
+      "rel": [],
+      "tags": [
+        "slasher",
+        "gore",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "dumplings",
+      "ids": {
+        "tmdb_id": 9060,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Dumplings",
+      "year": 2004,
+      "by": "Fruit Chan",
+      "fmt": "Movie",
+      "rating": 6.8,
+      "vibe": "A fading actress pays for dumplings that make her young. Don't ask what's in them. She does.",
+      "moods": [
+        "horror",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 4,
+        "s": 6,
+        "g": 7
+      },
+      "tw": [
+        "Cannibalism",
+        "Abortion",
+        "Incest",
+        "Body horror"
+      ],
+      "rel": [],
+      "tags": [
+        "cannibalism",
+        "body-horror"
+      ],
+      "where": {}
+    },
+    {
+      "id": "election-2005",
+      "ids": {
+        "tmdb_id": 18747,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Election",
+      "year": 2005,
+      "by": "Johnnie To",
+      "fmt": "Movie",
+      "rating": 7.2,
+      "vibe": "The triads vote for a new boss every two years. The loser doesn't concede.",
+      "moods": [
+        "slow_crime"
+      ],
+      "m": {
+        "v": 7,
+        "s": 1,
+        "g": 4
+      },
+      "tw": [
+        "Gang violence",
+        "Murder",
+        "Torture"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster"
+      ],
+      "where": {}
+    },
+    {
+      "id": "limbo-2021",
+      "ids": {
+        "tmdb_id": 591222,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Limbo",
+      "year": 2021,
+      "by": "Soi Cheang",
+      "fmt": "Movie",
+      "rating": 7.2,
+      "vibe": "Two detectives hunt a killer of women through a Hong Kong made of rubbish and rain.",
+      "moods": [
+        "slow_crime",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 9,
+        "s": 4,
+        "g": 7
+      },
+      "tw": [
+        "Violence against women",
+        "Sexual violence",
+        "Dismemberment",
+        "Drug use"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "police"
+      ],
+      "where": {}
+    },
+    {
+      "id": "incantation",
+      "ids": {
+        "tmdb_id": 864370,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Incantation",
+      "year": 2022,
+      "by": "Kevin Ko",
+      "fmt": "Movie",
+      "rating": 6.9,
+      "vibe": "She broke a taboo six years ago, and now she needs you to help lift it. Don't memorise the symbol.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 4,
+        "s": 1,
+        "g": 6
+      },
+      "tw": [
+        "Child endangerment",
+        "Body horror",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "folk-horror",
+        "supernatural",
+        "cosmic"
+      ],
+      "where": {}
+    },
+    {
+      "id": "detention-2019",
+      "ids": {
+        "tmdb_id": 614017,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Detention",
+      "year": 2019,
+      "by": "John Hsu",
+      "fmt": "Movie",
+      "rating": 6.8,
+      "vibe": "Two students wake in an empty school during Taiwan's White Terror, when a banned book could kill you.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 6,
+        "s": 2,
+        "g": 4
+      },
+      "tw": [
+        "Torture",
+        "Suicide",
+        "Death"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-sadness",
+      "ids": {
+        "tmdb_id": 776797,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Sadness",
+      "year": 2021,
+      "by": "Rob Jabbaz",
+      "fmt": "Movie",
+      "rating": 6.8,
+      "vibe": "A virus removes every brake people have. One of the most extreme films here, and it means it.",
+      "moods": [
+        "horror"
+      ],
+      "m": {
+        "v": 10,
+        "s": 9,
+        "g": 10
+      },
+      "tw": [
+        "Extreme gore",
+        "Sexual violence",
+        "Torture",
+        "Graphic violence"
+      ],
+      "rel": [],
+      "tags": [
+        "zombie",
+        "gore",
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "copycat-killer",
+      "ids": {
+        "tmdb_id": 158876,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Copycat Killer",
+      "year": 2023,
+      "by": "Chang Jung-chi & Henri Chang",
+      "fmt": "Series",
+      "rating": 7.8,
+      "vibe": "A prosecutor hunts a murderer who wants the whole country watching.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 7,
+        "s": 4,
+        "g": 5
+      },
+      "tw": [
+        "Serial murder",
+        "Suicide",
+        "Sexual violence"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "police"
+      ],
+      "where": {}
+    },
+    {
+      "id": "a-sun",
+      "ids": {
+        "tmdb_id": 622951,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "A Sun",
+      "year": 2019,
+      "by": "Chung Mong-hong",
+      "fmt": "Movie",
+      "rating": 7.7,
+      "vibe": "One son goes to prison, the other is perfect. The family finds out too late which one needed help.",
+      "moods": [
+        "dark_addictive",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 6,
+        "s": 2,
+        "g": 5
+      },
+      "tw": [
+        "Suicide",
+        "Gang violence",
+        "Grief"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "black-coal-thin-ice",
+      "ids": {
+        "tmdb_id": 255756,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Black Coal, Thin Ice",
+      "year": 2014,
+      "by": "Diao Yinan",
+      "fmt": "Movie",
+      "rating": 6.5,
+      "vibe": "Body parts turn up in coal trucks across a frozen province, and they all lead to one quiet woman.",
+      "moods": [
+        "slow_crime",
+        "dark_romance"
+      ],
+      "m": {
+        "v": 5,
+        "s": 5,
+        "g": 5
+      },
+      "tw": [
+        "Dismemberment",
+        "Murder",
+        "Sexual assault"
+      ],
+      "rel": [],
+      "tags": [
+        "police",
+        "serial-killer"
+      ],
+      "where": {}
+    },
+    {
+      "id": "blind-shaft",
+      "ids": {
+        "tmdb_id": 11492,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Blind Shaft",
+      "year": 2003,
+      "by": "Li Yang",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "Two miners have a trade: befriend a stranger, call him family, kill him underground, collect the money.",
+      "moods": [
+        "slow_crime",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 6,
+        "s": 5,
+        "g": 2
+      },
+      "tw": [
+        "Murder",
+        "Sexual content"
+      ],
+      "rel": [],
+      "tags": [
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "a-touch-of-sin",
+      "ids": {
+        "tmdb_id": 187022,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "A Touch of Sin",
+      "year": 2013,
+      "by": "Jia Zhangke",
+      "fmt": "Movie",
+      "rating": 7.2,
+      "vibe": "Four ordinary people, four corners of China, four moments when it becomes too much.",
+      "moods": [
+        "slow_crime",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 8,
+        "s": 5,
+        "g": 6
+      },
+      "tw": [
+        "Gun violence",
+        "Suicide",
+        "Animal cruelty",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "true-story",
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-long-night",
+      "ids": {
+        "tmdb_id": 105053,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "The Long Night",
+      "year": 2020,
+      "by": "Chen Yifu",
+      "fmt": "Series",
+      "rating": 8.5,
+      "vibe": "A lawyer is caught with a body in a suitcase. He wants to be.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive",
+        "darkest_twist"
+      ],
+      "m": {
+        "v": 5,
+        "s": 1,
+        "g": 3
+      },
+      "tw": [
+        "Child sexual abuse",
+        "Suicide",
+        "Torture"
+      ],
+      "rel": [],
+      "tags": [
+        "police",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "leviathan-2014",
+      "ids": {
+        "tmdb_id": 265180,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Leviathan",
+      "year": 2014,
+      "by": "Andrei Zvyagintsev",
+      "fmt": "Movie",
+      "rating": 7.4,
+      "vibe": "A mechanic fights the mayor for his house. The mayor has the court, the church and the vodka.",
+      "moods": [
+        "slow_crime"
+      ],
+      "m": {
+        "v": 3,
+        "s": 4,
+        "g": 1
+      },
+      "tw": [
+        "Alcohol abuse",
+        "Infidelity",
+        "Death"
+      ],
+      "rel": [],
+      "tags": [
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "cargo-200",
+      "ids": {
+        "tmdb_id": 34869,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Cargo 200",
+      "year": 2007,
+      "by": "Aleksei Balabanov",
+      "fmt": "Movie",
+      "rating": 6.8,
+      "vibe": "Soviet Union, 1984. A girl accepts a lift home, and the worst person in the district is in uniform.",
+      "moods": [
+        "horror",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 8,
+        "s": 8,
+        "g": 6
+      },
+      "tw": [
+        "Sexual violence",
+        "Captivity",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "police",
+        "satire",
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "brother-1997",
+      "ids": {
+        "tmdb_id": 20992,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Brother",
+      "year": 1997,
+      "by": "Aleksei Balabanov",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "A polite young veteran visits his brother in St Petersburg and turns out to be very good at killing.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 7,
+        "s": 3,
+        "g": 3
+      },
+      "tw": [
+        "Gun violence",
+        "Domestic violence",
+        "Racism"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster"
+      ],
+      "where": {}
+    },
+    {
+      "id": "to-the-lake",
+      "ids": {
+        "tmdb_id": 95202,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "To the Lake",
+      "year": 2019,
+      "by": "Yana Vagner",
+      "fmt": "Series",
+      "rating": 7.3,
+      "vibe": "A plague empties Moscow, and two families who hate each other share the only way out.",
+      "moods": [
+        "dark_addictive",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 7,
+        "s": 5,
+        "g": 5
+      },
+      "tw": [
+        "Mass death",
+        "Sexual violence",
+        "Gun violence"
+      ],
+      "rel": [],
+      "tags": [
+        "survival",
+        "dystopia"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-fool-2014",
+      "ids": {
+        "tmdb_id": 285700,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Fool",
+      "year": 2014,
+      "by": "Yury Bykov",
+      "fmt": "Movie",
+      "rating": 7.8,
+      "vibe": "A plumber has one night to convince a corrupt town that a tower block is about to fall.",
+      "moods": [
+        "slow_crime",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 4,
+        "s": 1,
+        "g": 1
+      },
+      "tw": [
+        "Domestic violence",
+        "Alcohol abuse",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-night-comes-for-us",
+      "ids": {
+        "tmdb_id": 449992,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Night Comes For Us",
+      "year": 2018,
+      "by": "Timo Tjahjanto",
+      "fmt": "Movie",
+      "rating": 7.0,
+      "vibe": "A triad enforcer spares one child, and every blade in Jakarta comes looking.",
+      "moods": [
+        "dark_thriller",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 10,
+        "s": 2,
+        "g": 10
+      },
+      "tw": [
+        "Extreme violence",
+        "Extreme gore",
+        "Child endangerment"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster",
+        "gore",
+        "revenge"
+      ],
+      "where": {}
+    },
+    {
+      "id": "satans-slaves",
+      "ids": {
+        "tmdb_id": 467012,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Satan's Slaves",
+      "year": 2017,
+      "by": "Joko Anwar",
+      "fmt": "Movie",
+      "rating": 6.7,
+      "vibe": "Their mother finally dies after a long illness. She still rings the bell for help.",
+      "moods": [
+        "horror"
+      ],
+      "m": {
+        "v": 4,
+        "s": 1,
+        "g": 4
+      },
+      "tw": [
+        "Death of a parent",
+        "Grief",
+        "Child endangerment"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural"
+      ],
+      "where": {}
+    },
+    {
+      "id": "impetigore",
+      "ids": {
+        "tmdb_id": 572468,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Impetigore",
+      "year": 2019,
+      "by": "Joko Anwar",
+      "fmt": "Movie",
+      "rating": 6.7,
+      "vibe": "She goes back to her parents' village for an inheritance, and the village has been waiting.",
+      "moods": [
+        "horror"
+      ],
+      "m": {
+        "v": 6,
+        "s": 1,
+        "g": 8
+      },
+      "tw": [
+        "Gore",
+        "Child death",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "folk-horror",
+        "supernatural",
+        "gore"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-raid",
+      "ids": {
+        "tmdb_id": 94329,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Raid",
+      "year": 2012,
+      "by": "Gareth Evans",
+      "fmt": "Movie",
+      "rating": 7.4,
+      "vibe": "Twenty police, thirty floors, one crime lord, and no way back down.",
+      "moods": [
+        "dark_addictive",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 10,
+        "s": 1,
+        "g": 8
+      },
+      "tw": [
+        "Extreme violence",
+        "Gun violence",
+        "Gore"
+      ],
+      "rel": [
+        "the-raid-2"
+      ],
+      "tags": [
+        "police",
+        "gangster"
+      ],
+      "where": {}
+    },
+    {
+      "id": "borgman",
+      "ids": {
+        "tmdb_id": 186929,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Borgman",
+      "year": 2013,
+      "by": "Alex van Warmerdam",
+      "fmt": "Movie",
+      "rating": 6.5,
+      "vibe": "A drifter asks a rich couple if he can have a bath. He has plans for the garden.",
+      "moods": [
+        "mind_bending",
+        "wicked_comedy",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 6,
+        "s": 4,
+        "g": 3
+      },
+      "tw": [
+        "Murder",
+        "Home invasion",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "satire",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "black-book-2006",
+      "ids": {
+        "tmdb_id": 9075,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Black Book",
+      "year": 2006,
+      "by": "Paul Verhoeven",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "A Jewish singer dyes her hair and goes to work for the Gestapo.",
+      "moods": [
+        "dark_thriller",
+        "dark_romance"
+      ],
+      "m": {
+        "v": 7,
+        "s": 7,
+        "g": 4
+      },
+      "tw": [
+        "War violence",
+        "Nudity",
+        "Torture",
+        "Betrayal"
+      ],
+      "rel": [],
+      "tags": [
+        "war",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-fourth-man",
+      "ids": {
+        "tmdb_id": 29140,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The 4th Man",
+      "year": 1983,
+      "by": "Paul Verhoeven",
+      "fmt": "Movie",
+      "rating": 6.7,
+      "vibe": "A writer falls in with a rich widow. He keeps dreaming about her first three husbands.",
+      "moods": [
+        "dark_romance",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 5,
+        "s": 8,
+        "g": 5
+      },
+      "tw": [
+        "Explicit sex",
+        "Gore",
+        "Alcohol abuse"
+      ],
+      "rel": [],
+      "tags": [
+        "bold",
+        "psychological",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "headhunters",
+      "ids": {
+        "tmdb_id": 70670,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Headhunters",
+      "year": 2011,
+      "by": "Morten Tyldum",
+      "fmt": "Movie",
+      "rating": 7.2,
+      "vibe": "A short man with expensive taste steals paintings, until he robs a former soldier.",
+      "moods": [
+        "dark_thriller",
+        "wicked_comedy",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 7,
+        "s": 5,
+        "g": 7
+      },
+      "tw": [
+        "Animal death",
+        "Gore",
+        "Murder",
+        "Infidelity"
+      ],
+      "rel": [],
+      "tags": [
+        "heist",
+        "twists",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "thelma",
+      "ids": {
+        "tmdb_id": 401898,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Thelma",
+      "year": 2017,
+      "by": "Joachim Trier",
+      "fmt": "Movie",
+      "rating": 6.8,
+      "vibe": "A sheltered student falls in love, and things she wants start happening.",
+      "moods": [
+        "dark_romance",
+        "mind_bending",
+        "dark_fantasy"
+      ],
+      "m": {
+        "v": 3,
+        "s": 5,
+        "g": 2
+      },
+      "tw": [
+        "Child death",
+        "Suicide",
+        "Sexual content"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural",
+        "coming-of-age"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-innocents-2021",
+      "ids": {
+        "tmdb_id": 660942,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Innocents",
+      "year": 2021,
+      "by": "Eskil Vogt",
+      "fmt": "Movie",
+      "rating": 6.9,
+      "vibe": "Bored children on a summer estate discover powers, and nobody has taught them to stop.",
+      "moods": [
+        "horror",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 6,
+        "s": 1,
+        "g": 5
+      },
+      "tw": [
+        "Animal cruelty",
+        "Child death",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "troll-hunter",
+      "ids": {
+        "tmdb_id": 46146,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Troll Hunter",
+      "year": 2010,
+      "by": "André Øvredal",
+      "fmt": "Movie",
+      "rating": 6.7,
+      "vibe": "Students chase a bear poacher and film what he's really being paid to shoot.",
+      "moods": [
+        "dark_fantasy",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 4,
+        "s": 1,
+        "g": 3
+      },
+      "tw": [
+        "Animal harm",
+        "Death"
+      ],
+      "rel": [],
+      "tags": [
+        "creature",
+        "folk-horror"
+      ],
+      "where": {}
+    },
+    {
+      "id": "dead-snow",
+      "ids": {
+        "tmdb_id": 14451,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Dead Snow",
+      "year": 2009,
+      "by": "Tommy Wirkola",
+      "fmt": "Movie",
+      "rating": 6.0,
+      "vibe": "Medical students, a ski cabin, and a battalion of Nazi zombies who want their gold back.",
+      "moods": [
+        "horror",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 7,
+        "s": 5,
+        "g": 9
+      },
+      "tw": [
+        "Zombie gore",
+        "Dismemberment",
+        "Sexual content"
+      ],
+      "rel": [],
+      "tags": [
+        "zombie",
+        "gore",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-mire",
+      "ids": {
+        "tmdb_id": 81686,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "The Mire",
+      "year": 2018,
+      "by": "Jan Holoubek",
+      "fmt": "Series",
+      "rating": 6.8,
+      "vibe": "Two reporters in 1980s Poland doubt the confession everyone else is happy with.",
+      "moods": [
+        "slow_crime"
+      ],
+      "m": {
+        "v": 5,
+        "s": 5,
+        "g": 4
+      },
+      "tw": [
+        "Murder",
+        "Suicide",
+        "Sexual content"
+      ],
+      "rel": [],
+      "tags": [
+        "twists",
+        "police"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-lure",
+      "ids": {
+        "tmdb_id": 375742,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Lure",
+      "year": 2015,
+      "by": "Agnieszka Smoczyńska",
+      "fmt": "Movie",
+      "rating": 6.1,
+      "vibe": "Two mermaids join a Warsaw strip-club band. One falls in love, one gets hungry.",
+      "moods": [
+        "dark_fantasy",
+        "dark_romance",
+        "horror"
+      ],
+      "m": {
+        "v": 5,
+        "s": 8,
+        "g": 6
+      },
+      "tw": [
+        "Nudity",
+        "Gore",
+        "Body horror"
+      ],
+      "rel": [],
+      "tags": [
+        "creature",
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "corpus-christi",
+      "ids": {
+        "tmdb_id": 471707,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Corpus Christi",
+      "year": 2019,
+      "by": "Jan Komasa",
+      "fmt": "Movie",
+      "rating": 7.6,
+      "vibe": "A young man fresh from detention is mistaken for a priest, and turns out to be good at it.",
+      "moods": [
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 6,
+        "s": 5,
+        "g": 3
+      },
+      "tw": [
+        "Grief",
+        "Violence",
+        "Drug use"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "a-short-film-about-killing",
+      "ids": {
+        "tmdb_id": 10754,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "A Short Film About Killing",
+      "year": 1988,
+      "by": "Krzysztof Kieślowski",
+      "fmt": "Movie",
+      "rating": 7.6,
+      "vibe": "A young man kills a taxi driver for no reason. Then the state kills him, with plenty.",
+      "moods": [
+        "slow_crime"
+      ],
+      "m": {
+        "v": 8,
+        "s": 1,
+        "g": 4
+      },
+      "tw": [
+        "Murder",
+        "Death"
+      ],
+      "rel": [],
+      "tags": [
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "clergy-2018",
+      "ids": {
+        "tmdb_id": 547491,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Clergy",
+      "year": 2018,
+      "by": "Wojciech Smarzowski",
+      "fmt": "Movie",
+      "rating": 6.5,
+      "vibe": "Three priests share a terrible night, and more secrets than the parish could survive.",
+      "moods": [
+        "wicked_comedy",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 5,
+        "s": 5,
+        "g": 2
+      },
+      "tw": [
+        "Child sexual abuse",
+        "Alcoholism",
+        "Violence"
+      ],
+      "rel": [],
+      "tags": [
+        "satire"
+      ],
+      "where": {}
+    },
+    {
+      "id": "bullhead",
+      "ids": {
+        "tmdb_id": 63310,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Bullhead",
+      "year": 2011,
+      "by": "Michaël R. Roskam",
+      "fmt": "Movie",
+      "rating": 7.1,
+      "vibe": "A cattle farmer pumped full of hormones deals with the beef mafia, and with what was done to him as a boy.",
+      "moods": [
+        "slow_crime",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 8,
+        "s": 5,
+        "g": 5
+      },
+      "tw": [
+        "Child abuse",
+        "Mutilation",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-ardennes",
+      "ids": {
+        "tmdb_id": 351037,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Ardennes",
+      "year": 2015,
+      "by": "Robin Pront",
+      "fmt": "Movie",
+      "rating": 6.6,
+      "vibe": "A man gets out of prison and wants his life back. His brother is already living it.",
+      "moods": [
+        "slow_crime",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 7,
+        "s": 2,
+        "g": 6
+      },
+      "tw": [
+        "Murder",
+        "Dismemberment",
+        "Drug addiction"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster",
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "loft-2008",
+      "ids": {
+        "tmdb_id": 17845,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Loft",
+      "year": 2008,
+      "by": "Erik Van Looy",
+      "fmt": "Movie",
+      "rating": 6.9,
+      "vibe": "Five married men share a secret flat. One morning there's a woman's body in the bed.",
+      "moods": [
+        "dark_thriller",
+        "darkest_twist"
+      ],
+      "m": {
+        "v": 5,
+        "s": 6,
+        "g": 4
+      },
+      "tw": [
+        "Infidelity",
+        "Murder",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "undercover-2019",
+      "ids": {
+        "tmdb_id": 86942,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Undercover",
+      "year": 2019,
+      "by": "Piet Matthys & Bart Uytdenhouwen & Nico Moolenaar",
+      "fmt": "Series",
+      "rating": 7.5,
+      "vibe": "Two agents move onto a campsite next to the king of ecstasy, and begin to like him.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 6,
+        "s": 4,
+        "g": 3
+      },
+      "tw": [
+        "Drug trade",
+        "Murder"
+      ],
+      "rel": [],
+      "tags": [
+        "police",
+        "gangster"
+      ],
+      "where": {}
+    },
+    {
+      "id": "calvary",
+      "ids": {
+        "tmdb_id": 157832,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Calvary",
+      "year": 2014,
+      "by": "John Michael McDonagh",
+      "fmt": "Movie",
+      "rating": 7.1,
+      "vibe": "In confession, a man tells a good priest he'll kill him on Sunday week.",
+      "moods": [
+        "slow_crime",
+        "wicked_comedy"
+      ],
+      "m": {
+        "v": 4,
+        "s": 2,
+        "g": 3
+      },
+      "tw": [
+        "Child sexual abuse",
+        "Suicide",
+        "Animal death"
+      ],
+      "rel": [],
+      "tags": [
+        "dark-comedy"
+      ],
+      "where": {}
+    },
+    {
+      "id": "love-hate",
+      "ids": {
+        "tmdb_id": 33273,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Love/Hate",
+      "year": 2010,
+      "by": "Stuart Carolan",
+      "fmt": "Series",
+      "rating": 7.5,
+      "vibe": "Dublin's drug trade, run by men who were boys a minute ago.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 8,
+        "s": 6,
+        "g": 5
+      },
+      "tw": [
+        "Gun violence",
+        "Drug trade",
+        "Animal cruelty",
+        "Sexual violence"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster"
+      ],
+      "where": {}
+    },
+    {
+      "id": "oddity",
+      "ids": {
+        "tmdb_id": 1216191,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Oddity",
+      "year": 2024,
+      "by": "Damian McCarthy",
+      "fmt": "Movie",
+      "rating": 6.7,
+      "vibe": "A blind medium brings her dead sister's husband a present: a life-size wooden man.",
+      "moods": [
+        "horror",
+        "darkest_twist"
+      ],
+      "m": {
+        "v": 5,
+        "s": 1,
+        "g": 5
+      },
+      "tw": [
+        "Murder",
+        "Grief"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural",
+        "twists"
+      ],
+      "where": {}
+    },
+    {
+      "id": "a-dark-song",
+      "ids": {
+        "tmdb_id": 409297,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "A Dark Song",
+      "year": 2016,
+      "by": "Liam Gavin",
+      "fmt": "Movie",
+      "rating": 6.3,
+      "vibe": "A grieving mother and a rude occultist lock themselves in a house for months to finish one ritual.",
+      "moods": [
+        "horror",
+        "mind_bending"
+      ],
+      "m": {
+        "v": 3,
+        "s": 4,
+        "g": 4
+      },
+      "tw": [
+        "Grief",
+        "Child death",
+        "Non-consent",
+        "Self-harm"
+      ],
+      "rel": [],
+      "tags": [
+        "supernatural",
+        "psychological"
+      ],
+      "where": {}
+    },
+    {
+      "id": "kin-2021",
+      "ids": {
+        "tmdb_id": 112693,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Kin",
+      "year": 2021,
+      "by": "Peter McKenna & Ciarán Donnelly",
+      "fmt": "Series",
+      "rating": 7.6,
+      "vibe": "A small Dublin crime family goes to war with a big one after losing a son.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 6,
+        "s": 3,
+        "g": 3
+      },
+      "tw": [
+        "Child death",
+        "Grief",
+        "Gun violence",
+        "Drug trade"
+      ],
+      "rel": [],
+      "tags": [
+        "gangster",
+        "revenge"
+      ],
+      "where": {}
+    },
+    {
+      "id": "once-upon-a-time-in-anatolia",
+      "ids": {
+        "tmdb_id": 74879,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Once Upon a Time in Anatolia",
+      "year": 2011,
+      "by": "Nuri Bilge Ceylan",
+      "fmt": "Movie",
+      "rating": 7.5,
+      "vibe": "A convoy drives through the night so a killer can remember where he buried the body.",
+      "moods": [
+        "slow_crime"
+      ],
+      "m": {
+        "v": 2,
+        "s": 1,
+        "g": 4
+      },
+      "tw": [
+        "Murder",
+        "Death"
+      ],
+      "rel": [],
+      "tags": [
+        "police"
+      ],
+      "where": {}
+    },
+    {
+      "id": "persona-2018",
+      "ids": {
+        "tmdb_id": 77994,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Persona",
+      "year": 2018,
+      "by": "Hakan Günday",
+      "fmt": "Series",
+      "rating": 8.1,
+      "vibe": "A retired court clerk with Alzheimer's decides to kill the guilty before he forgets them.",
+      "moods": [
+        "slow_crime",
+        "dark_addictive"
+      ],
+      "m": {
+        "v": 7,
+        "s": 2,
+        "g": 4
+      },
+      "tw": [
+        "Serial murder",
+        "Child sexual abuse",
+        "Suicide"
+      ],
+      "rel": [],
+      "tags": [
+        "serial-killer",
+        "revenge"
+      ],
+      "where": {}
+    },
+    {
+      "id": "ezel",
+      "ids": {
+        "tmdb_id": 32519,
+        "tmdb_type": "tv"
+      },
+      "w": "tv",
+      "title": "Ezel",
+      "year": 2009,
+      "by": "Pınar Bulut & Kerem Deren",
+      "fmt": "Series",
+      "rating": 8.3,
+      "vibe": "His friends framed him and his girl married one of them. He comes back with a new face.",
+      "moods": [
+        "dark_addictive",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 6,
+        "s": 3,
+        "g": 2
+      },
+      "tw": [
+        "Betrayal",
+        "Murder",
+        "Gun violence"
+      ],
+      "rel": [],
+      "tags": [
+        "revenge",
+        "gangster"
+      ],
+      "where": {}
+    },
+    {
+      "id": "oloture",
+      "ids": {
+        "tmdb_id": 642803,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "Òlòtūré",
+      "year": 2019,
+      "by": "Kenneth Gyang",
+      "fmt": "Movie",
+      "rating": 6.3,
+      "vibe": "A reporter goes undercover among Lagos sex workers, and gets in too deep to get out.",
+      "moods": [
+        "slow_crime",
+        "dark_thriller"
+      ],
+      "m": {
+        "v": 7,
+        "s": 6,
+        "g": 3
+      },
+      "tw": [
+        "Rape",
+        "Violence against women",
+        "Human trafficking"
+      ],
+      "rel": [],
+      "tags": [
+        "bold"
+      ],
+      "where": {}
+    },
+    {
+      "id": "the-black-book-2023",
+      "ids": {
+        "tmdb_id": 1172009,
+        "tmdb_type": "movie"
+      },
+      "w": "tv",
+      "title": "The Black Book",
+      "year": 2023,
+      "by": "Editi Effiong",
+      "fmt": "Movie",
+      "rating": 6.7,
+      "vibe": "Corrupt police frame a deacon's son. Nobody checked what the deacon used to do.",
+      "moods": [
+        "dark_thriller",
+        "slow_crime"
+      ],
+      "m": {
+        "v": 8,
+        "s": 1,
+        "g": 5
+      },
+      "tw": [
+        "Gun violence",
+        "Murder",
+        "Grief"
+      ],
+      "rel": [],
+      "tags": [
+        "revenge",
+        "police"
       ],
       "where": {}
     }

@@ -128,6 +128,22 @@ void main() {
       expect(i.findings.any((f) => f.title.contains('torture')), isTrue);
     });
 
+    test('a drawn finding shows the same numbers as its words', () {
+      final i = _insights({
+        for (var n = 0; n < 4; n++) _work('l$n', gore: 2): Reaction.loved,
+        for (var n = 0; n < 4; n++) _work('n$n', gore: 9): Reaction.nope,
+      });
+      final gore = i.findings.firstWhere((f) => f.title.startsWith('Gore'));
+      expect([for (final m in gore.meters) m.shown], ['2.0', '9.0']);
+      expect([for (final m in gore.meters) m.share], [0.2, 0.9]);
+      expect([for (final m in gore.meters) m.passed], [false, true]);
+      for (final f in i.findings) {
+        for (final m in f.meters) {
+          expect(f.evidence, contains(m.shown));
+        }
+      }
+    });
+
     test('only passes: no crash, and no love is claimed', () {
       final i = _insights({
         for (var n = 0; n < 4; n++) _work('n$n'): Reaction.nope,

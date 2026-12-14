@@ -6,7 +6,10 @@ import '../../core/models.dart';
 import '../../core/taste.dart';
 import '../../core/theme.dart';
 import '../../widgets/bits.dart';
+import '../../widgets/poster.dart';
+import '../detail/detail_screen.dart';
 import '../search/search_screen.dart' show WorkRow;
+import '../tonight/check_in.dart' show moodFeel;
 import 'gem_deck.dart';
 
 const _countryNames = {
@@ -59,17 +62,7 @@ class TasteDnaScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Your dark DNA')),
       body: i.judged < TasteInsights.minReactions
-          ? EmptyNote(
-              icon: Icons.fingerprint_rounded,
-              title: 'Still getting to know you',
-              body:
-                  'Mark a few titles Loved or Not for me and your insights appear here. '
-                  '${i.judged} of ${TasteInsights.minReactions} so far. It stays on this phone.',
-              action: FilledButton(
-                onPressed: () => GemDeckScreen.open(context),
-                child: const Text('Swipe the gem deck'),
-              ),
-            )
+          ? _Starting(i.judged)
           : _Insights(i, next: _next(s, visible)),
     );
   }
@@ -86,118 +79,179 @@ class TasteDnaScreen extends StatelessWidget {
       .toList();
 }
 
-class _Insights extends StatelessWidget {
+/// Before there is enough to go on: how far along you are, and what counts.
+class _Starting extends StatelessWidget {
+  const _Starting(this.judged);
+  final int judged;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    const needed = TasteInsights.minReactions;
+    final left = needed - judged;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+      children: [
+        Row(
+          children: [
+            for (var i = 0; i < needed; i++)
+              Expanded(
+                child: Container(
+                  height: 6,
+                  margin: EdgeInsets.only(right: i == needed - 1 ? 0 : 6),
+                  decoration: BoxDecoration(
+                    color: i < judged ? _lovedColor : Palette.line,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        Text(
+          left == 1
+              ? 'One more reaction and we can read you.'
+              : '$left reactions and we can read you.',
+          style: t.headlineMedium,
+        ),
+        const SizedBox(height: 12),
+        Text(
+          'Open any title and tap “Loved it” or “Not for me”. '
+          'Saving to My List doesn’t count: it only means you want to get to it.',
+          style: t.bodyLarge?.copyWith(color: Palette.muted),
+        ),
+        const SizedBox(height: 24),
+        for (final (icon, text) in const [
+          (Icons.favorite_rounded, 'The moods and stories you fall for'),
+          (Icons.local_fire_department_rounded, 'How intense you like it'),
+          (Icons.auto_awesome_rounded, 'What to watch or read next, and why'),
+        ])
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: Row(
+              children: [
+                Icon(icon, color: Palette.blood, size: 20),
+                const SizedBox(width: 12),
+                Expanded(child: Text(text)),
+              ],
+            ),
+          ),
+        const SizedBox(height: 12),
+        FilledButton(
+          onPressed: () => GemDeckScreen.open(context),
+          child: const Text('Find titles in the gem deck'),
+        ),
+        const SizedBox(height: 14),
+        const Text(
+          'It all stays on this phone.',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Palette.faint, fontSize: 12.5),
+        ),
+      ],
+    );
+  }
+}
+
+class _Insights extends StatefulWidget {
   const _Insights(this.i, {required this.next});
   final TasteInsights i;
   final List<Work> next;
 
   @override
+  State<_Insights> createState() => _InsightsState();
+}
+
+class _InsightsState extends State<_Insights> {
+  static const _firstFindings = 3;
+  bool _allFindings = false;
+
+  @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    final t = Theme.of(context).textTheme;
-    List<Leaning<K>> judged<K>(List<Leaning<K>> ls, [int min = 1]) =>
-        ls.where((l) => l.judged >= min).toList();
-    final likedTags = i.tags.where((l) => l.isLike).take(6).toList();
-    final offTags = i.tags.reversed.where((l) => l.isDislike).take(4).toList();
-    final countries = judged(i.countries, 2).take(6).toList();
-    final decades = judged(i.decades);
+    final i = widget.i;
+    final hidden = i.findings.length - _firstFindings;
 
     return ListView(
       padding: const EdgeInsets.only(bottom: 40),
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(i.headline, style: t.headlineSmall),
-              const SizedBox(height: 8),
-              Text(
-                '${i.confidence} Only on this phone.',
-                style: t.bodyMedium?.copyWith(color: Palette.muted),
-              ),
-              const SizedBox(height: 18),
-              Row(
-                children: [
-                  _Stat('Loved', '${i.lovedCount}'),
-                  _Stat('Passed on', '${i.skippedCount}'),
-                  _Stat('Only seen', '${i.seenCount}'),
-                  _Stat('Love rate', '${i.lovePercent}%'),
-                ],
-              ),
-            ],
-          ),
-        ),
+        _Portrait(i),
         if (i.findings.isNotEmpty) ...[
-          const SectionLabel('What stands out'),
-          for (final f in i.findings) _FindingCard(f),
-        ],
-        const SectionLabel('Your moods'),
-        const _Legend(),
-        _Bars(judged(i.moods), icon: (m) => m.emoji),
-        if (likedTags.isNotEmpty) ...[
-          const SectionLabel('Story elements you love'),
-          _Bars(likedTags),
-        ],
-        if (offTags.isNotEmpty) ...[
-          const SectionLabel('Story elements you pass on'),
-          _Bars(offTags),
-        ],
-        const SectionLabel('How intense you like it'),
-        for (final b in i.bars) _Intensity(b),
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            'Averages on our editorial 1–10 guide.',
-            style: TextStyle(color: Palette.faint, fontSize: 12),
-          ),
-        ),
-        const SectionLabel('Watch or read'),
-        _Bars(judged(i.formats)),
-        if (countries.isNotEmpty) ...[
-          const SectionLabel('Where your stories come from'),
-          _Bars(countries),
-        ],
-        if (decades.length > 1) ...[
-          const SectionLabel('By decade'),
-          _Bars(decades),
-        ],
-        if (i.unexplored.isNotEmpty) ...[
-          const SectionLabel('Not explored yet'),
-          for (final u in i.unexplored)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-              child: Text(
-                '${u.mood.emoji}  ${u.mood.label}: ${u.waiting} titles waiting',
-                style: const TextStyle(color: Palette.muted),
+          const _Heading('What stands out'),
+          for (final f
+              in _allFindings ? i.findings : i.findings.take(_firstFindings))
+            _FindingCard(f),
+          if (hidden > 0 && !_allFindings)
+            Center(
+              child: TextButton(
+                onPressed: () => setState(() => _allFindings = true),
+                child: Text('Show $hidden more'),
               ),
             ),
         ],
-        if (next.isNotEmpty) ...[
-          const SectionLabel('Best fits for this taste'),
-          for (final w in next)
+        const _Heading(
+          'How intense you like it',
+          sub: 'Averages on our editorial 1–10 guide.',
+        ),
+        _IntensityCard(i.bars),
+        const _Heading(
+          'The full picture',
+          sub: 'Tap a row for the titles behind it.',
+        ),
+        _Breakdown(i),
+        if (widget.next.isNotEmpty) ...[
+          const _Heading('Best fits for this taste'),
+          for (final w in widget.next)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   WorkRow(w),
                   Padding(
-                    padding: const EdgeInsets.only(left: 4, top: 2),
-                    child: Text(
+                    padding: const EdgeInsets.only(left: 4, top: 4),
+                    child: WhyLine(
                       s.why(w, moodsOverride: const {}),
-                      style: const TextStyle(
-                        color: Palette.muted,
-                        fontSize: 12.5,
-                      ),
+                      maxLines: 2,
                     ),
                   ),
                 ],
               ),
             ),
         ],
+        if (i.unexplored.isNotEmpty) ...[
+          const _Heading('Not explored yet'),
+          _Panel(
+            child: Column(
+              children: [
+                for (final u in i.unexplored)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Row(
+                      children: [
+                        Text(
+                          u.mood.emoji,
+                          style: const TextStyle(fontSize: 18),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            u.mood.label,
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                        Text(
+                          '${u.waiting} titles',
+                          style: const TextStyle(color: Palette.muted),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
           child: OutlinedButton.icon(
             onPressed: () => GemDeckScreen.open(context),
             icon: const Icon(Icons.diamond_outlined, size: 18),
@@ -209,96 +263,175 @@ class _Insights extends StatelessWidget {
   }
 }
 
-class _Stat extends StatelessWidget {
-  const _Stat(this.label, this.value);
-  final String label;
-  final String value;
+class _Heading extends StatelessWidget {
+  const _Heading(this.text, {this.sub});
+  final String text;
+  final String? sub;
 
   @override
-  Widget build(BuildContext context) => Expanded(
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(20, 32, 20, 12),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(value, style: Theme.of(context).textTheme.headlineSmall),
-        Text(
-          label,
-          style: const TextStyle(color: Palette.muted, fontSize: 12.5),
-        ),
+        Text(text, style: Theme.of(context).textTheme.titleLarge),
+        if (sub != null) ...[
+          const SizedBox(height: 3),
+          Text(
+            sub!,
+            style: const TextStyle(color: Palette.muted, fontSize: 13),
+          ),
+        ],
       ],
     ),
   );
 }
 
-class _FindingCard extends StatelessWidget {
-  const _FindingCard(this.f);
-  final Finding f;
+class _Panel extends StatelessWidget {
+  const _Panel({required this.child});
+  final Widget child;
 
   @override
   Widget build(BuildContext context) => Container(
     margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-    padding: const EdgeInsets.all(14),
+    padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
       color: Palette.surface,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(18),
       border: Border.all(color: Palette.line),
     ),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(f.emoji, style: const TextStyle(fontSize: 20)),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                f.title,
-                style: const TextStyle(fontWeight: FontWeight.w800),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                f.evidence,
-                style: const TextStyle(color: Palette.muted, height: 1.35),
-              ),
-            ],
-          ),
-        ),
-      ],
-    ),
+    child: child,
   );
 }
 
-class _Legend extends StatelessWidget {
-  const _Legend();
+/// The answer first: who you are in one line, the titles that say so, and
+/// how often something lands. Coloured by your strongest mood.
+class _Portrait extends StatelessWidget {
+  const _Portrait(this.i);
+  final TasteInsights i;
+
+  static const _faces = 3;
 
   @override
   Widget build(BuildContext context) {
-    Widget item(Color c, String label) => Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 10,
-          height: 10,
-          decoration: BoxDecoration(
-            color: c,
-            borderRadius: BorderRadius.circular(3),
-          ),
+    final t = Theme.of(context).textTheme;
+    final (like, off) = (i.topMood, i.offMood);
+    final (_, c1, c2) = moodFeel[like?.key ?? Mood.darkAddictive]!;
+    // The latest loves from that mood, or the latest loves of all.
+    final loved =
+        like?.loved ??
+        [
+          for (final (w, r) in i.history)
+            if (r == Reaction.loved) w,
+        ];
+    // Ones with real artwork first: drawn covers are cramped at this size.
+    final faces = [
+      for (final w in loved.reversed)
+        if (w.details?.poster != null) w,
+      for (final w in loved.reversed)
+        if (w.details?.poster == null) w,
+    ].take(_faces).toList();
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [c1, c2],
         ),
-        const SizedBox(width: 6),
-        Text(label, style: const TextStyle(color: Palette.muted, fontSize: 12)),
-      ],
-    );
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-      child: Wrap(
-        spacing: 16,
-        runSpacing: 4,
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          item(_lovedColor, 'Loved'),
-          item(_passedColor, 'Passed on'),
-          const Text(
-            'Tap a row for the titles',
-            style: TextStyle(color: Palette.muted, fontSize: 12),
+          if (like == null)
+            Text(i.headline, style: t.headlineMedium)
+          else ...[
+            const Text('You fall for', style: TextStyle(fontSize: 16)),
+            const SizedBox(height: 2),
+            Text('${like.label}.', style: t.displaySmall),
+            if (off != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                'And tend to pass on ${off.label}.',
+                style: const TextStyle(fontSize: 16),
+              ),
+            ],
+          ],
+          if (faces.isNotEmpty) ...[
+            const SizedBox(height: 18),
+            Row(
+              children: [
+                for (var n = 0; n < _faces; n++) ...[
+                  if (n > 0) const SizedBox(width: 10),
+                  Expanded(
+                    child: n < faces.length
+                        ? Semantics(
+                            button: true,
+                            label: '${faces[n].title}, which you loved',
+                            excludeSemantics: true,
+                            child: GestureDetector(
+                              onTap: () => openWork(context, faces[n]),
+                              child: AspectRatio(
+                                aspectRatio: 2 / 3,
+                                child: Poster(faces[n], showMeta: false),
+                              ),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ],
+            ),
+          ],
+          const SizedBox(height: 20),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                '${i.lovePercent}%',
+                style: const TextStyle(
+                  fontSize: 40,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -1,
+                  height: 1,
+                ),
+              ),
+              const SizedBox(width: 10),
+              const Expanded(
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: 3),
+                  child: Text('of what you judged, you loved'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          _Split(i.lovedCount, i.skippedCount),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 16,
+            runSpacing: 4,
+            children: [
+              _Key(_lovedColor, '${i.lovedCount} loved'),
+              _Key(_passedColor, '${i.skippedCount} passed on'),
+              if (i.seenCount > 0)
+                Text(
+                  '${i.seenCount} only seen, not counted',
+                  style: const TextStyle(fontSize: 12.5),
+                ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            '${i.confidence} Only on this phone.',
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.72),
+              fontSize: 12.5,
+            ),
           ),
         ],
       ),
@@ -306,89 +439,402 @@ class _Legend extends StatelessWidget {
   }
 }
 
-/// One row per group: titles loved and passed on, on a scale shared by the
-/// section. Tapping a row lists the titles behind it.
-class _Bars<K> extends StatelessWidget {
-  const _Bars(this.rows, {this.icon});
-  final List<Leaning<K>> rows;
-  final String Function(K)? icon;
+class _Key extends StatelessWidget {
+  const _Key(this.color, this.label);
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 10,
+        height: 10,
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+      ),
+      const SizedBox(width: 6),
+      Text(label, style: const TextStyle(fontSize: 12.5)),
+    ],
+  );
+}
+
+/// Loved against passed on, as one bar. [room] leaves the rest of a shared
+/// scale empty.
+class _Split extends StatelessWidget {
+  const _Split(this.loved, this.passed, {this.room = 0});
+  final int loved;
+  final int passed;
+  final int room;
 
   @override
   Widget build(BuildContext context) {
-    final most = rows.fold(1, (a, l) => l.judged > a ? l.judged : a);
-    return Column(
+    Widget part(int n, Color c) => Expanded(
+      flex: n,
+      child: Container(
+        height: 8,
+        decoration: BoxDecoration(
+          color: c,
+          borderRadius: BorderRadius.circular(4),
+        ),
+      ),
+    );
+    return Row(
       children: [
-        for (final l in rows)
-          Semantics(
-            button: true,
-            label:
-                '${l.label}: ${l.loved.length} loved, ${l.skipped.length} passed on',
-            excludeSemantics: true,
-            onTap: () => _showEvidence(context, l),
-            child: InkWell(
-              onTap: () => _showEvidence(context, l),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 8,
+        if (loved > 0) part(loved, _lovedColor),
+        if (loved > 0 && passed > 0) const SizedBox(width: 2),
+        if (passed > 0) part(passed, _passedColor),
+        if (room > 0) Spacer(flex: room),
+      ],
+    );
+  }
+}
+
+/// One observation: said in a line, then shown with its own numbers.
+class _FindingCard extends StatelessWidget {
+  const _FindingCard(this.f);
+  final Finding f;
+
+  @override
+  Widget build(BuildContext context) {
+    final note = f.meters.isEmpty ? f.evidence : f.note;
+    return Semantics(
+      label: '${f.title}. ${f.evidence}',
+      excludeSemantics: true,
+      child: _Panel(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(f.emoji, style: const TextStyle(fontSize: 24)),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    f.title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 16.5,
+                      height: 1.25,
+                    ),
+                  ),
                 ),
+              ],
+            ),
+            for (final m in f.meters) ...[
+              const SizedBox(height: 14),
+              _Meter(m),
+            ],
+            if (note != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                note,
+                style: const TextStyle(
+                  color: Palette.muted,
+                  fontSize: 13,
+                  height: 1.35,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Meter extends StatelessWidget {
+  const _Meter(this.m);
+  final FindingMeter m;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Row(
+        children: [
+          Expanded(child: Text(m.label, style: const TextStyle(fontSize: 13))),
+          const SizedBox(width: 8),
+          Text(
+            m.shown,
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+          ),
+        ],
+      ),
+      const SizedBox(height: 6),
+      LinearProgressIndicator(
+        value: m.share,
+        minHeight: 8,
+        borderRadius: BorderRadius.circular(4),
+        backgroundColor: Palette.line,
+        color: m.passed ? _passedColor : _lovedColor,
+      ),
+    ],
+  );
+}
+
+/// Violence, sex and gore on one 1–10 scale: where your loves sit, and where
+/// the ones you passed on do.
+class _IntensityCard extends StatelessWidget {
+  const _IntensityCard(this.bars);
+  final List<BarSplit> bars;
+
+  @override
+  Widget build(BuildContext context) {
+    const small = TextStyle(color: Palette.muted, fontSize: 12);
+    return _Panel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Wrap(
+            spacing: 16,
+            runSpacing: 4,
+            children: [
+              _Key(_lovedColor, 'Loved'),
+              _Key(_passedColor, 'Passed on'),
+            ],
+          ),
+          const SizedBox(height: 16),
+          for (final b in bars)
+            Semantics(
+              label: [
+                b.bar.label,
+                if (b.loved case final v?) 'loved ${v.toStringAsFixed(1)}',
+                if (b.skipped case final v?)
+                  'passed on ${v.toStringAsFixed(1)}',
+              ].join(', '),
+              excludeSemantics: true,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 14),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
                         Expanded(
                           child: Text(
-                            '${icon == null ? '' : '${icon!(l.key)}  '}${l.label}',
+                            b.bar.label,
                             style: const TextStyle(fontWeight: FontWeight.w700),
                           ),
                         ),
-                        const SizedBox(width: 8),
-                        Text(
-                          'loved ${l.loved.length} of ${l.judged}',
-                          style: const TextStyle(
-                            color: Palette.muted,
-                            fontSize: 12.5,
-                          ),
-                        ),
+                        for (final (v, c) in [
+                          (b.loved, _lovedColor),
+                          (b.skipped, _passedColor),
+                        ])
+                          if (v != null)
+                            Padding(
+                              padding: const EdgeInsets.only(left: 12),
+                              child: _Key(c, v.toStringAsFixed(1)),
+                            ),
                       ],
                     ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        if (l.loved.isNotEmpty)
-                          _segment(
-                            l.loved.length,
-                            _lovedColor,
-                            end: l.skipped.isEmpty,
-                          ),
-                        if (l.loved.isNotEmpty && l.skipped.isNotEmpty)
-                          const SizedBox(width: 2),
-                        if (l.skipped.isNotEmpty)
-                          _segment(l.skipped.length, _passedColor, end: true),
-                        if (most > l.judged) Spacer(flex: most - l.judged),
-                      ],
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      height: 18,
+                      width: double.infinity,
+                      child: CustomPaint(painter: _Dumbbell(b)),
                     ),
                   ],
                 ),
               ),
             ),
+          const Row(
+            children: [
+              Text('1 · mild', style: small),
+              Spacer(),
+              Text('10 · extreme', style: small),
+            ],
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Dumbbell extends CustomPainter {
+  const _Dumbbell(this.split);
+  final BarSplit split;
+
+  static const _r = 6.0;
+
+  @override
+  void paint(Canvas c, Size z) {
+    final y = z.height / 2;
+    double x(double v) => _r + (v - 1) / 9 * (z.width - 2 * _r);
+    Paint line(Color color, double w) => Paint()
+      ..color = color
+      ..strokeWidth = w
+      ..strokeCap = StrokeCap.round;
+    c.drawLine(Offset(x(1), y), Offset(x(10), y), line(Palette.line, 2));
+    final (a, b) = (split.loved, split.skipped);
+    if (a != null && b != null) {
+      c.drawLine(Offset(x(a), y), Offset(x(b), y), line(Palette.faint, 3));
+    }
+    for (final (v, color) in [(b, _passedColor), (a, _lovedColor)]) {
+      if (v == null) continue;
+      c
+        ..drawCircle(Offset(x(v), y), _r + 2, Paint()..color = Palette.surface)
+        ..drawCircle(Offset(x(v), y), _r, Paint()..color = color);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Dumbbell old) => old.split != split;
+}
+
+/// Every split of your history, one at a time instead of one after another.
+class _Breakdown extends StatefulWidget {
+  const _Breakdown(this.i);
+  final TasteInsights i;
+
+  @override
+  State<_Breakdown> createState() => _BreakdownState();
+}
+
+class _BreakdownState extends State<_Breakdown> {
+  static const _firstRows = 6;
+  String _tab = 'Moods';
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final i = widget.i;
+    List<Leaning<Object?>> judged(List<Leaning<Object?>> ls, [int min = 1]) =>
+        ls.where((l) => l.judged >= min).toList();
+    // Story elements are many: only the ones that say something either way.
+    final tabs = <String, List<Leaning<Object?>>>{
+      'Moods': judged(i.moods),
+      'Story': [
+        ...i.tags.where((l) => l.isLike).take(6),
+        ...i.tags.where((l) => l.isDislike).toList().reversed.take(4),
+      ],
+      'Watch or read': judged(i.formats),
+      'Countries': judged(i.countries, 2),
+      'Decades': judged(i.decades),
+    }..removeWhere((_, rows) => rows.isEmpty);
+    if (tabs.isEmpty) return const SizedBox.shrink();
+    final tab = tabs.containsKey(_tab) ? _tab : tabs.keys.first;
+    final rows = tabs[tab]!;
+    // Story keeps its passed-on half in view: it's already short.
+    final short = !_all && tab != 'Story' && rows.length > _firstRows;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          height: 48,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            children: [
+              for (final name in tabs.keys)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text(name),
+                    selected: name == tab,
+                    showCheckmark: false,
+                    onSelected: (_) => setState(() {
+                      _tab = name;
+                      _all = false;
+                    }),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        _Panel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Wrap(
+                spacing: 16,
+                runSpacing: 4,
+                children: [
+                  _Key(_lovedColor, 'Loved'),
+                  _Key(_passedColor, 'Passed on'),
+                ],
+              ),
+              const SizedBox(height: 8),
+              _Bars(
+                short ? rows.take(_firstRows).toList() : rows,
+                most: rows.fold(1, (a, l) => l.judged > a ? l.judged : a),
+              ),
+              if (short)
+                Center(
+                  child: TextButton(
+                    onPressed: () => setState(() => _all = true),
+                    child: Text('Show all ${rows.length}'),
+                  ),
+                ),
+            ],
+          ),
+        ),
       ],
     );
   }
+}
 
-  Widget _segment(int n, Color c, {required bool end}) => Expanded(
-    flex: n,
-    child: Container(
-      height: 10,
-      decoration: BoxDecoration(
-        color: c,
-        borderRadius: end
-            ? const BorderRadius.horizontal(right: Radius.circular(4))
-            : null,
-      ),
-    ),
+/// One row per group: titles loved and passed on, on a scale shared by the
+/// section. Tapping a row lists the titles behind it.
+class _Bars extends StatelessWidget {
+  const _Bars(this.rows, {required this.most});
+  final List<Leaning<Object?>> rows;
+
+  /// The largest group in the section, which fills the width.
+  final int most;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      for (final l in rows)
+        Semantics(
+          button: true,
+          label:
+              '${l.label}: ${l.loved.length} loved, ${l.skipped.length} passed on',
+          excludeSemantics: true,
+          onTap: () => _showEvidence(context, l),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(10),
+            onTap: () => _showEvidence(context, l),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 9),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(switch (l.key) {
+                          final Mood m => '${m.emoji}  ${l.label}',
+                          _ => l.label,
+                        }, style: const TextStyle(fontWeight: FontWeight.w700)),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'loved ${l.loved.length} of ${l.judged}',
+                        style: const TextStyle(
+                          color: Palette.muted,
+                          fontSize: 12.5,
+                        ),
+                      ),
+                      const Icon(
+                        Icons.chevron_right_rounded,
+                        size: 18,
+                        color: Palette.faint,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 7),
+                  _Split(
+                    l.loved.length,
+                    l.skipped.length,
+                    room: most - l.judged,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+    ],
   );
 }
 
@@ -425,63 +871,4 @@ void _showEvidence(BuildContext context, Leaning<Object?> l) {
       ),
     ),
   );
-}
-
-/// One content bar: the average in loved titles against passed-on ones.
-class _Intensity extends StatelessWidget {
-  const _Intensity(this.split);
-  final BarSplit split;
-
-  @override
-  Widget build(BuildContext context) {
-    Widget line(String who, double v, Color c) => Padding(
-      padding: const EdgeInsets.only(top: 5),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 76,
-            child: Text(
-              who,
-              style: const TextStyle(color: Palette.muted, fontSize: 12.5),
-            ),
-          ),
-          Expanded(
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: FractionallySizedBox(
-                widthFactor: v / 10,
-                child: Container(
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: c,
-                    borderRadius: const BorderRadius.horizontal(
-                      right: Radius.circular(4),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          SizedBox(
-            width: 36,
-            child: Text(v.toStringAsFixed(1), textAlign: TextAlign.right),
-          ),
-        ],
-      ),
-    );
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            split.bar.label,
-            style: const TextStyle(fontWeight: FontWeight.w700),
-          ),
-          if (split.loved case final v?) line('Loved', v, _lovedColor),
-          if (split.skipped case final v?) line('Passed on', v, _passedColor),
-        ],
-      ),
-    );
-  }
 }

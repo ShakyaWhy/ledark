@@ -114,6 +114,7 @@ class _GemDeckScreenState extends State<GemDeckScreen>
 
   @override
   void dispose() {
+    _coaching = false; // ends a demo that is between two moves
     _anim.dispose();
     super.dispose();
   }

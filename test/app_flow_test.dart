@@ -49,23 +49,72 @@ void main() {
     expect(tester.widget<FilledButton>(next).onPressed, isNotNull);
   });
 
-  testWidgets('home shows four picks and opens a title page', (tester) async {
+  testWidgets(
+    'home shows one to watch and one to read, and opens a title page',
+    (tester) async {
+      await pumpApp(
+        tester,
+        await state({
+          'ageVerified': true,
+          'onboarded': true,
+          'moods': ['dark_fantasy'],
+        }),
+      );
+      expect(find.text('Tonight.'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Shuffle tonight'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      for (final verb in ['WATCH', 'READ']) {
+        expect(find.text(verb), findsWidgets);
+      }
+      // The poster under WATCH, not one from the rows around it.
+      final watch = find.ancestor(
+        of: find.text('WATCH'),
+        matching: find.byType(Column),
+      );
+      await tester.tap(
+        find.descendant(
+          of: watch.first,
+          matching: find.bySemanticsLabel(RegExp(r', TV & Movies, ')),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('THE VIBE'), findsOneWidget);
+      expect(find.text('Add to My List'), findsOneWidget);
+    },
+  );
+
+  testWidgets('every way in is on the home screen, even in large text', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await pumpApp(
       tester,
-      await state({
-        'ageVerified': true,
-        'onboarded': true,
-        'moods': ['dark_fantasy'],
-      }),
+      await state({'ageVerified': true, 'onboarded': true}),
     );
-    expect(find.text('Tonight.'), findsOneWidget);
-    for (final verb in ['WATCH', 'READ', 'PLAY']) {
-      expect(find.text(verb), findsWidgets);
+    for (final way in [
+      'Gem deck',
+      'Dark Night for Two',
+      'The Descent',
+      'Dark Atlas',
+      'Banned Somewhere',
+      'Your dark DNA',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(way),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text(way), findsOneWidget);
     }
-    await tester.tap(find.bySemanticsLabel(RegExp(r', TV & Movies, ')).first);
+    await tester.ensureVisible(find.text('Your dark DNA'));
     await tester.pumpAndSettle();
-    expect(find.text('THE VIBE'), findsOneWidget);
-    expect(find.text('Add to My List'), findsOneWidget);
+    await tester.tap(find.text('Your dark DNA'));
+    await tester.pumpAndSettle();
+    expect(find.text('3 reactions and we can read you.'), findsOneWidget);
   });
 
   testWidgets('PIN lock covers the app until the right PIN', (tester) async {
